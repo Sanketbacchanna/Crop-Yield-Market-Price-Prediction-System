@@ -254,3 +254,151 @@ def market_coverage():
     return execute_service(
         get_market_data_coverage
     )
+
+
+from typing import Literal
+
+from app.services.advanced_market_service import (
+    get_market_varieties,
+    get_market_price_trends
+)
+
+# =========================================================
+# GET MARKET VARIETIES
+# =========================================================
+
+@router.get("/varieties")
+def market_varieties(
+
+    district: str = Query(
+        ..., min_length=1, max_length=100
+    ),
+
+    commodity_id: str = Query(
+        ..., min_length=1, max_length=255
+    ),
+
+    market_id: str = Query(
+        ..., min_length=1, max_length=255
+    )
+
+):
+
+    return execute_service(
+        get_market_varieties,
+        district=district,
+        commodity_id=commodity_id,
+        market_id=market_id
+    )
+
+
+# =========================================================
+# GET HISTORICAL PRICE TRENDS
+# =========================================================
+
+@router.get("/trends")
+def market_price_trends(
+
+    district: str = Query(
+        ..., min_length=1, max_length=100
+    ),
+
+    commodity_id: str = Query(
+        ..., min_length=1, max_length=255
+    ),
+
+    market_id: str = Query(
+        ..., min_length=1, max_length=255
+    ),
+
+    variety: str = Query(
+        ..., max_length=150
+    ),
+
+    grade: str = Query(
+        ..., max_length=100
+    ),
+
+    start_date: date = Query(...),
+
+    end_date: date = Query(...),
+
+    interval: Literal[
+        "daily",
+        "weekly",
+        "monthly",
+        "yearly"
+    ] = Query("monthly")
+
+):
+
+    return execute_service(
+        get_market_price_trends,
+        district=district,
+        commodity_id=commodity_id,
+        market_id=market_id,
+        variety=variety,
+        grade=grade,
+        start_date=start_date,
+        end_date=end_date,
+        interval=interval
+    )
+
+# ==========================================================
+# MARKET FORECAST SUPPORT ENDPOINT
+# ==========================================================
+
+from app.services.advanced_market_service import (
+    get_market_forecast_support,
+)
+
+
+@router.get("/forecast-support")
+def market_forecast_support(
+    district: str = Query(..., min_length=1),
+    commodity_id: str = Query(..., min_length=1),
+    market_id: str = Query(..., min_length=1),
+    variety: str = Query(...),
+    grade: str = Query(...),
+):
+    return execute_service(
+        get_market_forecast_support,
+        district=district,
+        commodity_id=commodity_id,
+        market_id=market_id,
+        variety=variety,
+        grade=grade,
+    )
+
+# ==========================================================
+# HYBRID MARKET PRICE PREDICTION ENDPOINT
+# ==========================================================
+
+from app.ml.advanced_market_predictor import (
+    predict_historical_market_prices,
+)
+
+
+@router.get("/predict")
+def market_price_prediction(
+    district: str = Query(..., min_length=1),
+    commodity_id: str = Query(..., min_length=1),
+    market_id: str = Query(..., min_length=1),
+    variety: str = Query(...),
+    grade: str = Query(...),
+    as_of_date: date | None = Query(
+        default=None,
+        description=(
+            "Optional latest historical forecast origin date"
+        ),
+    ),
+):
+    return execute_service(
+        predict_historical_market_prices,
+        district=district,
+        commodity_id=commodity_id,
+        market_id=market_id,
+        variety=variety,
+        grade=grade,
+        as_of_date=as_of_date,
+    )
