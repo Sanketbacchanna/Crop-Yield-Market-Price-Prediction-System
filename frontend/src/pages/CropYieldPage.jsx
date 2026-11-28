@@ -1,11 +1,7 @@
-import YieldPrediction from "../components/YieldPrediction";
+
+import AdvancedYieldPrediction from "../components/AdvancedYieldPrediction";
 
 function CropYieldPage({
-  agriculturalRecords,
-  yieldDistricts,
-  crops,
-  selectedAgriculturalId,
-  onAgriculturalChange,
   onSubmit,
   loading,
   error,
@@ -21,18 +17,18 @@ function CropYieldPage({
     >
       <div className="section-heading yield-section-heading">
         <span aria-hidden="true">🌱</span>
+
         <div>
-          <h2>Crop Yield Prediction</h2>
-          <p>Estimate crop yield using your agricultural information.</p>
+          <h2>Advanced Crop Yield Prediction</h2>
+
+          <p>
+            Estimate crop production using historical
+            agricultural data across Karnataka.
+          </p>
         </div>
       </div>
 
-      <YieldPrediction
-        agriculturalRecords={agriculturalRecords}
-        districts={yieldDistricts}
-        cropOptions={crops}
-        selectedAgriculturalId={selectedAgriculturalId}
-        onAgriculturalChange={onAgriculturalChange}
+      <AdvancedYieldPrediction
         onSubmit={onSubmit}
         loading={loading}
         error={error}

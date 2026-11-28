@@ -491,3 +491,105 @@ export async function getWeatherOutlook(latitude, longitude, district, signal) {
         : "",
   };
 }
+
+// ========================================
+// ADVANCED CROP YIELD APIs
+// ========================================
+
+export function getAdvancedYieldDistricts(signal) {
+  return request("/advanced-yield/districts", {
+    signal,
+  });
+}
+
+export function getAdvancedYieldCrops(district, signal) {
+  const params = new URLSearchParams({
+    district,
+  });
+
+  return request(`/advanced-yield/crops?${params}`, {
+    signal,
+  });
+}
+
+export function getAdvancedYieldSeasons(
+  district,
+  crop,
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    crop,
+  });
+
+  return request(`/advanced-yield/seasons?${params}`, {
+    signal,
+  });
+}
+
+export function createAdvancedYieldPrediction({
+  district,
+  crop,
+  season,
+  year,
+  area_acres,
+}) {
+  return request("/advanced-yield/predict", {
+    method: "POST",
+    body: JSON.stringify({
+      district,
+      crop,
+      season,
+      year: Number(year),
+      area_acres: Number(area_acres),
+    }),
+  });
+}
+
+
+// =====================================================
+// ADVANCED YIELD PREDICTION HISTORY
+// =====================================================
+
+export function getAdvancedYieldHistory(
+  {
+    district = "",
+    crop = "",
+    season = "",
+    year = "",
+    page = 1,
+    limit = 20,
+  } = {},
+  signal
+) {
+  const params = new URLSearchParams();
+
+  if (district) params.set("district", district);
+  if (crop) params.set("crop", crop);
+  if (season) params.set("season", season);
+  if (year) params.set("year", String(year));
+
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+
+  return request(
+    `/advanced-yield/history?${params.toString()}`,
+    { signal }
+  );
+}
+
+
+// =====================================================
+// DELETE ADVANCED YIELD PREDICTION
+// =====================================================
+
+export function deleteAdvancedYieldPrediction(
+  predictionId
+) {
+  return request(
+    `/advanced-yield/history/${encodeURIComponent(predictionId)}`,
+    {
+      method: "DELETE",
+    }
+  );
+}

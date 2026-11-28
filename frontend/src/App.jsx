@@ -1,3 +1,5 @@
+import { createAdvancedYieldPrediction } from "./services/api";
+
 import {
   lazy,
   Suspense,
@@ -216,6 +218,15 @@ function App() {
   const [recommendationDistrict, setRecommendationDistrict] = useState("");
   const [recommendationSeason, setRecommendationSeason] = useState("");
 
+  const [advancedYieldResult, setAdvancedYieldResult] = useState(null);
+  const [advancedYieldLoading, setAdvancedYieldLoading] = useState(false);
+  const [advancedYieldError, setAdvancedYieldError] = useState("");
+
+  const [advancedMarketPreview, setAdvancedMarketPreview] = useState([]);
+  const [advancedMarketLoading, setAdvancedMarketLoading] = useState(false);
+  const [advancedMarketError, setAdvancedMarketError] = useState("");
+
+
   const [priceHistory, setPriceHistory] = useState([]);
   const [priceHistoryLoading, setPriceHistoryLoading] = useState(true);
   const [priceHistoryError, setPriceHistoryError] = useState("");
@@ -318,9 +329,9 @@ function App() {
       const response =
         authMode === "login"
           ? await loginUser({
-              email: payload.email,
-              password: payload.password,
-            })
+            email: payload.email,
+            password: payload.password,
+          })
           : await registerUser(payload);
 
       const { access_token, user } = response;
@@ -407,8 +418,8 @@ function App() {
         userId,
         farms: farmId
           ? farms.map((farm) =>
-              farm.farm_id === farmId ? savedFarm : farm
-            )
+            farm.farm_id === farmId ? savedFarm : farm
+          )
           : [...farms, savedFarm],
         loading: false,
         error: "",
@@ -900,6 +911,99 @@ function App() {
     }
   }
 
+  async function handleAdvancedYieldSubmit(event, payload) {
+    event.preventDefault();
+
+    setAdvancedYieldLoading(true);
+    setAdvancedYieldError("");
+    setAdvancedYieldResult(null);
+
+    setAdvancedMarketPreview([]);
+    setAdvancedMarketError("");
+    setAdvancedMarketLoading(false);
+
+    try {
+      const prediction = await createAdvancedYieldPrediction({
+        district: payload.district,
+        crop: payload.crop,
+        season: payload.season,
+        year: Number(payload.year),
+        area_acres: Number(payload.area_acres),
+      });
+
+      if (!prediction.success) {
+        throw new Error(
+          prediction.message || "Prediction failed."
+        );
+      }
+
+      setAdvancedYieldResult(prediction);
+
+      // Get selected district and crop
+      const district = prediction.input.district;
+      const crop = prediction.input.crop;
+
+      // Convert names for market price API
+      const marketDistrict =
+        MARKET_DISTRICT_NAMES[district] || district;
+
+      const marketCommodity =
+        MARKET_COMMODITY_NAMES[crop] || crop;
+
+      // Set market price page filters
+      setMarketPricePrefill({
+        state: "Karnataka",
+        district: marketDistrict,
+        commodity: marketCommodity,
+      });
+
+      // Fetch historical market prices
+      const marketParams = new URLSearchParams({
+        state: "Karnataka",
+        district: marketDistrict,
+        commodity: marketCommodity,
+        page: "1",
+        limit: "5",
+      });
+
+      setAdvancedMarketLoading(true);
+
+      try {
+        const marketResponse = await fetch(
+          `${API_BASE_URL}/market-price/history?${marketParams}`
+        );
+
+        if (!marketResponse.ok) {
+          throw new Error("Market prices are unavailable.");
+        }
+
+        const marketData = await marketResponse.json();
+
+        setAdvancedMarketPreview(
+          Array.isArray(marketData.data)
+            ? marketData.data
+            : []
+        );
+      } catch (marketError) {
+        setAdvancedMarketError(
+          marketError.message ||
+          "Unable to load market prices."
+        );
+      } finally {
+        setAdvancedMarketLoading(false);
+      }
+    } catch (error) {
+      setAdvancedYieldError(
+        getErrorMessage(
+          error,
+          "Unable to predict crop yield."
+        )
+      );
+    } finally {
+      setAdvancedYieldLoading(false);
+    }
+  }
+
   async function handleCropRecommendation(event, areaAcres, district, season) {
     event.preventDefault();
 
@@ -971,20 +1075,13 @@ function App() {
       result: priceResult,
     },
     "yield-prediction": {
-      agriculturalRecords,
-      yieldDistricts,
-      crops: cropOptions,
-      selectedAgriculturalId,
-      onAgriculturalChange: setSelectedAgriculturalId,
-      farmArea,
-      onAreaChange: setFarmArea,
-      onSubmit: handleYieldSubmit,
-      loading: yieldLoading,
-      error: yieldError || agriculturalError || yieldDistrictError,
-      result: yieldResult,
-      marketPricePreview,
-      marketPricePreviewLoading,
-      marketPricePreviewError,
+      onSubmit: handleAdvancedYieldSubmit,
+      loading: advancedYieldLoading,
+      error: advancedYieldError,
+      result: advancedYieldResult,
+      marketPricePreview: advancedMarketPreview,
+      marketPricePreviewLoading: advancedMarketLoading,
+      marketPricePreviewError: advancedMarketError,
     },
     "crop-recommendation": {
       districts: yieldDistricts,
