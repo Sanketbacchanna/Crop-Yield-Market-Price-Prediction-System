@@ -1,0 +1,95 @@
+{
+    "7": {
+        "selected_model": "WeightedAverage",
+        "forecast_horizon_days": 7,
+        "selection_metric": "validation_mape",
+        "validation_samples": 141871,
+        "test_samples": 20137,
+        "test_districts": 26,
+        "test_commodities": 73,
+        "test_series": 458,
+        "test_metrics": {
+            "samples": 20137,
+            "mae": 549.0222456482664,
+            "rmse": 1374.7267931874853,
+            "wape_pct": 7.8600676232671365,
+            "mape_pct": 15.487889125853263,
+            "direction_accuracy_pct": 51.20425088146199
+        },
+        "persistence_test_metrics": {
+            "samples": 20137,
+            "mae": 583.8678055321051,
+            "rmse": 1552.6902350062282,
+            "wape_pct": 8.358933487498518,
+            "mape_pct": 15.861479003749412,
+            "direction_accuracy_pct": 23.340120176788997
+        },
+        "mape_improvement_vs_persistence_pct": 2.355328136851794,
+        "price_unit": "Unknown",
+        "unit_verified": false,
+        "exploratory_only": true,
+        "production_approved": false
+    },
+    "15": {
+        "selected_model": "WeightedAverage",
+        "forecast_horizon_days": 15,
+        "selection_metric": "validation_mape",
+        "validation_samples": 116651,
+        "test_samples": 15202,
+        "test_districts": 26,
+        "test_commodities": 72,
+        "test_series": 433,
+        "test_metrics": {
+            "samples": 15202,
+            "mae": 652.102737020318,
+            "rmse": 1476.2016992438569,
+            "wape_pct": 10.396188517582779,
+            "mape_pct": 20.43134877905162,
+            "direction_accuracy_pct": 51.87475332193132
+        },
+        "persistence_test_metrics": {
+            "samples": 15202,
+            "mae": 687.0793974477042,
+            "rmse": 1637.8218982494634,
+            "wape_pct": 10.953806105848253,
+            "mape_pct": 21.016483554874696,
+            "direction_accuracy_pct": 18.97118800157874
+        },
+        "mape_improvement_vs_persistence_pct": 2.784170692948085,
+        "price_unit": "Unknown",
+        "unit_verified": false,
+        "exploratory_only": true,
+        "production_approved": false
+    },
+    "30": {
+        "selected_model": "WeightedAverage",
+        "forecast_horizon_days": 30,
+        "selection_metric": "validation_mape",
+        "validation_samples": 105495,
+        "test_samples": 13299,
+        "test_districts": 26,
+        "test_commodities": 72,
+        "test_series": 416,
+        "test_metrics": {
+            "samples": 13299,
+            "mae": 798.9770177483932,
+            "rmse": 1726.849836805767,
+            "wape_pct": 13.195833160806766,
+            "mape_pct": 26.018186420592105,
+            "direction_accuracy_pct": 51.43243852921272
+        },
+        "persistence_test_metrics": {
+            "samples": 13299,
+            "mae": 826.9683434844725,
+            "rmse": 1865.964016401321,
+            "wape_pct": 13.658135399992595,
+            "mape_pct": 26.396557511996765,
+            "direction_accuracy_pct": 15.271824949244303
+        },
+        "mape_improvement_vs_persistence_pct": 1.4334107439301376,
+        "price_unit": "Unknown",
+        "unit_verified": false,
+        "exploratory_only": true,
+        "production_approved": false
+    }
+}
