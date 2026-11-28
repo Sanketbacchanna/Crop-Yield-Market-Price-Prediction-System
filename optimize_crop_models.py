@@ -22,11 +22,11 @@ from xgboost import XGBRegressor
 # CONFIGURATION
 # =====================================================
 
-BASE_DIR = Path(__file__).resolve().parent
+DATASET = Path(
+    "ml/datasets/karnataka_yield_baseline_training.csv"
+)
 
-DATASET = BASE_DIR / "ml/datasets/karnataka_yield_baseline_training.csv"
-
-OUTPUT = BASE_DIR / "ml/crop_specific_artifacts"
+OUTPUT = Path("ml/crop_specific_artifacts")
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -506,17 +506,10 @@ if prediction_reports:
         index=False
     )
 
-    previous_path = (
-        BASE_DIR
-        / "ml/advanced_artifacts/preseason_test_predictions.csv"
+    previous = pd.read_csv(
+        "ml/advanced_artifacts/"
+        "preseason_test_predictions.csv"
     )
-
-    if not previous_path.exists():
-        print("Previous model predictions not found:", previous_path)
-        print("FAIR MODEL COMPARISON SKIPPED")
-        previous = None
-    else:
-        previous = pd.read_csv(previous_path)
 
     merge_keys = [
         "district_name",
@@ -525,17 +518,14 @@ if prediction_reports:
         "year_start"
     ]
 
-    if previous is None:
-        comparison = pd.DataFrame()
-    else:
-        comparison = predictions.merge(
-            previous[
-                merge_keys + ["predicted_yield"]
-            ],
-            on=merge_keys,
-            suffixes=("_new", "_old"),
-            validate="one_to_one"
-        )
+    comparison = predictions.merge(
+        previous[
+            merge_keys + ["predicted_yield"]
+        ],
+        on=merge_keys,
+        suffixes=("_new", "_old"),
+        validate="one_to_one"
+    )
 
     print("\nFAIR MODEL COMPARISON")
     print("Common records:", len(comparison))
