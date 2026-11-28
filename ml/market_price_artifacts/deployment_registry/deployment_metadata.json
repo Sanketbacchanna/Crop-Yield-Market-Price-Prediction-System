@@ -1,0 +1,21 @@
+{
+    "engine_name": "Karnataka Hybrid Mandi Forecasting Engine",
+    "registry_version": "experimental_deployment_v1",
+    "assessment_date": "2026-11-28",
+    "registry_profiles": 3486,
+    "historical_demo_profiles": 558,
+    "minimum_validation_samples": 30,
+    "minimum_test_samples": 30,
+    "maximum_screening_mape": 35.0,
+    "maximum_price_age_days": 7,
+    "forecast_horizons": [
+        7,
+        15,
+        30
+    ],
+    "price_unit": "Unknown",
+    "unit_verified": false,
+    "independently_validated": false,
+    "production_approved": false,
+    "live_feature_generation_ready": false
+}
