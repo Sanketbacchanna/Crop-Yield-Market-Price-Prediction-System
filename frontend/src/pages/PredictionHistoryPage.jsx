@@ -1,24 +1,39 @@
+
+import AdvancedYieldHistory from "../components/AdvancedYieldHistory";
 import HistoryTable from "../components/HistoryTable";
 
 function PredictionHistoryPage({
-  yieldHistory,
+  yieldHistory = [],
   yieldHistoryLoading,
   yieldHistoryError,
   loadYieldHistory,
-  priceHistory,
+  priceHistory = [],
   priceHistoryLoading,
   priceHistoryError,
   loadPriceHistory,
 }) {
-  const cropNames = { 1: "Rice", 2: "Wheat", 3: "Maize" };
+  const cropNames = {
+    1: "Rice",
+    2: "Wheat",
+    3: "Maize",
+  };
 
   return (
     <div className="history-page" id="prediction-history">
+
+      {/* ADVANCED YIELD PREDICTION HISTORY */}
+
+      <section className="dashboard-section page-section">
+        <AdvancedYieldHistory />
+      </section>
+
+      {/* LEGACY YIELD PREDICTION HISTORY */}
+
       <section className="dashboard-section page-section">
         <HistoryTable
-          eyebrow="YIELD HISTORY"
-          title="Crop Yield Prediction History"
-          description="Review your previously generated yield estimates."
+          eyebrow="LEGACY YIELD HISTORY"
+          title="Previous Crop Yield Predictions"
+          description="Review predictions generated using the previous yield prediction system."
           headers={[
             "Prediction",
             "Agricultural Record",
@@ -30,7 +45,7 @@ function PredictionHistoryPage({
           rows={yieldHistory}
           loading={yieldHistoryLoading}
           error={yieldHistoryError}
-          emptyMessage="No yield predictions found yet."
+          emptyMessage="No previous yield predictions found."
           onRefresh={loadYieldHistory}
           refreshPlacement="header"
         >
@@ -42,13 +57,16 @@ function PredictionHistoryPage({
               }
             >
               <td>#{item.prediction_id ?? "—"}</td>
+
               <td>#{item.agricultural_id ?? "—"}</td>
+
               <td>
                 <strong>
                   {cropNames[Number(item.crop_id)] ||
                     `Crop ${item.crop_id ?? "—"}`}
                 </strong>
               </td>
+
               <td>
                 <strong>
                   {item.predicted_yield == null
@@ -56,14 +74,18 @@ function PredictionHistoryPage({
                     : Number(item.predicted_yield).toFixed(2)}
                 </strong>
               </td>
+
               <td>
                 <span className="history-model-badge">
                   {item.model_used ?? "—"}
                 </span>
               </td>
+
               <td>
                 {item.prediction_date
-                  ? new Date(item.prediction_date).toLocaleDateString("en-IN")
+                  ? new Date(
+                      item.prediction_date
+                    ).toLocaleDateString("en-IN")
                   : "Not available"}
               </td>
             </tr>
@@ -71,12 +93,19 @@ function PredictionHistoryPage({
         </HistoryTable>
       </section>
 
+      {/* MARKET PRICE PREDICTION HISTORY */}
+
       <section className="dashboard-section page-section">
         <HistoryTable
           eyebrow="PRICE HISTORY"
           title="Market Price Prediction History"
           description="Review your previously generated market price forecasts."
-          headers={["Crop", "Forecast Price", "Forecast Date", "Model"]}
+          headers={[
+            "Crop",
+            "Forecast Price",
+            "Forecast Date",
+            "Model",
+          ]}
           rows={priceHistory}
           loading={priceHistoryLoading}
           error={priceHistoryError}
@@ -96,19 +125,26 @@ function PredictionHistoryPage({
                     `Crop ${item.crop_id ?? "—"}`}
                 </strong>
               </td>
+
               <td>
                 <strong>
                   ₹
                   {item.forecast_price == null
                     ? "—"
-                    : Number(item.forecast_price).toLocaleString("en-IN")}
+                    : Number(
+                        item.forecast_price
+                      ).toLocaleString("en-IN")}
                 </strong>
               </td>
+
               <td>
                 {item.forecast_date
-                  ? new Date(item.forecast_date).toLocaleDateString("en-IN")
+                  ? new Date(
+                      item.forecast_date
+                    ).toLocaleDateString("en-IN")
                   : "Not available"}
               </td>
+
               <td>
                 <span className="history-model-badge">
                   {item.model_used ?? "—"}
@@ -118,6 +154,7 @@ function PredictionHistoryPage({
           ))}
         </HistoryTable>
       </section>
+
     </div>
   );
 }
