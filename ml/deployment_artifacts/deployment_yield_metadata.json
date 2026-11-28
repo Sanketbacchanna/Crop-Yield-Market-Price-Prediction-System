@@ -1,0 +1,25 @@
+{
+    "model_name": "Karnataka Historical Yield Engine",
+    "model_version": "deployment_v1",
+    "training_end_year": 2022,
+    "recent_start_year": 2018,
+    "district_count": 31,
+    "eligible_crop_count": 50,
+    "restricted_crop_count": 7,
+    "eligible_records": 30274,
+    "restricted_records": 1158,
+    "total_profiles": 2493,
+    "prediction_unit": "tonnes/hectare",
+    "independently_validated": false,
+    "uses_live_weather": false,
+    "uses_farm_soil_data": false,
+    "restricted_crops": {
+        "Arecanut": "Production definition requires verification.",
+        "Arcanut (Processed)": "Processing definition requires verification.",
+        "Atcanut (Raw)": "Insufficient historical years.",
+        "Cashewnut": "Inconsistent historical production values.",
+        "Cashewnut Processed": "Insufficient historical years.",
+        "Cashewnut Raw": "Insufficient historical years.",
+        "Mesta": "Recent zero-yield records require verification."
+    }
+}
