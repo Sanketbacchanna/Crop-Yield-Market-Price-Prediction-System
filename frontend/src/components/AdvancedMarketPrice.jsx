@@ -1,7 +1,9 @@
 import AdvancedMarketLatest from "./AdvancedMarketLatest";
-
+import AdvancedMarketHistory from "./AdvancedMarketHistory";
+import AdvancedMarketTrends from "./AdvancedMarketTrends";
 import { useEffect, useState } from "react";
-
+import AdvancedMarketPrediction from "./AdvancedMarketPrediction";
+import AdvancedMarketReliability from "./AdvancedMarketReliability";
 import {
   getAdvancedMarketDistricts,
   getAdvancedMarketCommodities,
@@ -509,10 +511,42 @@ function AdvancedMarketPrice() {
           )}
         </div>
       )}
+      {/* Latest Market Prices */}
       <AdvancedMarketLatest
         district={district}
         commodityId={commodityId}
         marketId={marketId}
+      />
+
+      {/* Historical Market Prices */}
+      <AdvancedMarketHistory
+        district={district}
+        commodityId={commodityId}
+        marketId={marketId}
+      />
+      <AdvancedMarketTrends
+        district={district}
+        commodityId={commodityId}
+        marketId={marketId}
+        variety={variety}
+        grade={grade}
+        selectedSeries={selectedSeries}
+      />
+      <AdvancedMarketPrediction
+        district={district}
+        commodityId={commodityId}
+        marketId={marketId}
+        variety={variety}
+        grade={grade}
+        selectedSeries={selectedSeries}
+      />
+      <AdvancedMarketReliability
+        district={district}
+        commodityId={commodityId}
+        marketId={marketId}
+        variety={variety}
+        grade={grade}
+        selectedSeries={selectedSeries}
       />
     </section>
   );

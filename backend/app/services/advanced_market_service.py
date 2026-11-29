@@ -1,17 +1,10 @@
-
 from pathlib import Path
 from datetime import date, datetime
-import importlib
+
+import duckdb
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
-
-try:
-    duckdb = importlib.import_module("duckdb")
-except ImportError:
-    duckdb = None
-
 
 # =========================================================
 # FILE CONFIGURATION
