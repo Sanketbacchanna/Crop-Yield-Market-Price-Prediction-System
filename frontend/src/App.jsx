@@ -1047,28 +1047,19 @@ function App() {
 
   const pageProps = {
     dashboard: {
-      agriculturalRecords,
-      yieldDistricts,
-      selectedAgriculturalId,
-      onAgriculturalChange: setSelectedAgriculturalId,
-      farmArea,
-      onAreaChange: setFarmArea,
-      onYieldSubmit: handleYieldSubmit,
-      yieldLoading,
-      yieldError: yieldError || agriculturalError || yieldDistrictError,
-      priceLoading,
-      recommendationLoading,
-      priceResult,
-      recommendationResult,
+      currentUser,
+      farms: farmProfiles,
+      farmsLoading: farmProfilesLoading,
+      farmsError: farmProfilesError,
       weatherLoading,
       weatherError,
-      yieldResult,
       liveLocation,
       liveWeather,
       liveLocationLoading,
-      marketPricePreview,
-      marketPricePreviewLoading,
-      marketPricePreviewError,
+      onNavigate: (pageId) => {
+        window.location.hash = pageId;
+        setActivePage(pageId);
+      },
     },
     "farm-planner": {
       farms: farmProfiles,
