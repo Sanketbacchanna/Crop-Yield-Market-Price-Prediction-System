@@ -13,13 +13,18 @@ const formatNumber = (value) =>
     maximumFractionDigits: 2,
   });
 
-function AdvancedCropRecommendation() {
+function AdvancedCropRecommendation({
+  initialSelection = {},
+  onSelectionChange,
+}) {
   const [districts, setDistricts] = useState([]);
   const [seasons, setSeasons] = useState([]);
 
-  const [district, setDistrict] = useState("");
-  const [season, setSeason] = useState("");
-  const [area, setArea] = useState("1");
+  const [district, setDistrict] = useState(initialSelection.district || "");
+  const [season, setSeason] = useState(initialSelection.season || "");
+  const [area, setArea] = useState(
+    initialSelection.area ? String(initialSelection.area) : "1"
+  );
   const [year, setYear] = useState(
     new Date().getFullYear()
   );
@@ -137,6 +142,7 @@ function AdvancedCropRecommendation() {
     setYear(new Date().getFullYear());
     setResult(null);
     setError("");
+    onSelectionChange?.({ district: "", season: "", area: "1" });
   }
 
   return (
@@ -165,6 +171,7 @@ function AdvancedCropRecommendation() {
               onChange={(event) => {
                 setDistrict(event.target.value);
                 setResult(null);
+                onSelectionChange?.({ district: event.target.value });
               }}
               required
             >
@@ -188,6 +195,7 @@ function AdvancedCropRecommendation() {
               onChange={(event) => {
                 setSeason(event.target.value);
                 setResult(null);
+                onSelectionChange?.({ season: event.target.value });
               }}
               required
             >
@@ -215,6 +223,7 @@ function AdvancedCropRecommendation() {
               onChange={(event) => {
                 setArea(event.target.value);
                 setResult(null);
+                onSelectionChange?.({ area: event.target.value });
               }}
               required
             />

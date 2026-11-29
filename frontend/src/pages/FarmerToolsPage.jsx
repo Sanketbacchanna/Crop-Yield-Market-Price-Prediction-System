@@ -80,6 +80,7 @@ function FarmerToolsPage({
   recommendations,
   onNavigate,
   isOnline,
+  initialView = "calendar",
 }) {
   const userId = currentUser?.user_id;
   const plannerKey = userId ? `crop_prediction_calendar_${userId}` : "";
@@ -183,12 +184,16 @@ function FarmerToolsPage({
       : "Your district, season, soil information, and estimated yield";
 
   return (
-    <section className="farmer-tools page-section">
+    <section className={`farmer-tools farmer-tools-view-${initialView} page-section`}>
       <div className="section-heading">
         <div>
           <p className="section-eyebrow">KARNATAKA FARMER TOOLKIT</p>
-          <h2>Plan your growing season</h2>
-          <p>Calendar guidance, personal farm tasks, and official scheme links.</p>
+          <h2>{initialView === "schemes" ? "Government schemes" : "Farming calendar"}</h2>
+          <p>
+            {initialView === "schemes"
+              ? "Explore official agriculture programmes and farmer services."
+              : "Calendar guidance and personal tasks for your growing season."}
+          </p>
         </div>
       </div>
 
@@ -395,7 +400,7 @@ function FarmerToolsPage({
         </div>
       </section>
 
-      <section className="business-panel" aria-labelledby="personal-recommendations-title">
+      <section className="business-panel recommendations-panel" aria-labelledby="personal-recommendations-title">
         <div className="business-panel-heading">
           <div>
             <p className="section-eyebrow">PERSONALIZED FOR YOUR FARM</p>

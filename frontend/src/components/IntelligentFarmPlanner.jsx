@@ -33,14 +33,20 @@ function IntelligentFarmPlanner({
   farmsLoading = false,
   farmsError = "",
   onNavigate,
+  sharedSelection = {},
+  onSelectionChange,
 }) {
   const [districts, setDistricts] = useState([]);
-  const [farmId, setFarmId] = useState("");
-  const [district, setDistrict] = useState("");
-  const [area, setArea] = useState("1");
+  const [farmId, setFarmId] = useState(
+    sharedSelection.farmId ? String(sharedSelection.farmId) : ""
+  );
+  const [district, setDistrict] = useState(sharedSelection.district || "");
+  const [area, setArea] = useState(
+    sharedSelection.area ? String(sharedSelection.area) : "1"
+  );
   const [soil, setSoil] = useState("");
   const [irrigation, setIrrigation] = useState("");
-  const [season, setSeason] = useState("");
+  const [season, setSeason] = useState(sharedSelection.season || "");
   const [year, setYear] = useState(
     new Date().getFullYear()
   );
@@ -66,6 +72,29 @@ function IntelligentFarmPlanner({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPlan, setShowPlan] = useState(false);
+
+  const selectedFarm = farms.find(
+    (item) => String(item.farm_id) === farmId
+  );
+
+  useEffect(() => {
+    onSelectionChange?.({
+      farmId,
+      district,
+      crop: selectedCrop?.crop_name || selectedFarm?.primary_crop || sharedSelection.crop || "",
+      season,
+      area,
+    });
+  }, [
+    farmId,
+    district,
+    selectedCrop,
+    selectedFarm,
+    sharedSelection.crop,
+    season,
+    area,
+    onSelectionChange,
+  ]);
 
   useEffect(() => {
     const controller = new AbortController();

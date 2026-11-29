@@ -16,12 +16,14 @@ function SettingsPage({
   farms,
   cropHistory,
   farmDistricts,
+  farmDistrictError = "",
   farmsLoading,
   farmsError,
   onFarmSave,
   onFarmDelete,
   onCropHistorySave,
   onCropHistoryDelete,
+  profileOnly = false,
 }) {
   const [form, setForm] = useState(() => ({
     name: currentUser?.name || "",
@@ -151,9 +153,13 @@ function SettingsPage({
     <section className="dashboard-section page-section settings-page" id="settings">
       <div className="section-heading settings-heading">
         <div>
-          <p className="section-eyebrow">PROFILE</p>
-          <h2>Settings & Profile</h2>
-          <p>Manage your account, security, and access preferences.</p>
+          <p className="section-eyebrow">{profileOnly ? "ACCOUNT" : "PROFILE"}</p>
+          <h2>{profileOnly ? "User profile" : "Settings & My Farms"}</h2>
+          <p>
+            {profileOnly
+              ? "Review and update your account details and security."
+              : "Manage your farms, records, account, and access preferences."}
+          </p>
         </div>
       </div>
 
@@ -175,7 +181,13 @@ function SettingsPage({
         </div>
       </div>
 
-      <div className="settings-summary" aria-label="Account summary">
+      {farmDistrictError && (
+        <p className="settings-message is-error" role="alert">
+          {farmDistrictError}
+        </p>
+      )}
+
+      {!profileOnly && <div className="settings-summary" aria-label="Account summary">
         <div className="settings-summary-card settings-summary-primary">
           <span className="settings-summary-icon" aria-hidden="true">⌂</span>
           <div>
@@ -197,9 +209,9 @@ function SettingsPage({
             <span>Account status</span>
           </div>
         </div>
-      </div>
+      </div>}
 
-      {currentUser.role === "farmer" && (
+      {currentUser.role === "farmer" && !profileOnly && (
         <>
           <div className="settings-section-heading">
             <span className="settings-section-number">01</span>
@@ -409,7 +421,7 @@ function SettingsPage({
         </div>
       </div>
 
-      {(currentUser.role === "admin" || currentUser.role === "regional_admin") && (
+      {!profileOnly && (currentUser.role === "admin" || currentUser.role === "regional_admin") && (
         <div className="settings-card settings-admin">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h3 style={{ margin: 0 }}>{currentUser.role === "admin" ? "User access management" : `Farmers in ${currentUser.region || "your region"}`}</h3>
