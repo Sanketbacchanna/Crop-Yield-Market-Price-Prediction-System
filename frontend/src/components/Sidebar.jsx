@@ -55,6 +55,17 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
 
         <p className="nav-label">Farm tools</p>
         <a
+          className={`nav-item${activePage === "farm-planner" ? " active" : ""}`}
+          href="#farm-planner"
+          aria-current={
+            activePage === "farm-planner" ? "page" : undefined
+          }
+          onClick={() => navigateTo("farm-planner")}
+        >
+          <span aria-hidden="true">📋</span>
+          Intelligent Farm Planner
+        </a>
+        <a
           className={`nav-item${activePage === "farmer-tools" ? " active" : ""}`}
           href="#farmer-tools"
           aria-current={activePage === "farmer-tools" ? "page" : undefined}

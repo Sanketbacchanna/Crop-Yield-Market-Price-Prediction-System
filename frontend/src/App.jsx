@@ -1,5 +1,4 @@
 import { createAdvancedYieldPrediction } from "./services/api";
-
 import {
   lazy,
   Suspense,
@@ -55,13 +54,23 @@ import "./App.css";
 
 const pages = {
   dashboard: lazy(() => import("./pages/DashboardPage")),
+
+  "farm-planner": lazy(() => import("./pages/FarmPlannerPage")),
+
   "market-price": lazy(() => import("./pages/MarketPricePage")),
+
   "yield-prediction": lazy(() => import("./pages/CropYieldPage")),
+
   "crop-recommendation": lazy(() => import("./pages/CropRecommendationPage")),
+
   "farmer-tools": lazy(() => import("./pages/FarmerToolsPage")),
+
   "business-insights": lazy(() => import("./pages/BusinessInsightsPage")),
+
   weather: lazy(() => import("./pages/WeatherPage")),
+
   "prediction-history": lazy(() => import("./pages/PredictionHistoryPage")),
+
   settings: lazy(() => import("./pages/SettingsPage")),
 };
 
@@ -1060,6 +1069,15 @@ function App() {
       marketPricePreview,
       marketPricePreviewLoading,
       marketPricePreviewError,
+    },
+    "farm-planner": {
+      farms: farmProfiles,
+      farmsLoading: farmProfilesLoading,
+      farmsError: farmProfilesError,
+      onNavigate: (pageId) => {
+        window.location.hash = pageId;
+        setActivePage(pageId);
+      },
     },
     "market-price": {
       initialFilters: marketPricePrefill,
