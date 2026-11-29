@@ -348,10 +348,6 @@ function DashboardPage({
 
       </section>
 
-      <footer className="sd-footer">
-        🌱 AgriPredict — Empowering smarter farming decisions.
-      </footer>
-
     </main>
   );
 }
