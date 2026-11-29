@@ -1,4 +1,13 @@
 import { useState } from "react";
+import {
+  Download,
+  LogOut,
+  Menu,
+  Moon,
+  Sun,
+  UserRound,
+  X,
+} from "lucide-react";
 
 function DashboardHeader({
   onMenuClick,
@@ -26,9 +35,7 @@ function DashboardHeader({
           aria-controls="primary-navigation"
           aria-expanded={isMenuOpen}
         >
-          <span />
-          <span />
-          <span />
+          {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
 
         <div className="top-header-brand">
@@ -54,10 +61,7 @@ function DashboardHeader({
           aria-controls="profile-menu"
           title="Profile"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.25" />
-            <path d="M5.5 20c.7-3.25 3.1-5 6.5-5s5.8 1.75 6.5 5" />
-          </svg>
+          <UserRound size={19} aria-hidden="true" />
         </button>
         {profileOpen && (
           <div className="profile-menu" id="profile-menu">
@@ -98,6 +102,7 @@ function DashboardHeader({
                   onInstall?.();
                 }}
               >
+                <Download size={15} aria-hidden="true" />
                 Install AgriPredict
               </button>
             )}
@@ -109,6 +114,7 @@ function DashboardHeader({
                 onLogout?.();
               }}
             >
+              <LogOut size={15} aria-hidden="true" />
               Logout
             </button>
           </div>
@@ -120,44 +126,13 @@ function DashboardHeader({
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           aria-pressed={theme === "dark"}
         >
-          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+          <span aria-hidden="true">
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </span>
           <span>{theme === "dark" ? "Light" : "Dark"}</span>
         </button>
       </div>
     </header>
-  );
-}
-
-export function DashboardIntro() {
-  return (
-    <section className="dashboard-intro">
-      <div className="intro-content">
-        <p className="intro-eyebrow">🌿 SMART AGRICULTURE PLATFORM</p>
-
-        <h2>
-          Make smarter decisions
-          <br />
-          for your <span>next harvest.</span>
-        </h2>
-
-        <p className="intro-description">
-          Use data-driven predictions to improve your farming yield
-          <br className="desktop-break" /> and productivity.
-        </p>
-      </div>
-
-      <div className="intro-visual">
-        <span className="scene-cloud scene-cloud-one">☁</span>
-        <span className="scene-cloud scene-cloud-two">☁</span>
-        <span className="scene-drone">🚁</span>
-        <span className="scene-mountain scene-mountain-back" />
-        <span className="scene-mountain scene-mountain-front" />
-        <span className="scene-tree scene-tree-one">🌲</span>
-        <span className="scene-tree scene-tree-two">🌳</span>
-        <span className="scene-house">🏡</span>
-        <span className="scene-field">🌾  🌱  🌾  🌱  🌾</span>
-      </div>
-    </section>
   );
 }
 

@@ -1,13 +1,16 @@
 import AdvancedCropRecommendation from
   "../components/AdvancedCropRecommendation";
 
-function CropRecommendationPage() {
+function CropRecommendationPage({ initialSelection, onSelectionChange }) {
   return (
     <section
       className="dashboard-section page-section"
       id="crop-recommendation"
     >
-      <AdvancedCropRecommendation />
+      <AdvancedCropRecommendation
+        initialSelection={initialSelection}
+        onSelectionChange={onSelectionChange}
+      />
     </section>
   );
 }

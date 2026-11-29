@@ -9,6 +9,8 @@ function CropYieldPage({
   marketPricePreview,
   marketPricePreviewLoading,
   marketPricePreviewError,
+  initialSelection,
+  onSelectionChange,
 }) {
   return (
     <section
@@ -36,6 +38,8 @@ function CropYieldPage({
         marketPricePreview={marketPricePreview}
         marketPricePreviewLoading={marketPricePreviewLoading}
         marketPricePreviewError={marketPricePreviewError}
+        initialSelection={initialSelection}
+        onSelectionChange={onSelectionChange}
       />
     </section>
   );

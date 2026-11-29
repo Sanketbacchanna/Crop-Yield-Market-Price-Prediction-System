@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import DashboardHeader from "./components/DashboardHeader";
 import Sidebar from "./components/Sidebar";
 import {
@@ -14,13 +15,9 @@ import {
   API_BASE_URL,
   createFarmProfile,
   createCropHistory,
-  createPriceForecast,
-  createYieldPrediction,
   deleteFarmProfile,
   deleteCropHistory,
-  getAgriculturalRecords,
   getCrops,
-  getCropRecommendations,
   getAdminUsers,
   getRegionUsers,
   getCurrentUser,
@@ -51,6 +48,7 @@ import {
   saveCachedCropHistory,
 } from "./utils/offlineStorage";
 import "./App.css";
+import "./design-system.css";
 
 const pages = {
   dashboard: lazy(() => import("./pages/DashboardPage")),
@@ -65,20 +63,19 @@ const pages = {
 
   "farmer-tools": lazy(() => import("./pages/FarmerToolsPage")),
 
-  "business-insights": lazy(() => import("./pages/BusinessInsightsPage")),
+  "nearby-mandis": lazy(() => import("./pages/NearbyMandisPage")),
+
+  calendar: lazy(() => import("./pages/FarmerToolsPage")),
+
+  "government-schemes": lazy(() => import("./pages/FarmerToolsPage")),
 
   weather: lazy(() => import("./pages/WeatherPage")),
 
   "prediction-history": lazy(() => import("./pages/PredictionHistoryPage")),
 
   settings: lazy(() => import("./pages/SettingsPage")),
-};
 
-const INITIAL_PRICES = {
-  previousMonth: "2800",
-  previousTwoMonths: "2750",
-  previousThreeMonths: "2700",
-  averagePrice: "2750",
+  "user-profile": lazy(() => import("./pages/SettingsPage")),
 };
 
 const MARKET_COMMODITY_NAMES = {
@@ -103,6 +100,16 @@ const MARKET_DISTRICT_NAMES = {
   Shivamogga: "Shimoga",
   Tumakuru: "Tumkur",
   Vijayapura: "Bijapur",
+};
+
+const EMPTY_SHARED_SELECTION = {
+  farmId: "",
+  district: "",
+  crop: "",
+  season: "",
+  area: "",
+  marketId: "",
+  market: "",
 };
 
 function getStoredUser() {
@@ -159,6 +166,7 @@ function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authNotice, setAuthNotice] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const isAuthenticated = Boolean(authToken && currentUser);
 
   useEffect(() => {
@@ -190,16 +198,7 @@ function App() {
   }, [theme]);
 
   const [cropOptions, setCropOptions] = useState([]);
-  const [cropId, setCropId] = useState("1");
-  const [prices, setPrices] = useState(INITIAL_PRICES);
-  const [priceResult, setPriceResult] = useState(null);
-  const [priceError, setPriceError] = useState("");
-  const [priceLoading, setPriceLoading] = useState(false);
 
-  const [agriculturalRecords, setAgriculturalRecords] = useState([]);
-  const [selectedAgriculturalId, setSelectedAgriculturalId] = useState("");
-  const [farmArea, setFarmArea] = useState("");
-  const [agriculturalError, setAgriculturalError] = useState("");
   const [yieldDistricts, setYieldDistricts] = useState([]);
   const [yieldDistrictError, setYieldDistrictError] = useState("");
   const [farmProfileState, setFarmProfileState] = useState({
@@ -209,23 +208,20 @@ function App() {
     error: "",
   });
 
-  const [yieldResult, setYieldResult] = useState(null);
   const [marketPricePrefill, setMarketPricePrefill] = useState(null);
-  const [marketPricePreview, setMarketPricePreview] = useState([]);
-  const [marketPricePreviewLoading, setMarketPricePreviewLoading] = useState(false);
-  const [marketPricePreviewError, setMarketPricePreviewError] = useState("");
-  const [yieldLoading, setYieldLoading] = useState(false);
-  const [yieldError, setYieldError] = useState("");
   const [yieldHistory, setYieldHistory] = useState([]);
   const [yieldHistoryLoading, setYieldHistoryLoading] = useState(true);
   const [yieldHistoryError, setYieldHistoryError] = useState("");
   const [cropHistory, setCropHistory] = useState([]);
 
-  const [recommendationResult, setRecommendationResult] = useState(null);
-  const [recommendationLoading, setRecommendationLoading] = useState(false);
-  const [recommendationError, setRecommendationError] = useState("");
-  const [recommendationDistrict, setRecommendationDistrict] = useState("");
-  const [recommendationSeason, setRecommendationSeason] = useState("");
+  const [sharedSelectionState, setSharedSelectionState] = useState(() => ({
+    userId: currentUser?.user_id ?? null,
+    value: EMPTY_SHARED_SELECTION,
+  }));
+  const sharedSelection =
+    sharedSelectionState.userId === (currentUser?.user_id ?? null)
+      ? sharedSelectionState.value
+      : EMPTY_SHARED_SELECTION;
 
   const [advancedYieldResult, setAdvancedYieldResult] = useState(null);
   const [advancedYieldLoading, setAdvancedYieldLoading] = useState(false);
@@ -264,6 +260,11 @@ function App() {
     setPendingCropHistoryCount(0);
     setPriceHistory([]);
     setYieldHistory([]);
+    setSharedSelectionState({
+      userId: null,
+      value: EMPTY_SHARED_SELECTION,
+    });
+    setMarketPricePrefill(null);
   }, []);
 
   const handleLogout = () => {
@@ -694,15 +695,6 @@ function App() {
 
         const normalizedCrops = Array.isArray(crops) ? crops : [];
         setCropOptions(normalizedCrops);
-
-        if (normalizedCrops.length > 0) {
-          const firstCropId = String(normalizedCrops[0].crop_id);
-          setCropId((current) =>
-            normalizedCrops.some((crop) => String(crop.crop_id) === current)
-              ? current
-              : firstCropId
-          );
-        }
       } catch {
         if (active) {
           setCropOptions([]);
@@ -728,7 +720,6 @@ function App() {
       const results = await Promise.allSettled([
         getPriceHistory(),
         getYieldHistory(),
-        getAgriculturalRecords(),
         getYieldDistricts(),
         getCropHistory(),
       ]);
@@ -762,42 +753,27 @@ function App() {
       setYieldHistoryLoading(false);
 
       if (results[2].status === "fulfilled") {
-        const records = results[2].value;
-        setAgriculturalRecords(records);
-        if (records.length > 0) {
-          setSelectedAgriculturalId(String(records[0].agricultural_id));
-        }
-      } else {
-        setAgriculturalError(
-          getErrorMessage(
-            results[2].reason,
-            "Unable to load agricultural records."
-          )
-        );
-      }
-
-      if (results[3].status === "fulfilled") {
-        setYieldDistricts(results[3].value);
+        setYieldDistricts(results[2].value);
       } else {
         setYieldDistrictError(
           getErrorMessage(
-            results[3].reason,
+            results[2].reason,
             "Unable to load Karnataka districts."
           )
         );
       }
 
-      if (results[4].status === "fulfilled") {
+      if (results[3].status === "fulfilled") {
         try {
           const userId = currentUser?.user_id;
           const pending = getPendingCropHistory(userId);
-          const serverHistory = results[4].value;
+          const serverHistory = results[3].value;
           setCropHistory([...pending, ...serverHistory]);
           setPendingCropHistoryCount(pending.length);
           setOfflineSyncError("");
         } catch (error) {
           setOfflineSyncError(error.message || "Unable to load saved crop records.");
-          setCropHistory(results[4].value);
+          setCropHistory(results[3].value);
         }
       } else {
         try {
@@ -827,98 +803,6 @@ function App() {
       active = false;
     };
   }, [isAuthenticated, currentUser?.user_id]);
-
-  function handlePriceChange(field, value) {
-    setPrices((currentPrices) => ({
-      ...currentPrices,
-      [field]: value,
-    }));
-  }
-
-  async function handlePriceSubmit(event) {
-    event.preventDefault();
-    setPriceLoading(true);
-    setPriceResult(null);
-    setPriceError("");
-
-    try {
-      setPriceResult(await createPriceForecast({ cropId, prices }));
-      await loadPriceHistory();
-    } catch (error) {
-      setPriceError(getErrorMessage(error, "Unable to connect to the API."));
-    } finally {
-      setPriceLoading(false);
-    }
-  }
-
-  async function handleYieldSubmit(event, cropName, district, area) {
-    event.preventDefault();
-    if (!selectedAgriculturalId) {
-      setYieldError("Please select an agricultural record.");
-      return;
-    }
-
-    setYieldLoading(true);
-    setYieldError("");
-    setYieldResult(null);
-    setMarketPricePreview([]);
-    setMarketPricePreviewError("");
-
-    try {
-      const prediction = await createYieldPrediction(
-        selectedAgriculturalId,
-        cropName,
-        district,
-        area
-      );
-      setYieldResult(prediction);
-      setMarketPricePrefill({
-        state: "Karnataka",
-        district:
-          MARKET_DISTRICT_NAMES[prediction.district || district] ||
-          prediction.district ||
-          district,
-        commodity:
-          MARKET_COMMODITY_NAMES[prediction.crop_name || cropName] ||
-          prediction.crop_name ||
-          cropName,
-      });
-
-      const marketParams = new URLSearchParams({
-        state: "Karnataka",
-        district:
-          MARKET_DISTRICT_NAMES[prediction.district || district] ||
-          prediction.district ||
-          district,
-        commodity:
-          MARKET_COMMODITY_NAMES[prediction.crop_name || cropName] ||
-          prediction.crop_name ||
-          cropName,
-        page: "1",
-        limit: "5",
-      });
-      setMarketPricePreviewLoading(true);
-      try {
-        const marketResponse = await fetch(
-          `${API_BASE_URL}/market-price/history?${marketParams}`
-        );
-        if (!marketResponse.ok) throw new Error("Market prices are unavailable.");
-        const marketData = await marketResponse.json();
-        setMarketPricePreview(marketData.data || []);
-      } catch (marketError) {
-        setMarketPricePreviewError(
-          marketError.message || "Unable to load market prices."
-        );
-      } finally {
-        setMarketPricePreviewLoading(false);
-      }
-      await loadYieldHistory();
-    } catch (error) {
-      setYieldError(getErrorMessage(error, "Unable to predict crop yield."));
-    } finally {
-      setYieldLoading(false);
-    }
-  }
 
   async function handleAdvancedYieldSubmit(event, payload) {
     event.preventDefault();
@@ -1013,37 +897,53 @@ function App() {
     }
   }
 
-  async function handleCropRecommendation(event, areaAcres, district, season) {
-    event.preventDefault();
+  const navigateToPage = useCallback((pageId) => {
+    window.location.hash = pageId;
+    setActivePage(pageId);
+    setMenuOpen(false);
+  }, []);
 
-    setRecommendationLoading(true);
-    setRecommendationError("");
-    setRecommendationResult(null);
+  const handleSharedSelectionChange = useCallback((nextSelection) => {
+    const userId = currentUser?.user_id ?? null;
+    setSharedSelectionState((current) => {
+      const currentSelection =
+        current.userId === userId ? current.value : EMPTY_SHARED_SELECTION;
+      const next = {
+        ...currentSelection,
+        ...nextSelection,
+      };
+      return Object.keys(next).every(
+        (key) => next[key] === currentSelection[key]
+      )
+        ? current
+        : { userId, value: next };
+    });
+  }, [currentUser?.user_id]);
 
-    try {
-      const selectedRecord = agriculturalRecords.find(
-        (record) =>
-          String(record.agricultural_id) === String(selectedAgriculturalId)
-      );
-      setRecommendationResult(
-        await getCropRecommendations(
-          areaAcres,
-          district,
-          season,
-          selectedRecord?.crop_year
-        )
-      );
-    } catch (error) {
-      setRecommendationError(
-        getErrorMessage(
-          error,
-          "Unable to connect to the crop recommendation API."
-        )
-      );
-    } finally {
-      setRecommendationLoading(false);
-    }
-  }
+  const settingsPageProps = {
+    currentUser,
+    isOnline,
+    pendingCropHistoryCount,
+    offlineSyncError,
+    farms: farmProfiles,
+    farmDistricts: yieldDistricts,
+    farmDistrictError: yieldDistrictError,
+    farmsLoading: farmProfilesLoading,
+    farmsError: farmProfilesError,
+    cropHistory,
+    onFarmSave: handleFarmSave,
+    onFarmDelete: handleFarmDelete,
+    onCropHistorySave: handleCropHistorySave,
+    onCropHistoryDelete: handleCropHistoryDelete,
+    onProfileUpdate: handleProfileUpdate,
+    onPasswordResetRequest: handlePasswordResetRequest,
+    onEmailVerificationRequest: handleEmailVerificationRequest,
+    onEmailVerification: handleEmailVerification,
+    onLogout: handleLogout,
+    loadAdminUsers: getAdminUsers,
+    loadRegionUsers: getRegionUsers,
+    onAdminUserUpdate: updateAdminUserRole,
+  };
 
   const pageProps = {
     dashboard: {
@@ -1051,37 +951,36 @@ function App() {
       farms: farmProfiles,
       farmsLoading: farmProfilesLoading,
       farmsError: farmProfilesError,
+      yieldHistory,
+      priceHistory,
       weatherLoading,
       weatherError,
       liveLocation,
       liveWeather,
       liveLocationLoading,
-      onNavigate: (pageId) => {
-        window.location.hash = pageId;
-        setActivePage(pageId);
-      },
+      onNavigate: navigateToPage,
     },
     "farm-planner": {
       farms: farmProfiles,
       farmsLoading: farmProfilesLoading,
       farmsError: farmProfilesError,
-      onNavigate: (pageId) => {
-        window.location.hash = pageId;
-        setActivePage(pageId);
-      },
+      sharedSelection,
+      onSelectionChange: handleSharedSelectionChange,
+      districts: yieldDistricts,
+      crops: cropOptions,
+      userId: currentUser?.user_id,
+      onNavigate: navigateToPage,
     },
     "market-price": {
-      initialFilters: marketPricePrefill,
+      initialFilters: {
+        ...marketPricePrefill,
+        district: sharedSelection.district || marketPricePrefill?.district,
+        commodity: sharedSelection.crop || marketPricePrefill?.commodity,
+        marketId: sharedSelection.marketId || marketPricePrefill?.marketId,
+        market: sharedSelection.market || marketPricePrefill?.market,
+      },
+      onSelectionChange: handleSharedSelectionChange,
       liveLocation,
-      cropId,
-      crops: cropOptions,
-      onCropChange: setCropId,
-      prices,
-      onPriceChange: handlePriceChange,
-      onSubmit: handlePriceSubmit,
-      loading: priceLoading,
-      error: priceError,
-      result: priceResult,
     },
     "yield-prediction": {
       onSubmit: handleAdvancedYieldSubmit,
@@ -1091,37 +990,43 @@ function App() {
       marketPricePreview: advancedMarketPreview,
       marketPricePreviewLoading: advancedMarketLoading,
       marketPricePreviewError: advancedMarketError,
+      initialSelection: sharedSelection,
+      onSelectionChange: handleSharedSelectionChange,
     },
     "crop-recommendation": {
-      districts: yieldDistricts,
-      district: recommendationDistrict,
-      onDistrictChange: setRecommendationDistrict,
-      season: recommendationSeason,
-      onSeasonChange: setRecommendationSeason,
-      area: farmArea,
-      onAreaChange: setFarmArea,
-      onAgriculturalChange: setSelectedAgriculturalId,
-      onSubmit: handleCropRecommendation,
-      loading: recommendationLoading,
-      error: recommendationError || agriculturalError || yieldDistrictError,
-      result: recommendationResult,
+      initialSelection: sharedSelection,
+      onSelectionChange: handleSharedSelectionChange,
     },
     "farmer-tools": {
       currentUser,
       farms: farmProfiles,
       cropHistory,
       crops: cropOptions,
-      recommendations: recommendationResult,
-      onNavigate: (pageId) => {
-        window.location.hash = pageId;
-        setActivePage(pageId);
-      },
+      onNavigate: navigateToPage,
       isOnline,
     },
-    "business-insights": {
-      districts: yieldDistricts,
+    "nearby-mandis": {
+      liveLocation,
       crops: cropOptions,
-      userId: currentUser?.user_id,
+      initialCommodity: sharedSelection.crop,
+    },
+    calendar: {
+      currentUser,
+      farms: farmProfiles,
+      cropHistory,
+      crops: cropOptions,
+      onNavigate: navigateToPage,
+      isOnline,
+      initialView: "calendar",
+    },
+    "government-schemes": {
+      currentUser,
+      farms: farmProfiles,
+      cropHistory,
+      crops: cropOptions,
+      onNavigate: navigateToPage,
+      isOnline,
+      initialView: "schemes",
     },
     weather: {
       weatherLoading,
@@ -1130,29 +1035,8 @@ function App() {
       liveWeather,
       liveLocationLoading,
     },
-    settings: {
-      currentUser,
-      isOnline,
-      pendingCropHistoryCount,
-      offlineSyncError,
-      farms: farmProfiles,
-      farmDistricts: yieldDistricts,
-      farmsLoading: farmProfilesLoading,
-      farmsError: farmProfilesError,
-      cropHistory,
-      onFarmSave: handleFarmSave,
-      onFarmDelete: handleFarmDelete,
-      onCropHistorySave: handleCropHistorySave,
-      onCropHistoryDelete: handleCropHistoryDelete,
-      onProfileUpdate: handleProfileUpdate,
-      onPasswordResetRequest: handlePasswordResetRequest,
-      onEmailVerificationRequest: handleEmailVerificationRequest,
-      onEmailVerification: handleEmailVerification,
-      onLogout: handleLogout,
-      loadAdminUsers: getAdminUsers,
-      loadRegionUsers: getRegionUsers,
-      onAdminUserUpdate: updateAdminUserRole,
-    },
+    settings: settingsPageProps,
+    "user-profile": { ...settingsPageProps, profileOnly: true },
     "prediction-history": {
       yieldHistory,
       yieldHistoryLoading,
@@ -1258,15 +1142,29 @@ function App() {
               {authMode !== "forgot" && (
                 <label className="auth-field">
                   {authMode === "reset" ? "New password" : "Password"}
-                  <input
-                    type="password"
-                    autoComplete={authMode === "reset" ? "new-password" : authMode === "register" ? "new-password" : "current-password"}
-                    value={authForm.password}
-                    onChange={(event) => setAuthForm((current) => ({ ...current, password: event.target.value }))}
-                    required
-                    minLength={6}
-                    placeholder={authMode === "reset" ? "At least 6 characters" : "Enter your password"}
-                  />
+                  <div className="auth-password-field">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      autoComplete={authMode === "reset" ? "new-password" : authMode === "register" ? "new-password" : "current-password"}
+                      value={authForm.password}
+                      onChange={(event) => setAuthForm((current) => ({ ...current, password: event.target.value }))}
+                      required
+                      minLength={6}
+                      placeholder={authMode === "reset" ? "At least 6 characters" : "Enter your password"}
+                    />
+                    <button
+                      type="button"
+                      className="auth-password-toggle"
+                      onClick={() => setShowPassword((visible) => !visible)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showPassword}
+                    >
+                      {showPassword
+                        ? <EyeOff size={16} aria-hidden="true" />
+                        : <Eye size={16} aria-hidden="true" />}
+                      {showPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
                 </label>
               )}
 
@@ -1352,8 +1250,7 @@ function App() {
         onInstall={handleInstallApp}
         theme={theme}
         onProfileClick={() => {
-          window.location.hash = "settings";
-          setActivePage("settings");
+          navigateToPage("user-profile");
         }}
         onThemeToggle={() =>
           setTheme((current) => (current === "dark" ? "light" : "dark"))
@@ -1363,8 +1260,9 @@ function App() {
         <Sidebar
           isOpen={menuOpen}
           activePage={activePage}
-          onNavigate={setActivePage}
+          onNavigate={navigateToPage}
           onClose={() => setMenuOpen(false)}
+          onLogout={handleLogout}
         />
         {menuOpen && (
           <button

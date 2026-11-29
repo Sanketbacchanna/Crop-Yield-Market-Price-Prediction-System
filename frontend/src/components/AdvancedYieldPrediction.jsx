@@ -1,5 +1,5 @@
 import "./AdvancedYieldPrediction.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   getAdvancedYieldDistricts,
@@ -16,7 +16,10 @@ function AdvancedYieldPrediction({
   marketPricePreview = [],
   marketPricePreviewLoading = false,
   marketPricePreviewError = "",
+  initialSelection = {},
+  onSelectionChange,
 }) {
+  const initialSelectionRef = useRef(initialSelection);
   // ========================================
   // FORM STATES
   // ========================================
@@ -25,7 +28,7 @@ function AdvancedYieldPrediction({
   const [crops, setCrops] = useState([]);
   const [seasons, setSeasons] = useState([]);
 
-  const [district, setDistrict] = useState("");
+  const [district, setDistrict] = useState(initialSelection.district || "");
   const [crop, setCrop] = useState("");
   const [season, setSeason] = useState("");
 
@@ -33,7 +36,9 @@ function AdvancedYieldPrediction({
     new Date().getFullYear()
   );
 
-  const [area, setArea] = useState("");
+  const [area, setArea] = useState(
+    initialSelection.area ? String(initialSelection.area) : ""
+  );
 
   // ========================================
   // LOADING AND ERROR STATES
@@ -77,7 +82,12 @@ function AdvancedYieldPrediction({
           controller.signal
         );
 
-        setDistricts(data.districts || []);
+        const options = data.districts || [];
+        setDistricts(options);
+        const initialDistrict = initialSelectionRef.current.district;
+        if (initialDistrict && options.includes(initialDistrict)) {
+          setDistrict(initialDistrict);
+        }
       } catch (error) {
         if (!controller.signal.aborted) {
           setDistrictError(
@@ -123,7 +133,15 @@ function AdvancedYieldPrediction({
           controller.signal
         );
 
-        setCrops(data.crops || []);
+        const options = data.crops || [];
+        setCrops(options);
+        const requestedCrop = String(
+          initialSelectionRef.current.crop || ""
+        ).trim().toLowerCase();
+        const matchingCrop = options.find(
+          (item) => String(item).trim().toLowerCase() === requestedCrop
+        );
+        if (matchingCrop) setCrop(matchingCrop);
       } catch (error) {
         if (!controller.signal.aborted) {
           setCropError(
@@ -168,7 +186,15 @@ function AdvancedYieldPrediction({
           controller.signal
         );
 
-        setSeasons(data.seasons || []);
+        const options = data.seasons || [];
+        setSeasons(options);
+        const requestedSeason = String(
+          initialSelectionRef.current.season || ""
+        ).trim().toLowerCase();
+        const matchingSeason = options.find(
+          (item) => String(item).trim().toLowerCase() === requestedSeason
+        );
+        if (matchingSeason) setSeason(matchingSeason);
       } catch (error) {
         if (!controller.signal.aborted) {
           setSeasonError(
@@ -311,12 +337,14 @@ function AdvancedYieldPrediction({
     setCrops([]);
     setSeasons([]);
     setLocationMessage("");
+    onSelectionChange?.({ district: value, crop: "", season: "" });
   }
 
   function changeCrop(value) {
     setCrop(value);
     setSeason("");
     setSeasons([]);
+    onSelectionChange?.({ crop: value, season: "" });
   }
 
   // ========================================
@@ -536,9 +564,10 @@ function AdvancedYieldPrediction({
 
                 <select
                   value={season}
-                  onChange={(event) =>
-                    setSeason(event.target.value)
-                  }
+                  onChange={(event) => {
+                    setSeason(event.target.value);
+                    onSelectionChange?.({ season: event.target.value });
+                  }}
                   disabled={
                     !crop ||
                     seasonLoading ||
@@ -598,9 +627,10 @@ function AdvancedYieldPrediction({
                   step="any"
                   value={area}
                   placeholder="Enter land area"
-                  onChange={(event) =>
-                    setArea(event.target.value)
-                  }
+                  onChange={(event) => {
+                    setArea(event.target.value);
+                    onSelectionChange?.({ area: event.target.value });
+                  }}
                   disabled={loading}
                   required
                 />

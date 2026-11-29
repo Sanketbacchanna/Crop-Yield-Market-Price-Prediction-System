@@ -1,0 +1,833 @@
+:root {
+  color-scheme: light;
+  --agri-forest: #193f32;
+  --agri-forest-deep: #123126;
+  --agri-sage: #e4ece4;
+  --agri-sage-strong: #cad9cc;
+  --agri-cream: #f7f6ef;
+  --agri-white: #ffffff;
+  --agri-ink: #1d2b25;
+  --agri-muted: #68766e;
+  --agri-line: #e1e8e1;
+  --agri-danger: #a63d35;
+  --agri-success: #2b7049;
+  --agri-shadow: 0 16px 42px rgba(27, 55, 39, 0.08);
+  --agri-radius: 18px;
+  --background: var(--agri-cream);
+  --surface: var(--agri-white);
+  --surface-soft: #f2f5ef;
+  --text: var(--agri-ink);
+  --text-secondary: var(--agri-muted);
+  --border: var(--agri-line);
+  --primary: var(--agri-forest);
+  --primary-dark: var(--agri-forest-deep);
+  --primary-light: var(--agri-sage);
+  --sidebar-width: 264px;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --agri-forest: #9dc9aa;
+  --agri-forest-deep: #c3ddc8;
+  --agri-sage: #263c30;
+  --agri-sage-strong: #3a5542;
+  --agri-cream: #101b16;
+  --agri-white: #17251e;
+  --agri-ink: #e7efe8;
+  --agri-muted: #a8b7ab;
+  --agri-line: #304337;
+  --agri-danger: #ff9a8f;
+  --agri-success: #a1d6ae;
+  --agri-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+  --background: var(--agri-cream);
+  --surface: var(--agri-white);
+  --surface-soft: #1d2d23;
+  --text: var(--agri-ink);
+  --text-secondary: var(--agri-muted);
+  --border: var(--agri-line);
+  --primary: var(--agri-forest);
+  --primary-dark: var(--agri-forest-deep);
+  --primary-light: var(--agri-sage);
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #8bb79a;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding-bottom: 0;
+  background: var(--background);
+}
+
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  min-height: 76px;
+  height: 76px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 4px 20px rgba(24, 51, 36, 0.035);
+  backdrop-filter: blur(18px);
+}
+
+.top-header-brand h1,
+.top-header-brand span {
+  color: var(--text);
+}
+
+.top-header-brand span {
+  color: var(--text-secondary);
+}
+
+.top-header-logo {
+  width: 118px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.top-header-actions {
+  position: relative;
+}
+
+.menu-button,
+.profile-button,
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.menu-button {
+  display: none;
+}
+
+.menu-button:hover,
+.profile-button:hover,
+.theme-toggle:hover {
+  border-color: var(--agri-sage-strong);
+  background: var(--surface-soft);
+  transform: none;
+}
+
+.profile-button svg {
+  stroke: currentColor;
+}
+
+.profile-menu {
+  z-index: 150;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--agri-shadow);
+}
+
+.profile-menu-heading span,
+.profile-menu-status,
+.profile-menu-link {
+  color: var(--text-secondary);
+}
+
+.profile-menu-link:hover {
+  color: var(--agri-forest);
+  background: var(--surface-soft);
+}
+
+.app-layout {
+  min-height: calc(100vh - 76px);
+  align-items: stretch;
+  gap: 0;
+  background: var(--background);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 76px;
+  bottom: 0;
+  left: 0;
+  z-index: 110;
+  width: var(--sidebar-width);
+  height: auto;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
+  transform: translateX(0);
+  transition: transform 220ms ease;
+}
+
+.menu-closed .sidebar,
+.menu-open .sidebar {
+  display: flex;
+}
+
+.menu-closed .sidebar {
+  transform: translateX(0);
+}
+
+.menu-open .sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 12px;
+}
+
+.sidebar-nav-group {
+  margin-bottom: 25px;
+}
+
+.nav-label {
+  margin: 0 12px 9px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.nav-item {
+  min-height: 43px;
+  gap: 12px;
+  margin: 3px 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav-item span:first-child {
+  display: inline-flex;
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+  transform: none;
+}
+
+.nav-item.active,
+.nav-item.active:hover {
+  background: var(--agri-sage);
+  color: var(--agri-forest);
+}
+
+.nav-item.active svg {
+  stroke-width: 2.2;
+}
+
+.sidebar-account {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 4px;
+  margin: 0 12px 14px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-account .nav-label {
+  margin-left: 0;
+}
+
+.sidebar-logout {
+  display: flex;
+  width: 100%;
+  min-height: 43px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--agri-danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sidebar-logout:hover {
+  background: color-mix(in srgb, var(--agri-danger) 9%, transparent);
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.main-area {
+  width: calc(100% - var(--sidebar-width));
+  min-width: 0;
+  min-height: calc(100vh - 76px);
+  margin-left: var(--sidebar-width);
+  background: var(--background);
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 34px clamp(20px, 3.2vw, 52px) 58px;
+}
+
+.footer {
+  position: static;
+  height: auto;
+  min-height: 48px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: Manrope, "DM Sans", sans-serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.page-eyebrow {
+  margin: 0 0 8px;
+  color: var(--agri-success);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-description {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.page-header-action {
+  flex: 0 0 auto;
+}
+
+.ui-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.ui-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ui-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.ui-button-primary {
+  background: var(--agri-forest);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(25, 63, 50, 0.14);
+}
+
+.ui-button-primary:hover:not(:disabled) {
+  background: var(--agri-forest-deep);
+}
+
+.ui-button-secondary {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.ui-button-secondary:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+
+.ui-card {
+  border: 1px solid var(--border);
+  border-radius: var(--agri-radius);
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(26, 54, 38, 0.035);
+}
+
+body .app-shell input,
+body .app-shell select,
+body .app-shell textarea {
+  border-color: var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+body .app-shell input:focus,
+body .app-shell select:focus,
+body .app-shell textarea:focus {
+  border-color: #789c80;
+  outline: 3px solid color-mix(in srgb, #789c80 22%, transparent);
+}
+
+body .app-shell .section-heading h2,
+body .app-shell .section-heading h3,
+body .app-shell .business-panel h3,
+body .app-shell .ifp-panel h3 {
+  color: var(--text);
+}
+
+body .app-shell .section-heading h2 {
+  font-family: Manrope, "DM Sans", sans-serif;
+  font-size: clamp(24px, 2.8vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+body .app-shell .section-eyebrow {
+  color: var(--agri-success);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+body .app-shell .section-heading p,
+body .app-shell .business-panel p,
+body .app-shell .ifp-note,
+body .app-shell .page-description {
+  color: var(--text-secondary);
+}
+
+body .app-shell table {
+  color: var(--text);
+}
+
+body .app-shell th {
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+}
+
+body .app-shell td,
+body .app-shell th {
+  border-color: var(--border);
+}
+
+body .app-shell tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+body .app-shell .dashboard-section,
+body .app-shell .business-panel,
+body .app-shell .ifp-panel,
+body .app-shell .amp-filter-panel,
+body .app-shell .amp-stat-card,
+body .app-shell .settings-card,
+body .app-shell .settings-hero,
+body .app-shell .history-card,
+body .app-shell .history-table,
+body .app-shell .nearest-mandi-table-wrapper {
+  border-color: var(--border);
+  border-radius: var(--agri-radius);
+  background-color: var(--surface);
+  box-shadow: 0 5px 18px rgba(26, 54, 38, 0.035);
+}
+
+body .app-shell .business-button,
+body .app-shell .ifp-container button[type="submit"],
+body .app-shell .acr-primary-button,
+body .app-shell .yield-prediction-button {
+  border-radius: 10px;
+  background: var(--agri-forest);
+  color: #fff;
+}
+
+body .app-shell .business-button.secondary,
+body .app-shell .acr-reset-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+body .app-shell .business-error,
+body .app-shell .amp-error,
+body .app-shell .form-error,
+body .app-shell .ifp-error {
+  border-radius: 10px;
+}
+
+body .app-shell .amp-warning {
+  border-color: #e1d6aa;
+  border-radius: 14px;
+  background: #f7f2dc;
+  color: #685a2f;
+}
+
+body .app-shell .amp-warning p {
+  color: #685a2f;
+}
+
+:root[data-theme="dark"] body .app-shell .amp-warning {
+  border-color: #625a37;
+  background: #383322;
+  color: #f0dda0;
+}
+
+:root[data-theme="dark"] body .app-shell .amp-warning p {
+  color: #dccd9b;
+}
+
+.page-loading-skeleton {
+  border-radius: var(--agri-radius);
+  background: var(--surface);
+  box-shadow: var(--agri-shadow);
+}
+
+.ui-empty-state {
+  display: grid;
+  min-height: 160px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.ui-empty-state strong {
+  color: var(--text);
+}
+
+.farmer-tools-view-calendar .recommendations-panel,
+.farmer-tools-view-calendar .schemes-panel,
+.farmer-tools-view-schemes .farmer-calendar-panel,
+.farmer-tools-view-schemes .recommendations-panel,
+.farmer-tools-view-schemes .offline-banner {
+  display: none;
+}
+
+.farm-planner-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 22px;
+}
+
+.farm-planner-view-switch .ui-button.is-selected {
+  border-color: var(--agri-forest);
+  background: var(--agri-sage);
+  color: var(--agri-forest);
+  box-shadow: none;
+}
+
+.nearby-mandis-page {
+  display: grid;
+  gap: 18px;
+}
+
+.nearby-mandis-controls {
+  display: grid;
+  max-width: 430px;
+  gap: 7px;
+}
+
+.nearby-mandis-controls label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nearby-mandis-controls select {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.nearby-mandis-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.nearby-mandis-note svg {
+  flex: 0 0 auto;
+  color: var(--agri-forest);
+}
+
+.nearby-mandis-page .nearest-mandi-section {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--agri-radius);
+  background: var(--surface);
+}
+
+.auth-shell {
+  background: var(--agri-cream);
+}
+
+.auth-card {
+  width: min(1120px, 100%);
+  min-height: 660px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--agri-shadow);
+}
+
+.auth-visual {
+  background:
+    linear-gradient(180deg, rgba(17, 47, 36, 0.18), rgba(17, 47, 36, 0.88)),
+    url("/crops/Rice.png") center / cover,
+    var(--agri-forest);
+}
+
+.auth-content {
+  max-width: 540px;
+}
+
+.auth-field input {
+  min-height: 49px;
+  border-radius: 10px;
+}
+
+.auth-password-field {
+  position: relative;
+  display: flex;
+}
+
+.auth-password-field input {
+  padding-right: 58px;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--agri-forest);
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.auth-submit {
+  background: var(--agri-forest);
+  box-shadow: 0 7px 18px rgba(25, 63, 50, 0.16);
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--agri-forest-deep);
+}
+
+.offline-sync-error {
+  border-radius: 12px;
+}
+
+@media (min-width: 901px) {
+  .menu-closed .sidebar,
+  .menu-open .sidebar {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .top-header {
+    min-height: 68px;
+    height: 68px;
+    padding: 0 18px;
+  }
+
+  .menu-button {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border-radius: 10px;
+  }
+
+  .menu-button span {
+    width: 18px;
+  }
+
+  .sidebar {
+    top: 68px;
+    width: min(300px, calc(100vw - 48px));
+    transform: translateX(-105%);
+    box-shadow: 14px 0 32px rgba(20, 42, 30, 0.14);
+  }
+
+  .menu-closed .sidebar {
+    transform: translateX(-105%);
+  }
+
+  .menu-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 100;
+    display: block;
+    background: rgba(15, 30, 22, 0.42);
+  }
+
+  .main-area {
+    width: 100%;
+    min-height: calc(100vh - 68px);
+    margin-left: 0;
+  }
+
+  .dashboard {
+    padding: 28px 24px 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-header {
+    padding: 0 12px;
+  }
+
+  .top-header-left {
+    gap: 10px;
+  }
+
+  .top-header-logo {
+    width: 80px;
+    height: 44px;
+  }
+
+  .top-header-brand {
+    gap: 7px;
+  }
+
+  .top-header-brand h1 {
+    font-size: 16px;
+  }
+
+  .top-header-brand span {
+    display: none;
+  }
+
+  .theme-toggle {
+    min-width: 38px;
+    padding: 8px;
+  }
+
+  .theme-toggle span:last-child {
+    display: none;
+  }
+
+  .dashboard {
+    padding: 22px 15px 36px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-header h1 {
+    font-size: 27px;
+  }
+
+  .page-header-action {
+    width: 100%;
+  }
+
+  .auth-shell {
+    padding: 12px;
+  }
+
+  .auth-card {
+    border-radius: 18px;
+  }
+
+  .auth-content {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
