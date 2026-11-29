@@ -5,11 +5,8 @@ import {
   History,
   House,
   MapPinned,
-  Settings2,
   Sprout,
-  UserRound,
   Wheat,
-  LogOut,
 } from "lucide-react";
 
 const navigationGroups = [
@@ -37,18 +34,11 @@ const navigationGroups = [
   },
   {
     title: "Management",
-    items: [
-      { id: "prediction-history", label: "Prediction History", icon: History },
-      { id: "settings", label: "Settings & My Farms", icon: Settings2 },
-    ],
-  },
-  {
-    title: "Account",
-    items: [{ id: "user-profile", label: "User Profile", icon: UserRound }],
+    items: [{ id: "prediction-history", label: "Prediction History", icon: History }],
   },
 ];
 
-function Sidebar({ isOpen, activePage, onNavigate, onClose, onLogout }) {
+function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
   function navigateTo(event, pageId) {
     event.preventDefault();
     onNavigate(pageId);
@@ -89,13 +79,6 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose, onLogout }) {
           </div>
         ))}
       </nav>
-
-      <div className="sidebar-account">
-        <button type="button" className="sidebar-logout" onClick={onLogout}>
-          <LogOut size={18} aria-hidden="true" />
-          Logout
-        </button>
-      </div>
     </aside>
   );
 }
