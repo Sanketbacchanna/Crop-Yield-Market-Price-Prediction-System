@@ -593,3 +593,249 @@ export function deleteAdvancedYieldPrediction(
     }
   );
 }
+// =====================================================
+// ADVANCED MARKET PRICE APIs
+// =====================================================
+
+// 1. Get available Karnataka districts
+
+export function getAdvancedMarketDistricts(signal) {
+  return request("/advanced-market/districts", {
+    signal,
+  });
+}
+
+
+// 2. Get commodities available in a district
+
+export function getAdvancedMarketCommodities(
+  district,
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+  });
+
+  return request(
+    `/advanced-market/commodities?${params}`,
+    { signal }
+  );
+}
+
+
+// 3. Get available mandi markets
+
+export function getAdvancedMarketMarkets(
+  district,
+  commodityId = "",
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+  });
+
+  if (commodityId) {
+    params.set("commodity_id", commodityId);
+  }
+
+  return request(
+    `/advanced-market/markets?${params}`,
+    { signal }
+  );
+}
+
+
+// 4. Get available varieties and grades
+
+export function getAdvancedMarketVarieties(
+  district,
+  commodityId,
+  marketId,
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    commodity_id: commodityId,
+    market_id: marketId,
+  });
+
+  return request(
+    `/advanced-market/varieties?${params}`,
+    { signal }
+  );
+}
+
+
+// 5. Get latest available market prices
+
+export function getAdvancedMarketLatest(
+  {
+    district,
+    commodity_id = "",
+    market_id = "",
+    page = 1,
+    limit = 20,
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    page: String(page),
+    limit: String(limit),
+  });
+
+  if (commodity_id) {
+    params.set("commodity_id", commodity_id);
+  }
+
+  if (market_id) {
+    params.set("market_id", market_id);
+  }
+
+  return request(
+    `/advanced-market/latest?${params}`,
+    { signal }
+  );
+}
+
+
+// 6. Get historical market prices
+
+export function getAdvancedMarketHistory(
+  {
+    district,
+    commodity_id,
+    market_id = "",
+    start_date = "",
+    end_date = "",
+    page = 1,
+    limit = 20,
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    commodity_id,
+    page: String(page),
+    limit: String(limit),
+  });
+
+  if (market_id) {
+    params.set("market_id", market_id);
+  }
+
+  if (start_date) {
+    params.set("start_date", start_date);
+  }
+
+  if (end_date) {
+    params.set("end_date", end_date);
+  }
+
+  return request(
+    `/advanced-market/history?${params}`,
+    { signal }
+  );
+}
+
+
+// 7. Get historical market price trends
+
+export function getAdvancedMarketTrends(
+  {
+    district,
+    commodity_id,
+    market_id,
+    variety = "",
+    grade = "",
+    start_date,
+    end_date,
+    interval = "monthly",
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    commodity_id,
+    market_id,
+    variety,
+    grade,
+    start_date,
+    end_date,
+    interval,
+  });
+
+  return request(
+    `/advanced-market/trends?${params}`,
+    { signal }
+  );
+}
+
+
+// 8. Get market dataset coverage
+
+export function getAdvancedMarketCoverage(signal) {
+  return request(
+    "/advanced-market/coverage",
+    { signal }
+  );
+}
+
+
+// 9. Check forecast eligibility and reliability
+
+export function getAdvancedMarketForecastSupport(
+  {
+    district,
+    commodity_id,
+    market_id,
+    variety = "",
+    grade = "",
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    commodity_id,
+    market_id,
+    variety,
+    grade,
+  });
+
+  return request(
+    `/advanced-market/forecast-support?${params}`,
+    { signal }
+  );
+}
+
+
+// 10. Get hybrid historical market price prediction
+
+export function getAdvancedMarketPrediction(
+  {
+    district,
+    commodity_id,
+    market_id,
+    variety = "",
+    grade = "",
+    as_of_date = "",
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    commodity_id,
+    market_id,
+    variety,
+    grade,
+  });
+
+  if (as_of_date) {
+    params.set("as_of_date", as_of_date);
+  }
+
+  return request(
+    `/advanced-market/predict?${params}`,
+    { signal }
+  );
+}
