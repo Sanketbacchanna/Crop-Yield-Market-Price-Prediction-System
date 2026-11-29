@@ -1262,7 +1262,6 @@ function App() {
           activePage={activePage}
           onNavigate={navigateToPage}
           onClose={() => setMenuOpen(false)}
-          onLogout={handleLogout}
         />
         {menuOpen && (
           <button

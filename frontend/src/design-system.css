@@ -133,7 +133,14 @@ textarea:focus-visible {
 }
 
 .menu-button {
-  display: none;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border-radius: 10px;
 }
 
 .menu-button:hover,
@@ -188,7 +195,7 @@ textarea:focus-visible {
   border-right: 1px solid var(--border);
   background: var(--surface);
   box-shadow: none;
-  transform: translateX(0);
+  transform: translateX(-105%);
   transition: transform 220ms ease;
 }
 
@@ -198,7 +205,7 @@ textarea:focus-visible {
 }
 
 .menu-closed .sidebar {
-  transform: translateX(0);
+  transform: translateX(-105%);
 }
 
 .menu-open .sidebar {
@@ -293,14 +300,19 @@ textarea:focus-visible {
 }
 
 .sidebar-overlay {
-  display: none;
+  position: fixed;
+  inset: 76px 0 0;
+  z-index: 100;
+  display: block;
+  border: 0;
+  background: rgba(15, 30, 22, 0.42);
 }
 
 .main-area {
-  width: calc(100% - var(--sidebar-width));
+  width: 100%;
   min-width: 0;
   min-height: calc(100vh - 76px);
-  margin-left: var(--sidebar-width);
+  margin-left: 0;
   background: var(--background);
 }
 
@@ -692,13 +704,6 @@ body .app-shell .amp-warning p {
   border-radius: 12px;
 }
 
-@media (min-width: 901px) {
-  .menu-closed .sidebar,
-  .menu-open .sidebar {
-    transform: translateX(0);
-  }
-}
-
 @media (max-width: 900px) {
   .top-header {
     min-height: 68px;
@@ -707,7 +712,6 @@ body .app-shell .amp-warning p {
   }
 
   .menu-button {
-    display: flex;
     width: 40px;
     height: 40px;
     align-items: center;
