@@ -1,7 +1,104 @@
-function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
-  function navigateTo(pageId) {
+
+const navigationGroups = [
+  {
+    title: "Overview",
+    items: [
+      {
+        id: "dashboard",
+        label: "Dashboard",
+        icon: "▦",
+      },
+    ],
+  },
+  {
+    title: "Smart Farming",
+    items: [
+      {
+        id: "farm-planner",
+        label: "Intelligent Farm Planner",
+        icon: "📋",
+      },
+      {
+        id: "crop-recommendation",
+        label: "Crop Recommendation",
+        icon: "🌱",
+      },
+      {
+        id: "yield-prediction",
+        label: "Crop Yield Prediction",
+        icon: "🌾",
+      },
+      {
+        id: "market-price",
+        label: "Market Price Analysis",
+        icon: "📈",
+      },
+    ],
+  },
+  {
+    title: "Farmer Services",
+    items: [
+      {
+        id: "weather",
+        label: "Weather Information",
+        icon: "🌤️",
+      },
+      {
+        id: "farmer-tools",
+        label: "Calendar & Schemes",
+        icon: "📅",
+      },
+      {
+        id: "business-insights",
+        label: "Business Insights",
+        icon: "📊",
+      },
+    ],
+  },
+  {
+    title: "Management",
+    items: [
+      {
+        id: "prediction-history",
+        label: "Prediction History",
+        icon: "🕒",
+      },
+    ],
+  },
+];
+
+function Sidebar({
+  isOpen,
+  activePage,
+  onNavigate,
+  onClose,
+}) {
+  function navigateTo(event, pageId) {
+    event.preventDefault();
     onNavigate(pageId);
     onClose?.();
+  }
+
+  function renderNavItem(item) {
+    const isActive = activePage === item.id;
+
+    return (
+      <a
+        key={item.id}
+        className={`nav-item${isActive ? " active" : ""}`}
+        href={`#${item.id}`}
+        aria-current={isActive ? "page" : undefined}
+        onClick={(event) =>
+          navigateTo(event, item.id)
+        }
+      >
+        <span aria-hidden="true">
+          {item.icon}
+        </span>
+
+        {item.label}
+      </a>
+    );
   }
 
   return (
@@ -11,110 +108,26 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
       aria-label="Primary navigation"
     >
       <nav className="sidebar-nav">
-        <p className="nav-label">Main</p>
-        <a
-          className={`nav-item${activePage === "dashboard" ? " active" : ""}`}
-          href="#dashboard"
-          aria-current={activePage === "dashboard" ? "page" : undefined}
-          onClick={() => navigateTo("dashboard")}
-        >
-          <span aria-hidden="true">▦</span>
-          Dashboard
-        </a>
+        {navigationGroups.map((group) => (
+          <div
+            className="sidebar-nav-group"
+            key={group.title}
+          >
+            <p className="nav-label">
+              {group.title}
+            </p>
 
-        <p className="nav-label">Predictions</p>
-        <a
-          className={`nav-item${activePage === "crop-recommendation" ? " active" : ""}`}
-          href="#crop-recommendation"
-          aria-current={
-            activePage === "crop-recommendation" ? "page" : undefined
-          }
-          onClick={() => navigateTo("crop-recommendation")}
-        >
-          <span aria-hidden="true">🌾</span>
-          Crop Recommendation
-        </a>
-        <a
-          className={`nav-item${activePage === "market-price" ? " active" : ""}`}
-          href="#market-price"
-          aria-current={activePage === "market-price" ? "page" : undefined}
-          onClick={() => navigateTo("market-price")}
-        >
-          <span aria-hidden="true">📈</span>
-          Market Price
-        </a>
-        <a
-          className={`nav-item${activePage === "yield-prediction" ? " active" : ""}`}
-          href="#yield-prediction"
-          aria-current={activePage === "yield-prediction" ? "page" : undefined}
-          onClick={() => navigateTo("yield-prediction")}
-        >
-          <span aria-hidden="true">🌱</span>
-          Crop Yield
-        </a>
-
-        <p className="nav-label">Farm tools</p>
-        <a
-          className={`nav-item${activePage === "farm-planner" ? " active" : ""}`}
-          href="#farm-planner"
-          aria-current={
-            activePage === "farm-planner" ? "page" : undefined
-          }
-          onClick={() => navigateTo("farm-planner")}
-        >
-          <span aria-hidden="true">📋</span>
-          Intelligent Farm Planner
-        </a>
-        <a
-          className={`nav-item${activePage === "farmer-tools" ? " active" : ""}`}
-          href="#farmer-tools"
-          aria-current={activePage === "farmer-tools" ? "page" : undefined}
-          onClick={() => navigateTo("farmer-tools")}
-        >
-          <span aria-hidden="true">🗓️</span>
-          Calendar & Schemes
-        </a>
-        <a
-          className={`nav-item${activePage === "business-insights" ? " active" : ""}`}
-          href="#business-insights"
-          aria-current={activePage === "business-insights" ? "page" : undefined}
-          onClick={() => navigateTo("business-insights")}
-        >
-          <span aria-hidden="true">📊</span>
-          Business Insights
-        </a>
-
-        <p className="nav-label">Data</p>
-        <a
-          className={`nav-item${activePage === "weather" ? " active" : ""}`}
-          href="#weather"
-          aria-current={activePage === "weather" ? "page" : undefined}
-          onClick={() => navigateTo("weather")}
-        >
-          <span aria-hidden="true">🌦️</span>
-          Weather
-        </a>
-        <a
-          className={`nav-item${activePage === "prediction-history" ? " active" : ""}`}
-          href="#prediction-history"
-          aria-current={activePage === "prediction-history" ? "page" : undefined}
-          onClick={() => navigateTo("prediction-history")}
-        >
-          <span aria-hidden="true">📋</span>
-          Prediction History
-        </a>
+            {group.items.map(renderNavItem)}
+          </div>
+        ))}
       </nav>
 
       <div className="sidebar-bottom">
-        <a
-          className={`nav-item${activePage === "settings" ? " active" : ""}`}
-          href="#settings"
-          aria-current={activePage === "settings" ? "page" : undefined}
-          onClick={() => navigateTo("settings")}
-        >
-          <span aria-hidden="true">⚙️</span>
-          Settings
-        </a>
+        {renderNavItem({
+          id: "settings",
+          label: "Settings & My Farms",
+          icon: "⚙️",
+        })}
       </div>
     </aside>
   );

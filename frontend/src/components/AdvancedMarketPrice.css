@@ -220,3 +220,133 @@
     flex: 1;
   }
 }
+
+/* ========================================
+   UNIFIED MARKET NAVIGATION
+======================================== */
+
+.amp-unified-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  margin: 24px 0;
+  background: #f1f5f2;
+  border: 1px solid #dce6de;
+  border-radius: 14px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.amp-tab-button {
+  flex: 1;
+  padding: 13px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #52675a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.amp-tab-button:hover {
+  background: #e1eee4;
+  color: #176b3a;
+}
+
+.amp-tab-button.active {
+  background: #207a43;
+  color: #ffffff;
+  border-color: #207a43;
+  box-shadow: 0 4px 12px rgba(32, 122, 67, 0.18);
+}
+
+.amp-tab-button:focus-visible {
+  outline: 2px solid #45a568;
+  outline-offset: 2px;
+}
+
+.amp-tab-content {
+  min-width: 0;
+  animation: ampFadeIn 0.25s ease;
+}
+
+.amp-forecast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.amp-nearest-mandi {
+  margin-top: 16px;
+}
+
+@keyframes ampFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .amp-unified-tabs,
+.dark .amp-unified-tabs,
+.dark-mode .amp-unified-tabs {
+  background: #18271e;
+  border-color: #304638;
+}
+
+[data-theme="dark"] .amp-tab-button,
+.dark .amp-tab-button,
+.dark-mode .amp-tab-button {
+  color: #b9cfc0;
+}
+
+[data-theme="dark"] .amp-tab-button:hover,
+.dark .amp-tab-button:hover,
+.dark-mode .amp-tab-button:hover {
+  background: #294333;
+}
+
+[data-theme="dark"] .amp-tab-button.active,
+.dark .amp-tab-button.active,
+.dark-mode .amp-tab-button.active {
+  background: #207a43;
+  color: #ffffff;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .amp-unified-tabs {
+    gap: 5px;
+    padding: 6px;
+    margin: 16px 0;
+  }
+
+  .amp-tab-button {
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amp-tab-content {
+    animation: none;
+  }
+
+  .amp-tab-button {
+    transition: none;
+  }
+}

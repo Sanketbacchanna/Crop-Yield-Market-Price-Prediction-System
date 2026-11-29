@@ -1,3 +1,4 @@
+import NearestMandi from "./NearestMandi";
 import AdvancedMarketLatest from "./AdvancedMarketLatest";
 import AdvancedMarketHistory from "./AdvancedMarketHistory";
 import AdvancedMarketTrends from "./AdvancedMarketTrends";
@@ -19,7 +20,11 @@ const formatNumber = (value) =>
     ? "—"
     : Number(value).toLocaleString("en-IN");
 
-function AdvancedMarketPrice() {
+function AdvancedMarketPrice({
+  initialFilters,
+  liveLocation,
+}) {
+  const [activeTab, setActiveTab] = useState("latest");
   // Selection states
   const [district, setDistrict] = useState("");
   const [commodityId, setCommodityId] = useState("");
@@ -268,7 +273,7 @@ function AdvancedMarketPrice() {
           AGRICULTURAL MARKET INTELLIGENCE
         </p>
 
-        <h2>Advanced Market Price</h2>
+        <h2>Market Price Analysis</h2>
 
         <p>
           Explore Karnataka mandi observations,
@@ -512,42 +517,110 @@ function AdvancedMarketPrice() {
         </div>
       )}
       {/* Latest Market Prices */}
-      <AdvancedMarketLatest
-        district={district}
-        commodityId={commodityId}
-        marketId={marketId}
-      />
+      
+      {/* Market navigation */}
+      <div
+        className="amp-unified-tabs"
+        role="group"
+        aria-label="Market analysis sections"
+      >
+        {[
+          { id: "latest", label: "Latest Prices" },
+          { id: "history", label: "Historical Prices" },
+          { id: "trends", label: "Market Trends" },
+          { id: "forecast", label: "Price Forecast" },
+          { id: "nearby", label: "Nearby Mandis" },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`amp-tab-button ${
+              activeTab === tab.id ? "active" : ""
+            }`}
+            aria-pressed={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-      {/* Historical Market Prices */}
-      <AdvancedMarketHistory
-        district={district}
-        commodityId={commodityId}
-        marketId={marketId}
-      />
-      <AdvancedMarketTrends
-        district={district}
-        commodityId={commodityId}
-        marketId={marketId}
-        variety={variety}
-        grade={grade}
-        selectedSeries={selectedSeries}
-      />
-      <AdvancedMarketPrediction
-        district={district}
-        commodityId={commodityId}
-        marketId={marketId}
-        variety={variety}
-        grade={grade}
-        selectedSeries={selectedSeries}
-      />
-      <AdvancedMarketReliability
-        district={district}
-        commodityId={commodityId}
-        marketId={marketId}
-        variety={variety}
-        grade={grade}
-        selectedSeries={selectedSeries}
-      />
+      {/* Market tab content */}
+      <div className="amp-tab-content">
+
+        {activeTab === "latest" && (
+          <AdvancedMarketLatest
+            district={district}
+            commodityId={commodityId}
+            marketId={marketId}
+          />
+        )}
+
+        {activeTab === "history" && (
+          <AdvancedMarketHistory
+            district={district}
+            commodityId={commodityId}
+            marketId={marketId}
+          />
+        )}
+
+        {activeTab === "trends" && (
+          <AdvancedMarketTrends
+            district={district}
+            commodityId={commodityId}
+            marketId={marketId}
+            variety={variety}
+            grade={grade}
+            selectedSeries={selectedSeries}
+          />
+        )}
+
+        {activeTab === "forecast" && (
+          <div className="amp-forecast-content">
+
+            <AdvancedMarketPrediction
+              district={district}
+              commodityId={commodityId}
+              marketId={marketId}
+              variety={variety}
+              grade={grade}
+              selectedSeries={selectedSeries}
+            />
+
+            <AdvancedMarketReliability
+              district={district}
+              commodityId={commodityId}
+              marketId={marketId}
+              variety={variety}
+              grade={grade}
+              selectedSeries={selectedSeries}
+            />
+
+          </div>
+        )}
+
+        {activeTab === "nearby" && (
+          <div className="amp-nearest-mandi">
+
+            <div className="amp-warning">
+              Nearby market prices and units require
+              verification. Distances are geographic,
+              not road travel distances. Do not use
+              unverified prices as selling advice.
+            </div>
+
+            <NearestMandi
+              liveLocation={liveLocation}
+              commodity={
+                selectedCommodity?.display_name || ""
+              }
+            />
+
+          </div>
+        )}
+
+      </div>
+
     </section>
   );
 }
