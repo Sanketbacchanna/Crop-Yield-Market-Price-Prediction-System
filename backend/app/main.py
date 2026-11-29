@@ -30,12 +30,15 @@ from app.routes.crop_history import router as crop_history_router
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes import advanced_yield
 from app.routes import advanced_market
+from app.routes import advanced_crop_recommendation
 
 app = FastAPI(
     title="Crop Yield & Market Price Prediction Portal",
     version="1.0.0"
 )
-
+app.include_router(
+    advanced_crop_recommendation.router
+)
 logger = logging.getLogger(__name__)
 cors_origins = [
     origin.strip()

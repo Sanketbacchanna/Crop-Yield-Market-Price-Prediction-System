@@ -839,3 +839,44 @@ export function getAdvancedMarketPrediction(
     { signal }
   );
 }
+// ============================================
+// ADVANCED CROP RECOMMENDATION APIs
+// ============================================
+
+export function getAdvancedRecommendationDistricts(signal) {
+  return request(
+    "/advanced-crop-recommendation/districts",
+    { signal }
+  );
+}
+
+export function getAdvancedRecommendationSeasons(signal) {
+  return request(
+    "/advanced-crop-recommendation/seasons",
+    { signal }
+  );
+}
+
+export function getAdvancedCropRecommendations(
+  {
+    district,
+    season,
+    area_acres,
+    year = new Date().getFullYear(),
+    limit = 5,
+  },
+  signal
+) {
+  const params = new URLSearchParams({
+    district,
+    season,
+    area_acres: String(area_acres),
+    year: String(year),
+    limit: String(limit),
+  });
+
+  return request(
+    `/advanced-crop-recommendation/recommend?${params}`,
+    { signal }
+  );
+}
