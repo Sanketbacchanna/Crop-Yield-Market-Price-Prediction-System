@@ -154,7 +154,7 @@ function SettingsPage({
       <div className="section-heading settings-heading">
         <div>
           <p className="section-eyebrow">{profileOnly ? "ACCOUNT" : "PROFILE"}</p>
-          <h2>{profileOnly ? "User profile" : "Settings & My Farms"}</h2>
+          {profileOnly && <h2>User profile</h2>}
           <p>
             {profileOnly
               ? "Review and update your account details and security."
