@@ -324,9 +324,6 @@ textarea:focus-visible {
 }
 
 .footer {
-  position: static;
-  height: auto;
-  min-height: 48px;
   border-top: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
