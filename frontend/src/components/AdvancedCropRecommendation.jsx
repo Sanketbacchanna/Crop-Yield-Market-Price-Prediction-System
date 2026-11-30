@@ -443,22 +443,6 @@ function AdvancedCropRecommendation({
             ))}
           </div>
 
-          <div className="acr-notice">
-            <h4>Important Information</h4>
-
-            <ul>
-              {result.warnings.map(
-                (warning, index) => (
-                  <li key={index}>{warning}</li>
-                )
-              )}
-
-              <li>
-                Crops with equal scores are ordered
-                using historical coverage and name.
-              </li>
-            </ul>
-          </div>
         </div>
       )}
     </div>

@@ -831,22 +831,6 @@ function AdvancedYieldPrediction({
 
               </div>
 
-              {/* MODEL WARNINGS */}
-
-              {result.warnings?.length > 0 && (
-                <div className="advanced-yield-warnings">
-
-                  <h4>Important Information</h4>
-
-                  <ul>
-                    {result.warnings.map((warning, index) => (
-                      <li key={index}>{warning}</li>
-                    ))}
-                  </ul>
-
-                </div>
-              )}
-
             </>
           ) : (
             <div className="yield-result-empty">
