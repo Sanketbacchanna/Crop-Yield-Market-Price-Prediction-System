@@ -705,6 +705,7 @@ body .app-shell .amp-warning p {
   background: rgba(28, 77, 52, 0.34);
 }
 
+<<<<<<< HEAD
 .auth-mobile-brand,
 .auth-content h2,
 .auth-field,
@@ -789,6 +790,8 @@ body .app-shell .amp-warning p {
   border-radius: 12px;
 }
 
+=======
+>>>>>>> 1c2d43caa3ada664b6953b624e8ebcd94a9cdd36
 @media (max-width: 900px) {
   .top-header {
     min-height: 68px;
