@@ -28,13 +28,13 @@
 .farmer-tools .business-panel-heading h3 {
   margin: 0 0 6px;
   font-family: "Manrope", sans-serif;
-  font-size: 28px;
+  font-size: 30px;
 }
 
 .farmer-tools .business-panel-heading p:not(.section-eyebrow) {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .farmer-tools .business-button {
@@ -71,7 +71,7 @@
   display: grid;
   gap: 6px;
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -99,7 +99,7 @@
   border-radius: 12px;
   background: #f0fdf4;
   color: #166534;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
 }
 
@@ -135,14 +135,14 @@
 .calendar-month h4 {
   margin: 0 0 8px;
   color: var(--primary-dark);
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .calendar-month p,
 .calendar-caveat {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
@@ -153,7 +153,7 @@
   border-radius: 8px;
   background: var(--primary-light);
   color: var(--primary-dark);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -178,7 +178,7 @@
 .planner-section > p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .planner-form {
@@ -192,7 +192,7 @@
   display: grid;
   gap: 6px;
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -242,7 +242,7 @@
 .personal-recommendation-list span,
 .recommendation-price {
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .text-button {
@@ -280,7 +280,7 @@
 .schemes-panel > div:first-child > p:not(.section-eyebrow) {
   margin-top: -6px;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .scheme-grid {
@@ -301,7 +301,7 @@
 
 .scheme-card > span {
   color: var(--primary-dark);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -309,20 +309,20 @@
 
 .scheme-card h4 {
   margin-bottom: 0;
-  font-size: 23px;
+  font-size: 25px;
 }
 
 .scheme-card p,
 .scheme-card small {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
 .scheme-card a {
   color: var(--primary-dark);
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 800;
   text-decoration: none;
 }

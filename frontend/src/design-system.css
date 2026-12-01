@@ -137,7 +137,7 @@ textarea:focus-visible {
   padding: 8px 13px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -258,7 +258,7 @@ textarea:focus-visible {
 .nav-label {
   margin: 0 12px 9px;
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -270,7 +270,7 @@ textarea:focus-visible {
   padding: 9px 12px;
   border-radius: 11px;
   color: var(--text-secondary);
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   text-decoration: none;
   transition: background 160ms ease, color 160ms ease;
@@ -323,7 +323,7 @@ textarea:focus-visible {
   border-radius: 11px;
   background: transparent;
   color: var(--agri-danger);
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   text-align: left;
 }
@@ -361,7 +361,7 @@ textarea:focus-visible {
   background: var(--surface);
   color: var(--text-secondary);
   box-shadow: none;
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .page-header {
@@ -376,7 +376,7 @@ textarea:focus-visible {
   margin: 0;
   color: var(--text);
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: clamp(34px, calc(3.3vw + 5px), 42px);
+  font-size: clamp(36px, calc(3.3vw + 7px), 44px);
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -385,7 +385,7 @@ textarea:focus-visible {
 .page-eyebrow {
   margin: 0 0 8px;
   color: var(--agri-success);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -395,7 +395,7 @@ textarea:focus-visible {
   max-width: 720px;
   margin: 8px 0 0;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.65;
 }
 
@@ -412,7 +412,7 @@ textarea:focus-visible {
   padding: 0 17px;
   border: 1px solid transparent;
   border-radius: 11px;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -479,14 +479,14 @@ body .app-shell .ifp-panel h3 {
 
 body .app-shell .section-heading h2 {
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: clamp(31px, calc(3.1vw + 5px), 39px);
+  font-size: clamp(33px, calc(3.1vw + 7px), 41px);
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
 body .app-shell .section-eyebrow {
   color: var(--agri-success);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -634,7 +634,7 @@ body .app-shell .amp-warning p {
 
 .nearby-mandis-controls label {
   color: var(--text);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -652,7 +652,7 @@ body .app-shell .amp-warning p {
   border-radius: 12px;
   background: var(--surface-soft);
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
@@ -718,7 +718,7 @@ body .app-shell .amp-warning p {
   border: 0;
   background: transparent;
   color: var(--agri-forest);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   transform: translateY(-50%);
 }
@@ -898,7 +898,7 @@ body .app-shell .amp-warning p {
   }
 
   .top-header-brand h1 {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   .top-header-brand span {
@@ -916,7 +916,7 @@ body .app-shell .amp-warning p {
   .top-header.is-guest .header-auth-button {
     min-height: 38px;
     padding: 7px 9px;
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .theme-toggle {
@@ -939,7 +939,7 @@ body .app-shell .amp-warning p {
   }
 
   .page-header h1 {
-    font-size: 35px;
+    font-size: 37px;
   }
 
   .page-header-action {

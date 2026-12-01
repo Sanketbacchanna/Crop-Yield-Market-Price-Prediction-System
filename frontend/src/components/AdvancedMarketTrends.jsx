@@ -482,13 +482,13 @@ function MarketTrendChart({
                     <XAxis
                       dataKey="period"
                       tickFormatter={formatDate}
-                      tick={{ fontSize: 17 }}
+                      tick={{ fontSize: 19 }}
                       minTickGap={30}
                     />
 
                     <YAxis
                       tickFormatter={formatNumber}
-                      tick={{ fontSize: 17 }}
+                      tick={{ fontSize: 19 }}
                       width={75}
                     />
 
