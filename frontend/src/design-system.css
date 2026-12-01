@@ -132,6 +132,39 @@ textarea:focus-visible {
   box-shadow: none;
 }
 
+.header-auth-button {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.header-auth-button-secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.header-auth-button-primary {
+  border-color: #1b5e20;
+  background: #1b5e20;
+  color: #fff;
+}
+
+.header-auth-button-secondary:hover {
+  border-color: var(--agri-sage-strong);
+  background: var(--surface-soft);
+}
+
+.header-auth-button-primary:hover {
+  border-color: #123126;
+  background: #123126;
+}
+
 .menu-button {
   display: flex;
   width: 40px;
@@ -870,6 +903,20 @@ body .app-shell .amp-warning p {
 
   .top-header-brand span {
     display: none;
+  }
+
+  .top-header.is-guest .top-header-brand-copy {
+    display: none;
+  }
+
+  .top-header.is-guest .top-header-actions {
+    gap: 6px;
+  }
+
+  .top-header.is-guest .header-auth-button {
+    min-height: 38px;
+    padding: 7px 9px;
+    font-size: 14px;
   }
 
   .theme-toggle {

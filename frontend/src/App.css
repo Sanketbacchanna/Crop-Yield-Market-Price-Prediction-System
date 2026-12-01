@@ -4356,6 +4356,11 @@ button {
   margin-top: 22px;
 }
 
+.auth-back-dashboard {
+  display: block;
+  margin-bottom: 16px;
+}
+
 .auth-role-note {
   margin: 18px 0 0;
   color: #889387;

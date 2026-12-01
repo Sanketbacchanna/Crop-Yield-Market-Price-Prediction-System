@@ -147,6 +147,9 @@ function App() {
   );
   const [currentUser, setCurrentUser] = useState(getStoredUser);
   const [installPrompt, setInstallPrompt] = useState(null);
+  const [showAuthPage, setShowAuthPage] = useState(() =>
+    new URLSearchParams(window.location.search).has("reset_token")
+  );
   const [theme, setTheme] = useState(() =>
     localStorage.getItem("agripredict_theme") === "dark" ? "dark" : "light"
   );
@@ -255,6 +258,8 @@ function App() {
     logoutUser();
     setAuthToken("");
     setCurrentUser(null);
+    setMenuOpen(false);
+    setShowAuthPage(false);
     setCropHistory([]);
     setCropHistoryLoaded(false);
     setPendingCropHistoryCount(0);
@@ -270,6 +275,8 @@ function App() {
   const handleLogout = () => {
     logoutCurrentUser();
     setAuthError("");
+    setActivePage("dashboard");
+    window.location.hash = "dashboard";
   };
 
   useEffect(() => {
@@ -352,6 +359,7 @@ function App() {
       setPriceHistory([]);
       setYieldHistory([]);
       setAuthForm({ name: "", email: "", password: "", phone: "", region: "" });
+      setShowAuthPage(false);
     } catch (error) {
       setAuthError(getErrorMessage(error, "Unable to authenticate."));
     } finally {
@@ -897,11 +905,24 @@ function App() {
     }
   }
 
+  const openAuthPage = useCallback((mode) => {
+    setAuthMode(mode);
+    setAuthError("");
+    setAuthNotice("");
+    setShowAuthPage(true);
+    setMenuOpen(false);
+  }, []);
+
   const navigateToPage = useCallback((pageId) => {
+    if (!isAuthenticated && pageId !== "dashboard") {
+      openAuthPage("login");
+      return;
+    }
+
     window.location.hash = pageId;
     setActivePage(pageId);
     setMenuOpen(false);
-  }, []);
+  }, [isAuthenticated, openAuthPage]);
 
   const handleSharedSelectionChange = useCallback((nextSelection) => {
     const userId = currentUser?.user_id ?? null;
@@ -949,8 +970,8 @@ function App() {
     dashboard: {
       currentUser,
       farms: farmProfiles,
-      farmsLoading: farmProfilesLoading,
-      farmsError: farmProfilesError,
+      farmsLoading: isAuthenticated && farmProfilesLoading,
+      farmsError: isAuthenticated ? farmProfilesError : "",
       yieldHistory,
       priceHistory,
       weatherLoading,
@@ -1048,9 +1069,10 @@ function App() {
       loadPriceHistory,
     },
   };
-  const ActivePage = pages[activePage];
+  const visiblePage = isAuthenticated ? activePage : "dashboard";
+  const ActivePage = pages[visiblePage];
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated && showAuthPage) {
     return (
       <div className="auth-shell">
         <div className="auth-corner-brand">
@@ -1070,6 +1092,13 @@ function App() {
           </aside>
 
           <section className="auth-content" aria-labelledby="auth-title">
+            <button
+              type="button"
+              className="auth-text-button auth-back-dashboard"
+              onClick={() => setShowAuthPage(false)}
+            >
+              ← Back to dashboard
+            </button>
             <p className="auth-eyebrow">
               {authMode === "register" ? "CREATE YOUR ACCOUNT" : authMode === "reset" ? "ACCOUNT RECOVERY" : "WELCOME TO AGRIPREDICT"}
             </p>
@@ -1237,12 +1266,15 @@ function App() {
   return (
     <div className="app-shell">
       <DashboardHeader
+        isAuthenticated={isAuthenticated}
         isMenuOpen={menuOpen}
         onMenuClick={() => setMenuOpen((isOpen) => !isOpen)}
         isOnline={isOnline}
         pendingCropHistoryCount={pendingCropHistoryCount}
         currentUser={currentUser}
         onLogout={handleLogout}
+        onLogin={() => openAuthPage("login")}
+        onRegister={() => openAuthPage("register")}
         canInstall={Boolean(installPrompt)}
         onInstall={handleInstallApp}
         theme={theme}
@@ -1254,13 +1286,15 @@ function App() {
         }
       />
       <div className={`app-layout ${menuOpen ? "menu-open" : "menu-closed"}`}>
-        <Sidebar
-          isOpen={menuOpen}
-          activePage={activePage}
-          onNavigate={navigateToPage}
-          onClose={() => setMenuOpen(false)}
-        />
-        {menuOpen && (
+        {isAuthenticated && (
+          <Sidebar
+            isOpen={menuOpen}
+            activePage={activePage}
+            onNavigate={navigateToPage}
+            onClose={() => setMenuOpen(false)}
+          />
+        )}
+        {isAuthenticated && menuOpen && (
           <button
             type="button"
             className="sidebar-overlay"
@@ -1289,7 +1323,7 @@ function App() {
                 </div>
               }
             >
-              <ActivePage {...pageProps[activePage]} />
+              <ActivePage {...pageProps[visiblePage]} />
             </Suspense>
           </main>
           <footer className="footer">

@@ -49,39 +49,43 @@ function DashboardPage({
   weatherError,
   onNavigate,
 }) {
-  const [advancedPredictionCount, setAdvancedPredictionCount] = useState(null);
-  const [predictionLoading, setPredictionLoading] = useState(true);
-  const [predictionError, setPredictionError] = useState("");
+  const [predictionData, setPredictionData] = useState(null);
+  const currentUserId = currentUser?.user_id;
 
   useEffect(() => {
+    if (currentUserId == null) {
+      return undefined;
+    }
+
     const controller = new AbortController();
 
     getAdvancedYieldHistory({ page: 1, limit: 1 }, controller.signal)
       .then((response) => {
         if (controller.signal.aborted) return;
-        setAdvancedPredictionCount(
-          response.total ??
+        setPredictionData({
+          userId: currentUserId,
+          count:
+            response.total ??
             response.total_records ??
             response.total_predictions ??
             response.pagination?.total ??
             response.pagination?.total_records ??
-            null
-        );
+            null,
+          error: "",
+        });
       })
       .catch((error) => {
         if (!controller.signal.aborted) {
-          setAdvancedPredictionCount(null);
-          setPredictionError(
-            error.message || "Saved prediction count is unavailable."
-          );
+          setPredictionData({
+            userId: currentUserId,
+            count: null,
+            error: error.message || "Saved prediction count is unavailable.",
+          });
         }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setPredictionLoading(false);
       });
 
     return () => controller.abort();
-  }, [currentUser?.user_id]);
+  }, [currentUserId]);
 
   const farmList = Array.isArray(farms) ? farms : [];
   const totalArea = farmList.reduce((sum, farm) => {
@@ -91,10 +95,14 @@ function DashboardPage({
   const legacyPredictionCount =
     (Array.isArray(yieldHistory) ? yieldHistory.length : 0) +
     (Array.isArray(priceHistory) ? priceHistory.length : 0);
+  const currentPredictionData =
+    predictionData?.userId === currentUserId ? predictionData : null;
+  const predictionLoading = currentUserId != null && currentPredictionData == null;
+  const predictionError = currentPredictionData?.error || "";
   const predictionCount =
-    advancedPredictionCount == null
+    currentPredictionData?.count == null
       ? null
-      : advancedPredictionCount + legacyPredictionCount;
+      : currentPredictionData.count + legacyPredictionCount;
   const name =
     currentUser?.full_name ||
     currentUser?.name ||
@@ -110,9 +118,13 @@ function DashboardPage({
   return (
     <section className="smart-dashboard">
       <PageHeader
-        eyebrow="YOUR FARMING WORKSPACE"
-        title={`Welcome back, ${name}`}
-        description="A clear view of your farm, with practical tools for your next decision."
+        eyebrow={currentUser ? "YOUR FARMING WORKSPACE" : "SMART AGRICULTURE PORTAL"}
+        title={currentUser ? `Welcome back, ${name}` : "Welcome to AgriPredict"}
+        description={
+          currentUser
+            ? "A clear view of your farm, with practical tools for your next decision."
+            : "Explore smart farming tools, crop insights, and market information."
+        }
         action={
           <span className="sd-date">
             <CalendarDays size={16} aria-hidden="true" />
@@ -155,7 +167,13 @@ function DashboardPage({
           <div>
             <span>Registered farms</span>
             <strong>
-              {farmsLoading ? "…" : farmsError ? "—" : farmList.length}
+              {!currentUser
+                ? "—"
+                : farmsLoading
+                  ? "…"
+                  : farmsError
+                    ? "—"
+                    : farmList.length}
             </strong>
             {farmsError && <small className="sd-metric-error">{farmsError}</small>}
           </div>
@@ -167,13 +185,15 @@ function DashboardPage({
           <div>
             <span>Registered farmland</span>
             <strong>
-              {farmsLoading
-                ? "…"
-                : farmsError
-                  ? "—"
-                  : `${totalArea.toLocaleString("en-IN", {
-                      maximumFractionDigits: 2,
-                    })} acres`}
+              {!currentUser
+                ? "—"
+                : farmsLoading
+                  ? "…"
+                  : farmsError
+                    ? "—"
+                    : `${totalArea.toLocaleString("en-IN", {
+                        maximumFractionDigits: 2,
+                      })} acres`}
             </strong>
             {farmsError && <small className="sd-metric-error">{farmsError}</small>}
           </div>
@@ -187,7 +207,7 @@ function DashboardPage({
             <strong>
               {predictionLoading ? "…" : predictionCount ?? "—"}
             </strong>
-            {predictionError && (
+            {currentUserId != null && predictionError && (
               <small className="sd-metric-error">{predictionError}</small>
             )}
           </div>
