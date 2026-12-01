@@ -153,6 +153,10 @@ function App() {
   const [theme, setTheme] = useState(() =>
     localStorage.getItem("agripredict_theme") === "dark" ? "dark" : "light"
   );
+  const [language, setLanguage] = useState(() => {
+    const savedLanguage = localStorage.getItem("agripredict_language");
+    return ["en", "kn", "hi"].includes(savedLanguage) ? savedLanguage : "en";
+  });
   const [passwordResetToken, setPasswordResetToken] = useState(
     () => new URLSearchParams(window.location.search).get("reset_token") || ""
   );
@@ -199,6 +203,11 @@ function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("agripredict_theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    localStorage.setItem("agripredict_language", language);
+  }, [language]);
 
   const [cropOptions, setCropOptions] = useState([]);
 
@@ -1278,6 +1287,8 @@ function App() {
         canInstall={Boolean(installPrompt)}
         onInstall={handleInstallApp}
         theme={theme}
+        language={language}
+        onLanguageChange={setLanguage}
         onProfileClick={() => {
           navigateToPage("user-profile");
         }}

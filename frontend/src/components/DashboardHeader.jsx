@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
+  Check,
   Download,
+  Languages,
   LogOut,
   Menu,
   Moon,
@@ -24,8 +26,16 @@ function DashboardHeader({
   onRegister,
   canInstall = false,
   onInstall,
+  language = "en",
+  onLanguageChange,
 }) {
   const [profileOpen, setProfileOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languages = [
+    { code: "en", label: "English" },
+    { code: "kn", label: "ಕನ್ನಡ" },
+    { code: "hi", label: "हिन्दी" },
+  ];
 
   return (
     <header className={`top-header${isAuthenticated ? "" : " is-guest"}`}>
@@ -57,12 +67,51 @@ function DashboardHeader({
       </div>
 
       <div className="top-header-actions">
+        <div className="language-control">
+          <button
+            type="button"
+            className="language-button"
+            onClick={() => {
+              setProfileOpen(false);
+              setLanguageOpen((isOpen) => !isOpen);
+            }}
+            aria-label="Change language"
+            aria-expanded={languageOpen}
+            aria-controls="language-menu"
+            title="Change language"
+          >
+            <Languages size={18} aria-hidden="true" />
+            <span>{language.toUpperCase()}</span>
+          </button>
+          {languageOpen && (
+            <div className="language-menu" id="language-menu" role="group" aria-label="Choose language">
+              {languages.map((option) => (
+                <button
+                  type="button"
+                  className="language-menu-option"
+                  key={option.code}
+                  aria-pressed={language === option.code}
+                  onClick={() => {
+                    onLanguageChange?.(option.code);
+                    setLanguageOpen(false);
+                  }}
+                >
+                  <span>{option.label}</span>
+                  {language === option.code && <Check size={16} aria-hidden="true" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {isAuthenticated ? (
           <>
             <button
               type="button"
               className="profile-button"
-              onClick={() => setProfileOpen((isOpen) => !isOpen)}
+              onClick={() => {
+                setLanguageOpen(false);
+                setProfileOpen((isOpen) => !isOpen);
+              }}
               aria-label="Open profile menu"
               aria-expanded={profileOpen}
               aria-controls="profile-menu"
