@@ -197,208 +197,212 @@ function FarmerToolsPage({
         </div>
       </div>
 
-      <div className={`offline-banner${isOnline ? "" : " is-offline"}`} role="status">
-        <span aria-hidden="true">{isOnline ? "✓" : "↯"}</span>
-        {isOnline
-          ? "Your calendar tasks are saved on this device and available offline."
-          : "Offline mode: your calendar tasks are saved on this device. Predictions and live services need a connection."}
-      </div>
-
-      <section className="business-panel farmer-calendar-panel" aria-labelledby="crop-calendar-title">
-        <div className="business-panel-heading">
-          <div>
-            <p className="section-eyebrow">SEASONAL PLANNING GUIDE · {region}</p>
-            <h3 id="crop-calendar-title">Crop calendar · {calendarYear}</h3>
-            <p>General month-by-month prompts for Karnataka growing seasons.</p>
+      {initialView === "calendar" && (
+        <>
+          <div className={`offline-banner${isOnline ? "" : " is-offline"}`} role="status">
+            <span aria-hidden="true">{isOnline ? "✓" : "↯"}</span>
+            {isOnline
+              ? "Your calendar tasks are saved on this device and available offline."
+              : "Offline mode: your calendar tasks are saved on this device. Predictions and live services need a connection."}
           </div>
-          <div className="calendar-year-tools">
-            <label>
-              <span>Calendar year</span>
-              <select
-                value={calendarYear}
-                onChange={(event) => setCalendarYear(Number(event.target.value))}
-              >
-                {calendarYears.map((year) => (
-                  <option key={year} value={year}>{year}</option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="business-button secondary page-actions"
-              onClick={() =>
-                downloadExcelCsv(
-                  `crop-calendar-${calendarYear}`,
-                  ["Month", "Planning prompt"],
-                  MONTHLY_GUIDE.map((prompt, index) => [
-                    `${MONTHS[index]} ${calendarYear}`,
-                    prompt,
-                  ])
-                )
-              }
-            >
-              Download calendar for Excel
-            </button>
-          </div>
-        </div>
 
-        <div className="calendar-month-grid">
-          {MONTHS.map((month, index) => {
-            const tasks = plannerItems.filter(
-              (task) =>
-                task.due_date.startsWith(`${calendarYear}-`) &&
-                Number(task.due_date.slice(5, 7)) === index + 1
-            );
-            const fieldEntries = cropHistory.filter((record) => {
-              const date = record.planted_date || "";
-              return (
-                date.startsWith(`${calendarYear}-`) &&
-                Number(date.slice(5, 7)) === index + 1
-              );
-            });
-            const isCurrentMonth =
-              calendarYear === currentYear && new Date().getMonth() === index;
-            return (
-              <article
-                className={`calendar-month${isCurrentMonth ? " is-current-month" : ""}`}
-                key={month}
-              >
-                <h4>{month}</h4>
-                <p>{MONTHLY_GUIDE[index]}</p>
-                {tasks.map((task) => (
-                  <span className="calendar-event" key={task.id}>
-                    {task.due_date.slice(8, 10)} · {task.crop_name}: {task.activity}
-                  </span>
-                ))}
-                {fieldEntries.map((entry) => (
-                  <span className="calendar-event field-record" key={entry.history_id}>
-                    {entry.planted_date.slice(8, 10)} · {entry.crop_name} planted
-                  </span>
-                ))}
-              </article>
-            );
-          })}
-        </div>
-        <p className="calendar-caveat">
-          This is a general planning guide, not a crop-specific sowing prescription.
-          Confirm dates with your local Krishi Vigyan Kendra (KVK) or agriculture office.
-        </p>
+          <section className="business-panel farmer-calendar-panel" aria-labelledby="crop-calendar-title">
+            <div className="business-panel-heading">
+              <div>
+                <p className="section-eyebrow">SEASONAL PLANNING GUIDE · {region}</p>
+                <h3 id="crop-calendar-title">Crop calendar · {calendarYear}</h3>
+                <p>General month-by-month prompts for Karnataka growing seasons.</p>
+              </div>
+              <div className="calendar-year-tools">
+                <label>
+                  <span>Calendar year</span>
+                  <select
+                    value={calendarYear}
+                    onChange={(event) => setCalendarYear(Number(event.target.value))}
+                  >
+                    {calendarYears.map((year) => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className="business-button secondary page-actions"
+                  onClick={() =>
+                    downloadExcelCsv(
+                      `crop-calendar-${calendarYear}`,
+                      ["Month", "Planning prompt"],
+                      MONTHLY_GUIDE.map((prompt, index) => [
+                        `${MONTHS[index]} ${calendarYear}`,
+                        prompt,
+                      ])
+                    )
+                  }
+                >
+                  Download calendar for Excel
+                </button>
+              </div>
+            </div>
 
-        <div className="planner-section">
-          <div>
-            <h4>My field tasks</h4>
-            <p>Tasks are stored on this device; no connection is needed to add or edit them.</p>
-          </div>
-          <form className="planner-form" onSubmit={handleAddTask}>
-            <label>
-              Crop
-              <input
-                list="planner-crop-options"
-                value={form.crop_name}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, crop_name: event.target.value }))
-                }
-                placeholder="e.g. Ragi"
-                maxLength={100}
-                required
-              />
-              <datalist id="planner-crop-options">
-                {crops.map((crop) => (
-                  <option key={crop.crop_id} value={crop.crop_name} />
-                ))}
-              </datalist>
-            </label>
-            <label>
-              Activity
-              <select
-                value={form.activity}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, activity: event.target.value }))
-                }
-              >
-                {["Sowing", "Irrigation", "Fertilizing", "Field check", "Harvest", "Other"].map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Due date
-              <input
-                type="date"
-                value={form.due_date}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, due_date: event.target.value }))
-                }
-                required
-              />
-            </label>
-            <label className="planner-notes">
-              Notes
-              <input
-                value={form.notes}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, notes: event.target.value }))
-                }
-                maxLength={300}
-                placeholder="Optional reminder"
-              />
-            </label>
-            <button type="submit" className="business-button">Save task</button>
-          </form>
-          {error && <p className="business-error" role="alert">{error}</p>}
-          {plannerItems.length === 0 ? (
-            <p className="insights-empty">No personal tasks saved yet.</p>
-          ) : (
-            <ul className="planner-task-list">
-              {plannerItems.map((task) => (
-                <li key={task.id}>
-                  <div>
-                    <strong>{task.due_date} · {task.crop_name} — {task.activity}</strong>
-                    {task.notes && <span>{task.notes}</span>}
-                  </div>
+            <div className="calendar-month-grid">
+              {MONTHS.map((month, index) => {
+                const tasks = plannerItems.filter(
+                  (task) =>
+                    task.due_date.startsWith(`${calendarYear}-`) &&
+                    Number(task.due_date.slice(5, 7)) === index + 1
+                );
+                const fieldEntries = cropHistory.filter((record) => {
+                  const date = record.planted_date || "";
+                  return (
+                    date.startsWith(`${calendarYear}-`) &&
+                    Number(date.slice(5, 7)) === index + 1
+                  );
+                });
+                const isCurrentMonth =
+                  calendarYear === currentYear && new Date().getMonth() === index;
+                return (
+                  <article
+                    className={`calendar-month${isCurrentMonth ? " is-current-month" : ""}`}
+                    key={month}
+                  >
+                    <h4>{month}</h4>
+                    <p>{MONTHLY_GUIDE[index]}</p>
+                    {tasks.map((task) => (
+                      <span className="calendar-event" key={task.id}>
+                        {task.due_date.slice(8, 10)} · {task.crop_name}: {task.activity}
+                      </span>
+                    ))}
+                    {fieldEntries.map((entry) => (
+                      <span className="calendar-event field-record" key={entry.history_id}>
+                        {entry.planted_date.slice(8, 10)} · {entry.crop_name} planted
+                      </span>
+                    ))}
+                  </article>
+                );
+              })}
+            </div>
+            <p className="calendar-caveat">
+              This is a general planning guide, not a crop-specific sowing prescription.
+              Confirm dates with your local Krishi Vigyan Kendra (KVK) or agriculture office.
+            </p>
+
+            <div className="planner-section">
+              <div>
+                <h4>My field tasks</h4>
+                <p>Tasks are stored on this device; no connection is needed to add or edit them.</p>
+              </div>
+              <form className="planner-form" onSubmit={handleAddTask}>
+                <label>
+                  Crop
+                  <input
+                    list="planner-crop-options"
+                    value={form.crop_name}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, crop_name: event.target.value }))
+                    }
+                    placeholder="e.g. Ragi"
+                    maxLength={100}
+                    required
+                  />
+                  <datalist id="planner-crop-options">
+                    {crops.map((crop) => (
+                      <option key={crop.crop_id} value={crop.crop_name} />
+                    ))}
+                  </datalist>
+                </label>
+                <label>
+                  Activity
+                  <select
+                    value={form.activity}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, activity: event.target.value }))
+                    }
+                  >
+                    {["Sowing", "Irrigation", "Fertilizing", "Field check", "Harvest", "Other"].map((item) => (
+                      <option key={item} value={item}>{item}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Due date
+                  <input
+                    type="date"
+                    value={form.due_date}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, due_date: event.target.value }))
+                    }
+                    required
+                  />
+                </label>
+                <label className="planner-notes">
+                  Notes
+                  <input
+                    value={form.notes}
+                    onChange={(event) =>
+                      setForm((current) => ({ ...current, notes: event.target.value }))
+                    }
+                    maxLength={300}
+                    placeholder="Optional reminder"
+                  />
+                </label>
+                <button type="submit" className="business-button">Save task</button>
+              </form>
+              {error && <p className="business-error" role="alert">{error}</p>}
+              {plannerItems.length === 0 ? (
+                <p className="insights-empty">No personal tasks saved yet.</p>
+              ) : (
+                <ul className="planner-task-list">
+                  {plannerItems.map((task) => (
+                    <li key={task.id}>
+                      <div>
+                        <strong>{task.due_date} · {task.crop_name} — {task.activity}</strong>
+                        {task.notes && <span>{task.notes}</span>}
+                      </div>
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => handleDeleteTask(task.id)}
+                        aria-label={`Remove ${task.crop_name} ${task.activity} task`}
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {plannerItems.length > 0 && (
+                <div className="report-actions page-actions">
                   <button
                     type="button"
-                    className="text-button"
-                    onClick={() => handleDeleteTask(task.id)}
-                    aria-label={`Remove ${task.crop_name} ${task.activity} task`}
+                    className="business-button secondary"
+                    onClick={() =>
+                      downloadExcelCsv(
+                        "my-crop-calendar",
+                        ["Crop", "Activity", "Due date", "Notes"],
+                        plannerItems.map((task) => [
+                          task.crop_name,
+                          task.activity,
+                          task.due_date,
+                          task.notes,
+                        ])
+                      )
+                    }
                   >
-                    Remove
+                    Download tasks for Excel
                   </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {plannerItems.length > 0 && (
-            <div className="report-actions page-actions">
-              <button
-                type="button"
-                className="business-button secondary"
-                onClick={() =>
-                  downloadExcelCsv(
-                    "my-crop-calendar",
-                    ["Crop", "Activity", "Due date", "Notes"],
-                    plannerItems.map((task) => [
-                      task.crop_name,
-                      task.activity,
-                      task.due_date,
-                      task.notes,
-                    ])
-                  )
-                }
-              >
-                Download tasks for Excel
-              </button>
-              <button
-                type="button"
-                className="business-button"
-                onClick={() => window.print()}
-              >
-                Print / Save calendar as PDF
-              </button>
+                  <button
+                    type="button"
+                    className="business-button"
+                    onClick={() => window.print()}
+                  >
+                    Print / Save calendar as PDF
+                  </button>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
       <section className="business-panel recommendations-panel" aria-labelledby="personal-recommendations-title">
         <div className="business-panel-heading">
@@ -447,39 +451,41 @@ function FarmerToolsPage({
         )}
       </section>
 
-      <section className="business-panel schemes-panel" aria-labelledby="scheme-suggestions-title">
-        <div>
-          <p className="section-eyebrow">OFFICIAL GOVERNMENT RESOURCES</p>
-          <h3 id="scheme-suggestions-title">Scheme suggestions for Karnataka farmers</h3>
-          <p>
-            Starting points based on your farmer profile and region ({region}); this
-            portal does not determine eligibility or submit applications.
+      {initialView === "schemes" && (
+        <section className="business-panel schemes-panel" aria-labelledby="scheme-suggestions-title">
+          <div>
+            <p className="section-eyebrow">OFFICIAL GOVERNMENT RESOURCES</p>
+            <h3 id="scheme-suggestions-title">Scheme suggestions for Karnataka farmers</h3>
+            <p>
+              Starting points based on your farmer profile and region ({region}); this
+              portal does not determine eligibility or submit applications.
+            </p>
+          </div>
+          <div className="scheme-grid">
+            {SCHEMES.map((scheme) => (
+              <article className="scheme-card" key={scheme.name}>
+                <span>{scheme.category}</span>
+                <h4>{scheme.name}</h4>
+                <p>{scheme.summary}</p>
+                <small>
+                  {firstFarm?.primary_crop
+                    ? `Farm context: ${firstFarm.primary_crop} in ${region}. `
+                    : ""}
+                  {scheme.match}
+                </small>
+                <a href={scheme.url} target="_blank" rel="noreferrer">
+                  Visit official resource <span aria-hidden="true">↗</span>
+                </a>
+                <small className="scheme-source">{scheme.source}</small>
+              </article>
+            ))}
+          </div>
+          <p className="calendar-caveat">
+            Programme rules, dates, and availability can change. Confirm the latest
+            information with the linked government portal or your local agriculture office.
           </p>
-        </div>
-        <div className="scheme-grid">
-          {SCHEMES.map((scheme) => (
-            <article className="scheme-card" key={scheme.name}>
-              <span>{scheme.category}</span>
-              <h4>{scheme.name}</h4>
-              <p>{scheme.summary}</p>
-              <small>
-                {firstFarm?.primary_crop
-                  ? `Farm context: ${firstFarm.primary_crop} in ${region}. `
-                  : ""}
-                {scheme.match}
-              </small>
-              <a href={scheme.url} target="_blank" rel="noreferrer">
-                Visit official resource <span aria-hidden="true">↗</span>
-              </a>
-              <small className="scheme-source">{scheme.source}</small>
-            </article>
-          ))}
-        </div>
-        <p className="calendar-caveat">
-          Programme rules, dates, and availability can change. Confirm the latest
-          information with the linked government portal or your local agriculture office.
-        </p>
-      </section>
+        </section>
+      )}
     </section>
   );
 }
