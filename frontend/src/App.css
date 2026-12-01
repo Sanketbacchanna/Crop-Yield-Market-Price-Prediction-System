@@ -4034,11 +4034,13 @@ button {
    ========================================================= */
 
 .auth-shell {
-  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   padding: 24px;
   background:
     linear-gradient(120deg, rgba(14, 47, 28, 0.5), rgba(17, 54, 31, 0.32)),
@@ -4047,10 +4049,10 @@ button {
 }
 
 .auth-corner-brand {
-  position: absolute;
-  z-index: 1;
-  top: 18px;
-  left: 24px;
+  display: flex;
+  width: min(560px, 100%);
+  height: 66px;
+  align-items: flex-start;
 }
 
 .auth-corner-brand img {
@@ -4073,6 +4075,10 @@ button {
   box-shadow: 0 28px 90px rgba(8, 34, 20, 0.32);
   backdrop-filter: none;
   animation: auth-card-enter 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.auth-shell > .auth-card {
+  min-height: min(700px, calc(100dvh - 124px));
 }
 
 .auth-visual {
@@ -4522,13 +4528,16 @@ button {
 
 @media (max-width: 480px) {
   .auth-corner-brand {
-    top: 12px;
-    left: 14px;
+    height: 54px;
   }
 
   .auth-corner-brand img {
     width: 86px;
     height: 54px;
+  }
+
+  .auth-shell > .auth-card {
+    min-height: min(700px, calc(100dvh - 88px));
   }
 
   .auth-content {
