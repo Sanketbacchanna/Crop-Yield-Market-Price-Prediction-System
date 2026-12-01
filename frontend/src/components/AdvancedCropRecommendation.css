@@ -23,7 +23,7 @@
 }
 
 .acr-header span {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
   color: #bbf7d0;
@@ -31,7 +31,7 @@
 
 .acr-header h2 {
   color: #ffffff;
-  font-size: 31px;
+  font-size: 32px;
   margin: 12px 0;
 }
 
@@ -61,7 +61,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: #334155;
 }
@@ -133,7 +133,7 @@
 }
 
 .acr-result-heading h3 {
-  font-size: 24px;
+  font-size: 25px;
   margin: 0 0 8px;
 }
 
@@ -160,13 +160,13 @@
 .acr-summary-card span {
   display: block;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 10px;
 }
 
 .acr-summary-card strong {
   color: #166534;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 /* Crop Cards */
@@ -194,7 +194,7 @@
 
 .acr-crop-heading h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: 25px;
   color: #14532d;
 }
 
@@ -215,13 +215,13 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
 .acr-score strong {
   color: #15803d;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .acr-progress {
@@ -258,14 +258,14 @@
 
 .acr-metrics span {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: #64748b;
   margin-bottom: 7px;
 }
 
 .acr-metrics strong {
   display: block;
-  font-size: 18px;
+  font-size: 19px;
   color: #1e293b;
   overflow-wrap: anywhere;
 }
@@ -283,7 +283,7 @@
 .acr-reasons h4 {
   color: #166534;
   margin: 0 0 10px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .acr-reasons ul,
@@ -292,20 +292,20 @@
   padding-left: 20px;
   margin: 0;
   line-height: 1.8;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .acr-method {
   margin-top: 16px;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .acr-details {
   border-top: 1px solid #e2e8f0;
   margin-top: 15px;
   padding-top: 15px;
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
@@ -331,7 +331,7 @@
 
 .acr-notice h4 {
   margin: 0 0 12px;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .acr-error {
@@ -369,7 +369,7 @@
   }
 
   .acr-header h2 {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .acr-summary-card {
@@ -377,7 +377,7 @@
   }
 
   .acr-summary-card strong {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .acr-primary-button,

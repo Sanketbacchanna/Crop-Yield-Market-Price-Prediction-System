@@ -211,14 +211,14 @@ button {
 
   background: var(--primary-light);
 
-  font-size: 30px;
+  font-size: 31px;
 }
 .sidebar-brand h2 {
   margin: 0;
 
   color: var(--text);
 
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
 
   letter-spacing: -0.03em;
@@ -231,7 +231,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Navigation */
@@ -249,7 +249,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -281,7 +281,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 
   text-align: left;
@@ -303,7 +303,7 @@ button {
 
   flex-shrink: 0;
 
-  font-size: 20px;
+  font-size: 21px;
 }
 
 
@@ -396,7 +396,7 @@ button {
 
   color: var(--text);
 
-  font-size: 26px;
+  font-size: 27px;
 
   cursor: pointer;
 }
@@ -444,7 +444,7 @@ button {
 
   background: var(--primary-light);
 
-  font-size: 31px;
+  font-size: 32px;
 }
 
 .top-header-logo {
@@ -463,7 +463,7 @@ button {
   margin: 0;
   color: var(--text);
   font-family: "Manrope", sans-serif;
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 800;
 
   letter-spacing: -0.04em;
@@ -473,7 +473,7 @@ button {
   display: block;
   margin-top: 4px;
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 .top-header-status {
@@ -485,7 +485,7 @@ button {
   border-radius: 999px;
   background: #ffffff;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 .status-dot {
@@ -639,7 +639,7 @@ button {
 .summary-card-top span {
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.025em;
 }
@@ -656,7 +656,7 @@ button {
 
   background: var(--primary-light);
 
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .summary-card-value {
@@ -665,7 +665,7 @@ button {
 
   color: var(--text);
 
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 750;
   line-height: 1.1;
 
@@ -700,7 +700,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Card variations */
@@ -768,7 +768,7 @@ button {
 
   color: var(--primary);
 
-  font-size: 13px;
+  font-size: 14px;
 
   font-weight: 800;
 
@@ -778,7 +778,7 @@ button {
 .dashboard-intro h2 {
   margin: 0;
 
-  font-size: clamp(37px, 4.4vw, 59px);
+  font-size: clamp(38px, 4.4vw, 60px);
 
   line-height: 1.05;
 
@@ -798,7 +798,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.7;
 }
 
@@ -821,7 +821,7 @@ button {
 .intro-notice span {
   flex-shrink: 0;
 
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .intro-notice p {
@@ -829,7 +829,7 @@ button {
 
   color: #58645b;
 
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 /* =========================================================
@@ -876,12 +876,12 @@ button {
   top: 25px;
   right: 70px;
 
-  font-size: 46px;
+  font-size: 47px;
 }
 .farm-cloud {
   position: absolute;
 
-  font-size: 35px;
+  font-size: 36px;
 
   opacity: 0.8;
 }
@@ -899,7 +899,7 @@ button {
   right: 95px;
   bottom: 70px;
 
-  font-size: 72px;
+  font-size: 73px;
 
   z-index: 3;
 }
@@ -925,7 +925,7 @@ button {
       #3f8d36
     );
 
-  font-size: 42px;
+  font-size: 43px;
 }
 .intro-visual-circle {
   width: 145px;
@@ -939,7 +939,7 @@ button {
 
   background: #e1f0d8;
 
-  font-size: 75px;
+  font-size: 76px;
 
   transform: rotate(-3deg);
 }
@@ -979,7 +979,7 @@ button {
   }
 
   .dashboard-intro h2 {
-    font-size: 35px;
+    font-size: 36px;
   }
 }
 /* =========================================================
@@ -1012,7 +1012,7 @@ button {
   border-radius: 10px;
   background: #fff7ed;
   color: #9a3412;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* =========================================================
@@ -1034,7 +1034,7 @@ button {
 
 .section-heading h2 {
   margin: 4px 0 6px;
-  font-size: 24px;
+  font-size: 25px;
   color: var(--text);
 }
 
@@ -1046,7 +1046,7 @@ button {
 
 .section-eyebrow {
   margin: 0 0 5px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--primary);
@@ -1062,7 +1062,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1111,7 +1111,7 @@ button {
 
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -1184,7 +1184,7 @@ button {
   }
 
   .section-heading h2 {
-    font-size: 23px;
+    font-size: 24px;
   }
 }
 /* ================================
@@ -1227,7 +1227,7 @@ button {
   justify-content: center;
   border-radius: 14px;
   background: var(--primary-light);
-  font-size: 30px;
+  font-size: 31px;
 }
 
 .recommendation-form-content {
@@ -1236,14 +1236,14 @@ button {
 
 .recommendation-form-content h3 {
   margin: 0 0 7px;
-  font-size: 21px;
+  font-size: 22px;
   color: var(--text);
 }
 
 .recommendation-form-content > p {
   margin: 0 0 20px;
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1257,7 +1257,7 @@ button {
   display: grid;
   gap: 7px;
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -1277,7 +1277,7 @@ button {
 }
 
 .recommendation-form label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
 }
@@ -1340,7 +1340,7 @@ button {
 .recommendation-personalized-context {
   margin: -8px 0 16px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -1352,7 +1352,7 @@ button {
 
 .recommendation-alternatives h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .recommendation-alternative {
@@ -1364,7 +1364,7 @@ button {
   border: 1px solid #e1ebe2;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .recommendation-alternative span {
@@ -1372,7 +1372,7 @@ button {
 }
 
 .recommendation-result-header span {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--primary);
@@ -1387,7 +1387,7 @@ button {
   border-radius: 50%;
   background: var(--primary);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .recommendation-loss-heading {
@@ -1428,18 +1428,18 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 46px;
+  font-size: 47px;
 }
 
 .recommended-crop p {
   margin: 0 0 3px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
 .recommended-crop h3 {
   margin: 0;
-  font-size: 26px;
+  font-size: 27px;
   color: var(--primary-dark);
 }
 
@@ -1451,19 +1451,19 @@ button {
   justify-content: center;
   border-radius: 16px;
   background: #ffffff;
-  font-size: 33px;
+  font-size: 34px;
   box-shadow: 0 4px 12px rgba(31, 41, 35, 0.06);
 }
 
 .recommended-crop p {
   margin: 0 0 4px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
 .recommended-crop h3 {
   margin: 0;
-  font-size: 28px;
+  font-size: 29px;
   color: var(--primary-dark);
 }
 
@@ -1484,12 +1484,12 @@ button {
 .recommendation-stats span {
   display: block;
   margin-bottom: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
 .recommendation-stats strong {
-  font-size: 20px;
+  font-size: 21px;
   color: var(--text);
 }
 
@@ -1512,7 +1512,7 @@ button {
 
 .profitability-summary-heading span {
   color: #397447;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -1520,12 +1520,12 @@ button {
 .profitability-summary-heading h4 {
   margin: 4px 0 0;
   color: #183a21;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .profitability-summary-heading > strong {
   color: #166534;
-  font-size: 28px;
+  font-size: 29px;
   white-space: nowrap;
 }
 
@@ -1546,12 +1546,12 @@ button {
 .profitability-stats span,
 .profitability-expenses span {
   color: #5b7561;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .profitability-stats strong {
   color: #254c2d;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .profitability-expenses {
@@ -1581,7 +1581,7 @@ button {
 
 .recommendation-why-heading span {
   color: #397447;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
 }
@@ -1589,12 +1589,12 @@ button {
 .recommendation-why-heading h4 {
   margin: 4px 0 0;
   color: var(--text);
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .recommendation-why-heading small {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .recommendation-why-card ul {
@@ -1610,7 +1610,7 @@ button {
   align-items: flex-start;
   gap: 9px;
   color: #304936;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -1623,7 +1623,7 @@ button {
   border-radius: 50%;
   color: #fff;
   background: var(--primary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -1647,23 +1647,23 @@ button {
 
 .recommendation-factor-heading h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .recommendation-factor-heading span {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .recommendation-factor-label {
   margin-bottom: 5px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .recommendation-factor-label strong {
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .recommendation-factor-track {
@@ -1692,12 +1692,12 @@ button {
 
 .recommendation-empty > div {
   margin-bottom: 8px;
-  font-size: 37px;
+  font-size: 38px;
 }
 
 .recommendation-empty h3 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: 21px;
   color: var(--text);
 }
 
@@ -1705,7 +1705,7 @@ button {
   max-width: 300px;
   margin: 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -1730,7 +1730,7 @@ button {
   }
 
   .profitability-summary-heading > strong {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .profitability-stats {
@@ -1769,7 +1769,7 @@ button {
   justify-content: center;
   border-radius: 14px;
   background: #e8f5e9;
-  font-size: 29px;
+  font-size: 30px;
 }
 
 .price-form-content {
@@ -1779,7 +1779,7 @@ button {
 
 .price-form-content h3 {
   margin: 4px 0 8px;
-  font-size: 23px;
+  font-size: 24px;
   color: var(--text);
 }
 
@@ -1790,7 +1790,7 @@ button {
 }
 
 .section-kicker {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--primary);
@@ -1809,7 +1809,7 @@ button {
 }
 
 .form-field label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
 }
@@ -1823,7 +1823,7 @@ button {
   border-radius: 10px;
   background: #fff;
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   box-sizing: border-box;
 }
@@ -1860,7 +1860,7 @@ button {
   border-radius: 10px;
   background: var(--primary);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -1893,7 +1893,7 @@ button {
 }
 
 .price-result-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--primary);
@@ -1901,7 +1901,7 @@ button {
 
 .price-result-header h3 {
   margin: 6px 0 0;
-  font-size: 21px;
+  font-size: 22px;
   color: var(--text);
 }
 
@@ -1915,13 +1915,13 @@ button {
   background: #fff;
   border: 1px solid #dcebdd;
   color: var(--primary);
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 800;
 }
 
 .price-result-value {
   margin-top: 24px;
-  font-size: 42px;
+  font-size: 43px;
   font-weight: 800;
   color: var(--primary-dark);
 }
@@ -1929,7 +1929,7 @@ button {
 .price-result-note {
   margin: 8px 0 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .price-result-empty {
@@ -1954,7 +1954,7 @@ button {
   margin-bottom: 12px;
   border-radius: 14px;
   background: var(--primary-light);
-  font-size: 29px;
+  font-size: 30px;
 }
 
 .price-result-empty h3 {
@@ -1992,14 +1992,14 @@ button {
 
 .live-market-section .section-heading h2 {
   margin: 4px 0 6px;
-  font-size: 29px;
+  font-size: 30px;
   color: #263326;
 }
 
 .live-market-section .section-heading p {
   margin: 0;
   color: #687568;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* ================================
@@ -2033,12 +2033,12 @@ button {
 .market-summary-heading h3 {
   margin: 0;
   color: #263326;
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .market-summary-heading span {
   color: #687568;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .market-summary-grid {
@@ -2060,12 +2060,12 @@ button {
 .market-summary-card span,
 .market-summary-card small {
   color: #718071;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .market-summary-card strong {
   color: #28752d;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .market-summary-card strong.negative {
@@ -2079,7 +2079,7 @@ button {
 }
 
 .filter-group label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #405040;
 }
@@ -2092,7 +2092,7 @@ button {
   border-radius: 8px;
   background: #ffffff;
   color: #263326;
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2115,7 +2115,7 @@ button {
   border-radius: 8px;
   background: #2f7d32;
   color: #ffffff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.1s ease;
@@ -2161,7 +2161,7 @@ button {
   padding: 14px 16px;
   border-bottom: 1px solid #dfe7df;
   color: #405040;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   text-align: left;
   white-space: nowrap;
@@ -2172,7 +2172,7 @@ button {
   padding: 14px 16px;
   border-bottom: 1px solid #edf1ed;
   color: #354235;
-  font-size: 14px;
+  font-size: 15px;
   vertical-align: middle;
 }
 
@@ -2202,7 +2202,7 @@ button {
   border: 1px solid #e1e9e1;
   border-radius: 9px;
   color: #687568;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .market-status.error {
@@ -2230,7 +2230,7 @@ button {
   border-radius: 7px;
   background: #ffffff;
   color: #354235;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -2248,7 +2248,7 @@ button {
 .market-pagination span {
   min-width: 65px;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #354235;
 }
@@ -2302,7 +2302,7 @@ button {
   }
 
   .live-market-section .section-heading h2 {
-    font-size: 24px;
+    font-size: 25px;
   }
 }
 .market-pagination {
@@ -2320,7 +2320,7 @@ button {
   border-radius: 6px;
   background: #ffffff;
   color: #354235;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -2336,7 +2336,7 @@ button {
 .market-pagination span {
   min-width: 70px;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: #354235;
 }
@@ -2354,14 +2354,14 @@ button {
 
 .market-insight-header h3 {
   margin: 4px 0 4px;
-  font-size: 22px;
+  font-size: 23px;
   color: #263326;
 }
 
 .market-insight-header p:last-child {
   margin: 0;
   color: #687568;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .market-insight-grid {
@@ -2380,12 +2380,12 @@ button {
 .insight-item span {
   display: block;
   margin-bottom: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: #687568;
 }
 
 .insight-item strong {
-  font-size: 20px;
+  font-size: 21px;
   color: #28752d;
 }
 
@@ -2408,14 +2408,14 @@ button {
 .market-recommendation span {
   display: block;
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: #405040;
 }
 
 .market-recommendation p {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: #354235;
 }
@@ -2436,12 +2436,12 @@ button {
 }
 
 .market-insight-details span {
-  font-size: 12px;
+  font-size: 13px;
   color: #687568;
 }
 
 .market-insight-details strong {
-  font-size: 14px;
+  font-size: 15px;
   color: #354235;
 }
 
@@ -2453,7 +2453,7 @@ button {
   border: 1px solid #e3e9e3;
   border-radius: 12px;
   color: #647064;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .market-insight-status.error {
@@ -2502,13 +2502,13 @@ button {
   }
 
   .price-result-value {
-    font-size: 35px;
+    font-size: 36px;
   }
 }
 .price-result-crop {
   margin: 6px 0 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .price-result-crop strong {
@@ -2516,7 +2516,7 @@ button {
 }
 
 .price-unit {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -2577,7 +2577,7 @@ button {
 
   background: var(--primary-light);
 
-  font-size: 31px;
+  font-size: 32px;
 }
 
 .yield-form-content {
@@ -2588,7 +2588,7 @@ button {
 .yield-form-content h3 {
   margin: 0 0 8px;
 
-  font-size: 26px;
+  font-size: 27px;
 
   color: var(--text);
 }
@@ -2616,7 +2616,7 @@ button {
   border-radius: 12px;
   background: var(--primary);
   color: #ffffff;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -2668,7 +2668,7 @@ button {
 .yield-result-header h3 {
   margin: 6px 0 0;
 
-  font-size: 24px;
+  font-size: 25px;
 
   color: var(--text);
 }
@@ -2687,19 +2687,19 @@ button {
 
   border: 1px solid #dcebdd;
 
-  font-size: 28px;
+  font-size: 29px;
 }
 .yield-result-value {
   margin-top: 32px;
 
-  font-size: 53px;
+  font-size: 54px;
 
   font-weight: 800;
 
   color: var(--primary-dark);
 }
 .yield-unit {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -2729,12 +2729,12 @@ button {
 
   margin-bottom: 5px;
 
-  font-size: 12px;
+  font-size: 13px;
 
   color: var(--text-secondary);
 }
 .yield-details strong {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text);
 }
 
@@ -2769,13 +2769,13 @@ button {
 
   background: var(--primary-light);
 
-  font-size: 33px;
+  font-size: 34px;
 }
 
 .yield-result-empty h3 {
   margin: 0 0 8px;
 
-  font-size: 23px;
+  font-size: 24px;
 
   color: var(--text);
 }
@@ -2803,7 +2803,7 @@ button {
   }
 
   .yield-result-value {
-    font-size: 35px;
+    font-size: 36px;
   }
 }
 /* ================================
@@ -2851,7 +2851,7 @@ button {
   background: var(--surface-soft);
   border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-align: left;
@@ -2863,7 +2863,7 @@ button {
   padding: 15px 16px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   vertical-align: middle;
 }
 
@@ -2898,7 +2898,7 @@ button {
   border-radius: 10px;
   background: #f7fbf7;
   color: #246632;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -2925,7 +2925,7 @@ button {
 
 .history-refresh-icon {
   display: inline-block;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1;
 }
 
@@ -2947,7 +2947,7 @@ button {
   border-radius: 8px;
   background: #fff;
   color: #246632;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -2982,7 +2982,7 @@ button {
   border-radius: 7px;
   background: var(--primary-light);
   color: var(--primary-dark);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 /* =========================================================
@@ -3053,7 +3053,7 @@ button {
 
     color: var(--text);
 
-    font-size: 26px;
+    font-size: 27px;
   }
 
   .yield-prediction-card {
@@ -3084,11 +3084,11 @@ button {
   }
 
   .top-header-brand h1 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .top-header-brand span {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .top-header-status {
@@ -3106,11 +3106,11 @@ button {
   }
 
   .dashboard-intro h2 {
-    font-size: 37px;
+    font-size: 38px;
   }
 
   .intro-description {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .summary-grid {
@@ -3131,7 +3131,7 @@ button {
   }
 
   .yield-result-value {
-    font-size: 42px;
+    font-size: 43px;
   }
 }
 
@@ -3183,7 +3183,7 @@ button {
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  font-size: 30px;
+  font-size: 31px;
 }
 
 .top-header-brand {
@@ -3191,20 +3191,20 @@ button {
 }
 
 .top-header-brand h1 {
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1.2;
 }
 
 .top-header-brand span {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .top-header-status {
   padding: 10px 14px;
   background: #f5faf5;
   color: #293a30;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .status-dot {
@@ -3247,7 +3247,7 @@ button {
 .nav-label {
   margin: 10px 14px 9px;
   color: #52635a;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.04em;
 }
 
@@ -3258,7 +3258,7 @@ button {
   padding: 9px 13px;
   border-radius: 12px;
   color: #53645b;
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: none;
 }
 
@@ -3329,12 +3329,12 @@ button {
 .intro-eyebrow {
   margin-bottom: 10px;
   color: #16742b;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.02em;
 }
 
 .dashboard-intro h2 {
-  font-size: clamp(32px, 3.3vw, 43px);
+  font-size: clamp(33px, 3.3vw, 44px);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
@@ -3346,7 +3346,7 @@ button {
 .intro-description {
   margin-top: 10px;
   color: #51645a;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
@@ -3391,7 +3391,7 @@ button {
 
 .scene-cloud {
   color: rgba(255, 255, 255, 0.86);
-  font-size: 59px;
+  font-size: 60px;
   line-height: 1;
 }
 
@@ -3403,13 +3403,13 @@ button {
 .scene-cloud-two {
   top: 46px;
   right: 38%;
-  font-size: 46px;
+  font-size: 47px;
 }
 
 .scene-drone {
   top: 28px;
   left: 34%;
-  font-size: 42px;
+  font-size: 43px;
   transform: rotate(-12deg);
 }
 
@@ -3437,12 +3437,12 @@ button {
 .scene-house {
   right: 16%;
   bottom: 20%;
-  font-size: 68px;
+  font-size: 69px;
 }
 
 .scene-tree {
   bottom: 20%;
-  font-size: 53px;
+  font-size: 54px;
 }
 
 .scene-tree-one {
@@ -3451,7 +3451,7 @@ button {
 
 .scene-tree-two {
   right: 4%;
-  font-size: 46px;
+  font-size: 47px;
 }
 
 .scene-field {
@@ -3459,7 +3459,7 @@ button {
   bottom: 1%;
   left: 0;
   color: rgba(31, 111, 32, 0.7);
-  font-size: 28px;
+  font-size: 29px;
   letter-spacing: 5px;
   text-align: center;
   white-space: nowrap;
@@ -3485,20 +3485,20 @@ button {
 }
 
 .yield-section-heading > span {
-  font-size: 33px;
+  font-size: 34px;
 }
 
 .yield-section-heading h2 {
   margin: 0;
   color: #101914;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
 }
 
 .yield-section-heading p {
   margin-top: 2px;
   color: #5a6a60;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .yield-prediction-card {
@@ -3533,7 +3533,7 @@ button {
 
 .yield-detail-field span {
   color: #263b2b;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -3558,7 +3558,7 @@ button {
 .yield-detail-field strong {
   overflow: hidden;
   color: #18251c;
-  font-size: 14px;
+  font-size: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -3567,7 +3567,7 @@ button {
 .yield-crop-note,
 .yield-location-error {
   color: #647168;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -3590,7 +3590,7 @@ button {
 
 .yield-input-field label {
   color: #263b2b;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -3604,7 +3604,7 @@ button {
   border-radius: 8px;
   background: #fff;
   color: #18251c;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .yield-input-field input:focus,
@@ -3619,7 +3619,7 @@ button {
   border: 0;
   background: transparent;
   color: #246632;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -3638,7 +3638,7 @@ button {
   margin-top: 12px;
   border-radius: 14px;
   background: linear-gradient(100deg, #238633, #18792a);
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .yield-result-card {
@@ -3671,12 +3671,12 @@ button {
 .yield-market-preview-heading h3 {
   margin: 0;
   color: #173c22;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .yield-market-preview-heading > span {
   color: #52715b;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .yield-market-preview .market-table-wrapper {
@@ -3690,7 +3690,7 @@ button {
 .yield-result-header h3 {
   margin: 0;
   color: #176e2a;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
 }
 
@@ -3715,27 +3715,27 @@ button {
   margin-top: 5px;
   border-radius: 50%;
   background: rgba(219, 250, 204, 0.74);
-  font-size: 63px;
+  font-size: 64px;
 }
 
 .yield-result-value {
   margin-top: 2px;
   color: #126625;
-  font-size: 42px;
+  font-size: 43px;
   line-height: 1.2;
   text-align: center;
 }
 
 .yield-unit {
   color: #267c36;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .yield-result-explanation {
   margin: 5px auto 14px;
   max-width: 330px;
   color: #4d6d55;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.45;
   text-align: center;
 }
@@ -3761,13 +3761,13 @@ button {
 .yield-result-empty h3 {
   margin: 5px 0 3px;
   color: #176e2a;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .yield-result-empty p {
   max-width: 260px;
   color: #586a5d;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .summary-grid {
@@ -3933,11 +3933,11 @@ button {
   }
 
   .top-header-brand h1 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .top-header-brand span {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .top-header-status {
@@ -3954,12 +3954,12 @@ button {
   }
 
   .dashboard-intro h2 {
-    font-size: 32px;
+    font-size: 33px;
   }
 
   .intro-description {
     max-width: 65%;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .desktop-break {
@@ -3973,12 +3973,12 @@ button {
 
   .scene-house {
     right: 12%;
-    font-size: 47px;
+    font-size: 48px;
   }
 
   .scene-drone {
     left: 15%;
-    font-size: 32px;
+    font-size: 33px;
   }
 
   .dashboard-section,
@@ -4013,7 +4013,7 @@ button {
   }
 
   .dashboard-intro h2 {
-    font-size: 29px;
+    font-size: 30px;
   }
 
   .intro-description {
@@ -4021,12 +4021,12 @@ button {
   }
 
   .scene-tree {
-    font-size: 37px;
+    font-size: 38px;
   }
 
   .scene-house {
     right: 7%;
-    font-size: 39px;
+    font-size: 40px;
   }
 }
 /* =========================================================
@@ -4034,6 +4034,7 @@ button {
    ========================================================= */
 
 .auth-shell {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
@@ -4043,6 +4044,20 @@ button {
     linear-gradient(120deg, rgba(14, 47, 28, 0.5), rgba(17, 54, 31, 0.32)),
     url("/crops/Rice.png") center / cover no-repeat,
     #1b5e20;
+}
+
+.auth-corner-brand {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 24px;
+}
+
+.auth-corner-brand img {
+  display: block;
+  width: 104px;
+  height: 66px;
+  object-fit: contain;
 }
 
 .auth-card {
@@ -4104,37 +4119,6 @@ button {
   border-color: rgba(209, 239, 182, 0.24);
 }
 
-.auth-brand,
-.auth-mobile-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.auth-brand span,
-.auth-mobile-brand span {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 11px;
-  color: #205a2a;
-  background: #d7edc4;
-  font-size: 23px;
-}
-
-.auth-brand img,
-.auth-mobile-brand img {
-  display: block;
-  width: min(290px, 100%);
-  height: 82px;
-  object-fit: contain;
-  object-position: left center;
-}
-
 .auth-visual > div:nth-child(2) {
   max-width: 360px;
   animation: auth-copy-enter 0.65s 0.08s both;
@@ -4144,7 +4128,7 @@ button {
 .auth-eyebrow {
   margin: 0 0 13px;
   color: #80ae68;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
 }
@@ -4156,7 +4140,7 @@ button {
 .auth-visual h1 {
   margin: 0;
   font-family: Manrope, sans-serif;
-  font-size: clamp(35px, 4.4vw, 50px);
+  font-size: clamp(36px, 4.4vw, 51px);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.055em;
@@ -4166,7 +4150,7 @@ button {
   max-width: 330px;
   margin: 20px 0 0;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.75;
 }
 
@@ -4175,7 +4159,7 @@ button {
   align-items: center;
   gap: 12px;
   color: rgba(255, 255, 255, 0.77);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .auth-visual-note span:first-child {
@@ -4186,7 +4170,7 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   color: #d7edc4;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .auth-content {
@@ -4198,17 +4182,6 @@ button {
   animation: auth-copy-enter 0.6s 0.12s both;
 }
 
-.auth-mobile-brand {
-  display: flex;
-  margin-bottom: 24px;
-  color: #172018;
-}
-
-.auth-mobile-brand img {
-  width: min(200px, 100%);
-  height: 58px;
-}
-
 .auth-content .auth-eyebrow {
   color: #56884d;
 }
@@ -4217,7 +4190,7 @@ button {
   margin: 0;
   color: #172018;
   font-family: Manrope, sans-serif;
-  font-size: clamp(30px, 3.3vw, 37px);
+  font-size: clamp(31px, 3.3vw, 38px);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.05em;
@@ -4226,7 +4199,7 @@ button {
 .auth-intro {
   margin: 11px 0 26px;
   color: #718071;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -4247,7 +4220,7 @@ button {
   border-radius: 9px;
   color: #718071;
   background: transparent;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
@@ -4267,7 +4240,7 @@ button {
   display: grid;
   gap: 8px;
   color: #354336;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4280,7 +4253,7 @@ button {
   outline: none;
   color: #172018;
   background: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -4296,7 +4269,7 @@ button {
 
 .auth-optional {
   color: #9aa698;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -4310,7 +4283,7 @@ button {
   border: 0;
   color: #39713d;
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4331,7 +4304,7 @@ button {
   color: #fff;
   background: linear-gradient(110deg, #28743a, #1d5e2e);
   box-shadow: 0 8px 18px rgba(35, 100, 48, 0.19);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
@@ -4347,7 +4320,7 @@ button {
 }
 
 .auth-submit span {
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .auth-error,
@@ -4355,7 +4328,7 @@ button {
   margin: 0;
   padding: 11px 12px;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -4378,7 +4351,7 @@ button {
 .auth-role-note {
   margin: 18px 0 0;
   color: #889387;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   text-align: center;
 }
@@ -4401,7 +4374,7 @@ button {
 .crop-history-panel > div:first-child > p:last-child {
   margin: 6px 0 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .crop-history-form {
@@ -4414,7 +4387,7 @@ button {
   display: grid;
   gap: 6px;
   color: #354336;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4428,7 +4401,7 @@ button {
   border-radius: 8px;
   color: var(--text);
   background: #fff;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .crop-history-form textarea {
@@ -4446,7 +4419,7 @@ button {
   border-radius: 8px;
   color: #fff;
   background: var(--primary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4477,7 +4450,7 @@ button {
 
 .crop-history-item strong {
   color: #253627;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .crop-history-item .crop-history-offline-status {
@@ -4490,7 +4463,7 @@ button {
 .crop-history-empty {
   margin: 0;
   color: #748073;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .crop-history-item button {
@@ -4500,14 +4473,14 @@ button {
   border-radius: 7px;
   color: #a5362c;
   background: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .crop-history-error {
   margin: 0;
   color: #b91c1c;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 @keyframes auth-card-enter {
@@ -4538,10 +4511,6 @@ button {
     padding: 32px 26px;
   }
 
-  .auth-mobile-brand {
-    display: flex;
-  }
-
   .crop-history-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4552,6 +4521,16 @@ button {
 }
 
 @media (max-width: 480px) {
+  .auth-corner-brand {
+    top: 12px;
+    left: 14px;
+  }
+
+  .auth-corner-brand img {
+    width: 86px;
+    height: 54px;
+  }
+
   .auth-content {
     padding: 26px 20px;
   }
@@ -4602,7 +4581,7 @@ button {
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -4656,13 +4635,13 @@ button {
 
 .profile-menu-heading strong {
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .profile-menu-heading span {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -4676,7 +4655,7 @@ button {
   border-radius: 9px;
   color: var(--text-secondary);
   background: var(--surface-soft);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -4692,7 +4671,7 @@ button {
   border: 0;
   border-radius: 8px;
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -4713,7 +4692,7 @@ button {
   border-radius: 8px;
   color: #176b3a;
   background: #e8f6e8;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   text-align: left;
 }
@@ -4738,7 +4717,7 @@ button {
 }
 
 .theme-toggle span:first-child {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 :root[data-theme="dark"] {
@@ -4901,13 +4880,13 @@ button {
   }
 
   .top-header-brand h1 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .top-header-icon {
     width: 42px;
     height: 42px;
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .top-header {
@@ -4938,7 +4917,7 @@ button {
 
 .nearest-mandi-location {
   color: var(--primary-dark);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -4964,7 +4943,7 @@ button {
 .nearest-mandi-table th {
   color: var(--text-secondary);
   background: var(--surface-soft);
-  font-size: 13px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -4981,7 +4960,7 @@ button {
 .nearest-mandi-table td small {
   margin-top: 3px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .nearest-mandi-recommendation {
@@ -4996,14 +4975,14 @@ button {
 
 .nearest-mandi-recommendation span {
   color: var(--primary-dark);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 
 .nearest-mandi-recommendation strong {
   color: var(--text);
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .nearest-mandi-recommendation small {

@@ -18,20 +18,20 @@
 
 .amh-eyebrow {
   color: #16a34a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
   margin: 0 0 8px;
 }
 
 .amh-panel h3 {
-  font-size: 23px;
+  font-size: 24px;
   margin: 0 0 8px;
 }
 
 .amh-description {
   color: #64748b;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   margin: 0;
 }
@@ -77,7 +77,7 @@
 }
 
 .amh-field label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -136,12 +136,12 @@
 }
 
 .amh-summary-card span {
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
 .amh-summary-card strong {
-  font-size: 24px;
+  font-size: 25px;
   color: #166534;
 }
 
@@ -155,7 +155,7 @@
 }
 
 .amh-notice p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   margin: 6px 0 0;
 }
@@ -171,7 +171,7 @@
   width: 100%;
   min-width: 1050px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .amh-table thead {
@@ -203,7 +203,7 @@
 .amh-table td small {
   display: block;
   color: #64748b;
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 4px;
 }
 
@@ -228,7 +228,7 @@
 .amh-badge {
   padding: 5px 9px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -255,7 +255,7 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
@@ -290,7 +290,7 @@
   padding-top: 14px;
   border-top: 1px solid #e5e7eb;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .amh-empty {
@@ -310,7 +310,7 @@
 
 .amh-empty p {
   margin: 6px 0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .amh-error {
@@ -389,7 +389,7 @@
   }
 
   .amh-summary-card strong {
-    font-size: 20px;
+    font-size: 21px;
   }
 
   .amh-pagination {

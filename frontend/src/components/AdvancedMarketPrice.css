@@ -8,7 +8,7 @@
 }
 
 .amp-header h2 {
-  font-size: 31px;
+  font-size: 32px;
   margin: 8px 0;
 }
 
@@ -18,7 +18,7 @@
 
 .amp-eyebrow {
   color: #16a34a;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -42,18 +42,18 @@
 }
 
 .amp-stat-card span {
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
 .amp-stat-card strong {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
   color: #166534;
 }
 
 .amp-data-period {
-  font-size: 14px;
+  font-size: 15px;
   opacity: 0.8;
   margin: 0;
 }
@@ -68,7 +68,7 @@
 
 .amp-warning p {
   margin: 6px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -84,7 +84,7 @@
 .amp-filter-panel h3,
 .amp-selection-panel h3 {
   margin: 0 0 20px;
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .amp-filter-grid {
@@ -101,7 +101,7 @@
 }
 
 .amp-field label {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -155,7 +155,7 @@
 
 .amp-series-details p {
   margin: 8px 0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 @media (max-width: 1000px) {
@@ -177,7 +177,7 @@
   }
 
   .amp-header h2 {
-    font-size: 26px;
+    font-size: 27px;
   }
 }
 
@@ -194,7 +194,7 @@
   border-radius: 10px;
   background: #ffffff;
   color: #475569;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -246,7 +246,7 @@
   background: transparent;
   color: #52675a;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -337,7 +337,7 @@
   .amp-tab-button {
     flex: 0 0 auto;
     padding: 11px 14px;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 

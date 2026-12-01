@@ -18,20 +18,20 @@
 
 .aml-eyebrow {
   color: #16a34a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
   margin: 0 0 8px;
 }
 
 .aml-panel h3 {
-  font-size: 23px;
+  font-size: 24px;
   margin: 0 0 8px;
 }
 
 .aml-description {
   color: #64748b;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   margin: 0;
 }
@@ -76,11 +76,11 @@
 
 .aml-summary-card > span {
   color: #64748b;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .aml-summary-card > strong {
-  font-size: 22px;
+  font-size: 23px;
   color: #166534;
 }
 
@@ -88,7 +88,7 @@
   display: inline-flex;
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 14px !important;
+  font-size: 15px !important;
   font-weight: 600;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .aml-notice p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   margin: 6px 0 0;
 }
@@ -139,7 +139,7 @@
   width: 100%;
   min-width: 950px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .aml-table thead {
@@ -168,7 +168,7 @@
   display: block;
   margin-top: 4px;
   color: #64748b;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .aml-number,
@@ -185,7 +185,7 @@
 .aml-unit {
   display: inline-block;
   padding: 5px 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   border-radius: 6px;
 }
@@ -207,7 +207,7 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 15px;
   color: #64748b;
 }
 
@@ -242,7 +242,7 @@
   padding-top: 14px;
   border-top: 1px solid #e5e7eb;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .aml-empty {
@@ -262,7 +262,7 @@
 
 .aml-empty p {
   margin: 6px 0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .aml-loading {
@@ -328,7 +328,7 @@
   }
 
   .aml-summary-card > strong {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .aml-pagination {

@@ -14,19 +14,19 @@
 
 .amt-eyebrow {
   color: #16a34a !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
   font-weight: 700;
   letter-spacing: 1.5px;
   margin: 0 0 8px;
 }
 
 .amt-panel h3 {
-  font-size: 23px;
+  font-size: 24px;
   margin: 0 0 8px;
 }
 
 .amt-header p {
-  font-size: 15px;
+  font-size: 16px;
   color: #64748b;
   line-height: 1.6;
 }
@@ -39,13 +39,13 @@
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: #166534;
 }
 
 .amt-period {
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
   margin: 12px 0;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .amt-field label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -152,11 +152,11 @@
 
 .amt-stat-card span {
   color: #64748b;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .amt-stat-card strong {
-  font-size: 24px;
+  font-size: 25px;
   color: #166534;
   overflow-wrap: anywhere;
 }
@@ -192,12 +192,12 @@
 
 .amt-chart-heading h4 {
   margin: 0 0 8px;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .amt-chart-heading p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   color: #64748b;
 }
 
@@ -211,7 +211,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -227,7 +227,7 @@
 
 .amt-chart-note {
   margin: 16px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: #64748b;
 }
@@ -258,12 +258,12 @@
 }
 
 .amt-analysis-grid span {
-  font-size: 13px;
+  font-size: 14px;
   color: #64748b;
 }
 
 .amt-analysis-grid strong {
-  font-size: 20px;
+  font-size: 21px;
   color: #166534;
 }
 
@@ -279,7 +279,7 @@
   width: 100%;
   min-width: 700px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .amt-table th {
@@ -323,7 +323,7 @@
 }
 
 .amt-warning li {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -332,7 +332,7 @@
   padding-top: 14px;
   border-top: 1px solid #e5e7eb;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .amt-empty {
@@ -416,7 +416,7 @@
   }
 
   .amt-stat-card strong {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .amt-chart-panel {
