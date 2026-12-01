@@ -225,7 +225,7 @@ textarea:focus-visible {
 .nav-label {
   margin: 0 12px 9px;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -237,7 +237,7 @@ textarea:focus-visible {
   padding: 9px 12px;
   border-radius: 11px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition: background 160ms ease, color 160ms ease;
@@ -290,7 +290,7 @@ textarea:focus-visible {
   border-radius: 11px;
   background: transparent;
   color: var(--agri-danger);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-align: left;
 }
@@ -328,7 +328,7 @@ textarea:focus-visible {
   background: var(--surface);
   color: var(--text-secondary);
   box-shadow: none;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .page-header {
@@ -343,7 +343,7 @@ textarea:focus-visible {
   margin: 0;
   color: var(--text);
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: clamp(29px, 3.3vw, 37px);
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -352,7 +352,7 @@ textarea:focus-visible {
 .page-eyebrow {
   margin: 0 0 8px;
   color: var(--agri-success);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -362,7 +362,7 @@ textarea:focus-visible {
   max-width: 720px;
   margin: 8px 0 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -379,7 +379,7 @@ textarea:focus-visible {
   padding: 0 17px;
   border: 1px solid transparent;
   border-radius: 11px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -446,14 +446,14 @@ body .app-shell .ifp-panel h3 {
 
 body .app-shell .section-heading h2 {
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: clamp(24px, 2.8vw, 31px);
+  font-size: clamp(26px, 3.1vw, 34px);
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
 body .app-shell .section-eyebrow {
   color: var(--agri-success);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -601,7 +601,7 @@ body .app-shell .amp-warning p {
 
 .nearby-mandis-controls label {
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -619,7 +619,7 @@ body .app-shell .amp-warning p {
   border-radius: 12px;
   background: var(--surface-soft);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -636,40 +636,28 @@ body .app-shell .amp-warning p {
 }
 
 .auth-shell {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  padding: 20px;
-  background: var(--agri-cream);
-}
-
-.auth-card {
-  width: min(1120px, 100%);
-  height: min(740px, calc(100vh - 40px));
-  height: min(740px, calc(100dvh - 40px));
-  min-height: 0;
-  grid-template-rows: minmax(0, 1fr);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  box-shadow: var(--agri-shadow);
-}
-
-.auth-visual {
-  min-height: 0;
-}
-
-.auth-visual {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
   background:
-    linear-gradient(180deg, rgba(17, 47, 36, 0.18), rgba(17, 47, 36, 0.88)),
-    url("/crops/Rice.png") center / cover,
+    linear-gradient(120deg, rgba(14, 47, 28, 0.5), rgba(17, 54, 31, 0.32)),
+    url("/crops/Rice.png") center / cover no-repeat,
     var(--agri-forest);
 }
 
+.auth-card {
+  width: min(560px, 100%);
+  min-height: 700px;
+  min-height: min(700px, calc(100dvh - 48px));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: 0 28px 90px rgba(8, 34, 20, 0.32);
+  backdrop-filter: none;
+}
+
 .auth-content {
-  max-width: 540px;
-  min-height: 0;
-  max-height: 100%;
-  overflow-y: auto;
+  max-width: none;
 }
 
 .auth-field input {
@@ -697,7 +685,7 @@ body .app-shell .amp-warning p {
   border: 0;
   background: transparent;
   color: var(--agri-forest);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   transform: translateY(-50%);
 }
@@ -709,6 +697,92 @@ body .app-shell .amp-warning p {
 
 .auth-submit:hover:not(:disabled) {
   background: var(--agri-forest-deep);
+}
+
+.auth-card,
+:root[data-theme="dark"] .auth-card {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(28, 77, 52, 0.34);
+}
+
+.auth-mobile-brand,
+.auth-content h2,
+.auth-field,
+:root[data-theme="dark"] .auth-content h2,
+:root[data-theme="dark"] .auth-field {
+  color: #fff;
+}
+
+.auth-content,
+:root[data-theme="dark"] .auth-content {
+  background: transparent;
+}
+
+.auth-content .auth-eyebrow {
+  color: #d7edc4;
+}
+
+.auth-intro,
+.auth-role-note {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.auth-tabs {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .auth-tabs {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-tabs button {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.auth-tabs button.active,
+:root[data-theme="dark"] .auth-tabs button.active {
+  color: #1b4931;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.auth-field input {
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-field input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-field input:focus {
+  border-color: rgba(231, 248, 218, 0.9);
+  box-shadow: 0 0 0 3px rgba(231, 248, 218, 0.16);
+}
+
+.auth-password-toggle {
+  color: #fff;
+}
+
+.auth-optional {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-text-button,
+.auth-text-button:hover {
+  color: #e2f1d5;
+}
+
+.auth-submit {
+  color: #1b4931;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 18px rgba(8, 34, 20, 0.2);
+}
+
+.auth-submit:hover:not(:disabled) {
+  color: #163d29;
+  background: #fff;
 }
 
 .offline-sync-error {
@@ -789,7 +863,7 @@ body .app-shell .amp-warning p {
   }
 
   .top-header-brand h1 {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .top-header-brand span {
@@ -816,7 +890,7 @@ body .app-shell .amp-warning p {
   }
 
   .page-header h1 {
-    font-size: 27px;
+    font-size: 30px;
   }
 
   .page-header-action {
@@ -828,7 +902,7 @@ body .app-shell .amp-warning p {
   }
 
   .auth-card {
-    border-radius: 18px;
+    border-radius: 24px;
   }
 
   .auth-content {
