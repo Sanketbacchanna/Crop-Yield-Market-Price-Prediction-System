@@ -518,11 +518,11 @@ function PredictionContent({
 
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 15 }}
                     />
 
                     <YAxis
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 15 }}
                       domain={[0, "auto"]}
                       tickFormatter={(value) =>
                         formatNumber(value, 0)

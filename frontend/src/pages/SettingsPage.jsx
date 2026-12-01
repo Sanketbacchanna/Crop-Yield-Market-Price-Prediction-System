@@ -314,11 +314,11 @@ function SettingsPage({
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <div>
-                <div style={{ fontSize: 14, color: "#475569" }}>Role</div>
+                <div style={{ fontSize: 17, color: "#475569" }}>Role</div>
                 <strong>{currentUser.role || "farmer"}</strong>
               </div>
               <div>
-                <div style={{ fontSize: 14, color: "#475569" }}>Email status</div>
+                <div style={{ fontSize: 17, color: "#475569" }}>Email status</div>
                 <strong>{currentUser.is_email_verified ? "Verified" : "Pending verification"}</strong>
               </div>
             </div>
@@ -359,7 +359,7 @@ function SettingsPage({
             >
               Email password reset link
             </button>
-            <p style={{ margin: 0, color: "#475569", fontSize: 14 }}>
+            <p style={{ margin: 0, color: "#475569", fontSize: 17 }}>
               A secure link will be sent to {form.email || "your account email"}.
             </p>
 
