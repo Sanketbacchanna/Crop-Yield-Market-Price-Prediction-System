@@ -24,7 +24,7 @@
 
 .ifp-header h2 {
   color: white;
-  font-size: 34px;
+  font-size: 36px;
   margin: 12px 0;
 }
 
@@ -44,7 +44,7 @@
 
 .ifp-panel h3 {
   color: #14532d;
-  font-size: 26px;
+  font-size: 28px;
   margin: 0 0 20px;
 }
 
@@ -71,7 +71,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   color: #334155;
 }
@@ -131,14 +131,14 @@
 .ifp-metric span {
   display: block;
   color: #64748b;
-  font-size: 17px;
+  font-size: 19px;
   margin-bottom: 8px;
 }
 
 .ifp-metric strong {
   display: block;
   color: #14532d;
-  font-size: 25px;
+  font-size: 27px;
   overflow-wrap: anywhere;
 }
 
@@ -160,13 +160,13 @@
 .ifp-crop strong {
   display: block;
   color: #14532d;
-  font-size: 24px;
+  font-size: 26px;
   margin-bottom: 10px;
 }
 
 .ifp-crop span {
   display: block;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 400;
   margin-top: 7px;
 }
@@ -183,7 +183,7 @@
   color: #92400e;
   border-radius: 9px;
   padding: 14px;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.7;
   margin: 16px 0;
 }
@@ -212,7 +212,7 @@
 .ifp-report ul {
   padding-left: 20px;
   line-height: 1.8;
-  font-size: 17px;
+  font-size: 19px;
   color: #64748b;
 }
 
@@ -234,7 +234,7 @@
   }
 
   .ifp-header h2 {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .ifp-container button {

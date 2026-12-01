@@ -22,14 +22,14 @@
 
 .amr-eyebrow {
   color: var(--amr-primary);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
 
 .amr-header h2 {
   margin: 8px 0;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 750;
   color: #173d27;
 }
@@ -37,7 +37,7 @@
 .amr-header p,
 .amr-section-heading p {
   margin: 6px 0;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.7;
   color: var(--amr-muted);
 }
@@ -51,7 +51,7 @@
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 18px;
   color: #166534;
 }
 
@@ -62,7 +62,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin: 18px 0;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--amr-muted);
 }
 
@@ -73,7 +73,7 @@
   border: 1px solid #bbd4c2;
   border-radius: 7px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
   transition: background 0.2s ease;
 }
@@ -107,7 +107,7 @@
 }
 
 .amr-stat-label {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--amr-muted);
   text-transform: uppercase;
@@ -116,14 +116,14 @@
 
 .amr-stat-card > strong {
   color: #14532d;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
 
 .amr-stat-card small {
   color: var(--amr-muted);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -134,7 +134,7 @@
   max-width: 100%;
   padding: 5px 9px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -164,7 +164,7 @@
 }
 
 .amr-freshness-note {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.7;
   color: var(--amr-muted);
   margin: 12px 0 0;
@@ -180,7 +180,7 @@
 
 .amr-container h3 {
   margin: 0 0 14px;
-  font-size: 21px;
+  font-size: 23px;
   color: #173d27;
 }
 
@@ -199,7 +199,7 @@
   background: #f8faf9;
   border: 1px solid #e7eee9;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .amr-section-heading {
@@ -236,14 +236,14 @@
 
 .amr-horizon-header h4 {
   margin: 0;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 750;
 }
 
 .amr-model-name {
   margin: 10px 0 16px;
   color: var(--amr-muted);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .amr-error-summary {
@@ -258,20 +258,20 @@
 }
 
 .amr-error-summary > span {
-  font-size: 15px;
+  font-size: 17px;
   color: #166534;
   font-weight: 650;
 }
 
 .amr-error-summary strong {
   color: #14532d;
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 800;
 }
 
 .amr-error-summary small {
   color: #64748b;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .amr-metric-list {
@@ -286,7 +286,7 @@
   gap: 10px;
   padding: 11px 0;
   border-bottom: 1px solid #edf2ef;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .amr-metric-list > div > span:first-child {
@@ -307,13 +307,13 @@
   background: #fffbeb;
   color: #92400e;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.7;
 }
 
 .amr-profile-status {
   margin-top: 16px;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .amr-profile-status strong {
@@ -332,7 +332,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   background: #f8fafc;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .amr-blocker-details summary {
@@ -364,7 +364,7 @@
 .amr-limitations p,
 .amr-limitations ul {
   color: #92400e;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.8;
 }
 
@@ -393,14 +393,14 @@
 }
 
 .amr-explanation-grid strong {
-  font-size: 16px;
+  font-size: 18px;
   color: #166534;
 }
 
 .amr-explanation-grid p {
   margin: 8px 0 0;
   color: #64748b;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.7;
 }
 
@@ -410,7 +410,7 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 9px;
-  font-size: 16px;
+  font-size: 18px;
   color: #475569;
 }
 
@@ -423,7 +423,7 @@
 .amr-source {
   margin-top: 16px;
   color: var(--amr-muted);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .amr-message {
@@ -433,7 +433,7 @@
   border: 1px dashed #b9cbbf;
   border-radius: 10px;
   color: var(--amr-muted);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.7;
 }
 
@@ -443,7 +443,7 @@
   border-radius: 10px;
   background: #fef2f2;
   color: #b91c1c;
-  font-size: 17px;
+  font-size: 19px;
 }
 
 @media (max-width: 1100px) {
@@ -462,7 +462,7 @@
   }
 
   .amr-header h2 {
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .amr-stat-grid,
