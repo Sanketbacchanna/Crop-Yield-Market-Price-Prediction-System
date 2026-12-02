@@ -10,6 +10,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { translateText } from "../utils/localization";
 
 function DashboardHeader({
   isAuthenticated = true,
@@ -45,7 +46,7 @@ function DashboardHeader({
             type="button"
             className="menu-button"
             onClick={onMenuClick}
-            aria-label="Toggle navigation"
+            aria-label={translateText("Toggle navigation", language)}
             aria-controls="primary-navigation"
             aria-expanded={isMenuOpen}
           >
@@ -57,11 +58,11 @@ function DashboardHeader({
           <img
             className="top-header-logo"
             src="/crop-yield-portal-logo.png"
-            alt="Crop Yield & Market Price Prediction Portal"
+            alt={translateText("Crop Yield & Market Price Prediction Portal", language)}
           />
           <div className="top-header-brand-copy">
             <h1>AgriPredict</h1>
-            <span>Smart Agriculture Platform</span>
+            <span>{translateText("Smart Agriculture Platform", language)}</span>
           </div>
         </div>
       </div>
@@ -75,10 +76,10 @@ function DashboardHeader({
               setProfileOpen(false);
               setLanguageOpen((isOpen) => !isOpen);
             }}
-            aria-label="Change language"
+            aria-label={translateText("Change language", language)}
             aria-expanded={languageOpen}
             aria-controls="language-menu"
-            title="Change language"
+            title={translateText("Change language", language)}
           >
             <Languages size={18} aria-hidden="true" />
             <span>{language.toUpperCase()}</span>

@@ -8,6 +8,7 @@ import {
   Sprout,
   Wheat,
 } from "lucide-react";
+import { translateText } from "../utils/localization";
 
 const navigationGroups = [
   {
@@ -38,7 +39,7 @@ const navigationGroups = [
   },
 ];
 
-function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
+function Sidebar({ isOpen, activePage, onNavigate, onClose, language = "en" }) {
   function navigateTo(event, pageId) {
     event.preventDefault();
     onNavigate(pageId);
@@ -60,7 +61,7 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
         <span aria-hidden="true">
           <Icon size={18} strokeWidth={1.8} />
         </span>
-        {item.label}
+        {translateText(item.label, language)}
       </a>
     );
   }
@@ -69,12 +70,12 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose }) {
     <aside
       id="primary-navigation"
       className={`sidebar${isOpen ? " sidebar-open" : ""}`}
-      aria-label="Primary navigation"
+      aria-label={translateText("Primary navigation", language)}
     >
       <nav className="sidebar-nav">
         {navigationGroups.map((group) => (
           <div className="sidebar-nav-group" key={group.title}>
-            <p className="nav-label">{group.title}</p>
+            <p className="nav-label">{translateText(group.title, language)}</p>
             {group.items.map(renderNavItem)}
           </div>
         ))}

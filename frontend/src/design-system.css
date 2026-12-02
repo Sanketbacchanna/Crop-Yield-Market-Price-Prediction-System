@@ -969,3 +969,56 @@ body .app-shell .amp-warning p {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding-bottom: 0;
+  }
+
+  .top-header {
+    position: relative;
+    min-height: 64px;
+    height: auto;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .top-header-left {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .top-header-logo {
+    width: 76px;
+    height: 44px;
+  }
+
+  .top-header-actions {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .top-header.is-guest .header-auth-button {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .language-button,
+  .theme-toggle {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 7px;
+  }
+
+  .footer {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: var(--footer-height);
+    padding: 8px 14px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+  }
+}

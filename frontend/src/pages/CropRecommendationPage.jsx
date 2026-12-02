@@ -1,7 +1,7 @@
 import AdvancedCropRecommendation from
   "../components/AdvancedCropRecommendation";
 
-function CropRecommendationPage({ initialSelection, onSelectionChange }) {
+function CropRecommendationPage({ initialSelection, onSelectionChange, language = "en" }) {
   return (
     <section
       className="dashboard-section page-section"
@@ -10,6 +10,7 @@ function CropRecommendationPage({ initialSelection, onSelectionChange }) {
       <AdvancedCropRecommendation
         initialSelection={initialSelection}
         onSelectionChange={onSelectionChange}
+        language={language}
       />
     </section>
   );

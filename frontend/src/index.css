@@ -1,5 +1,5 @@
 :root {
-  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-family: "DM Sans", "Noto Sans Kannada", "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,6 +16,11 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
+}
+
+html[lang="kn"] body {
+  font-family: "Noto Sans Kannada", "DM Sans", "Segoe UI", sans-serif;
+  line-height: 1.55;
 }
 
 body {

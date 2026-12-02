@@ -100,6 +100,33 @@ const phrases = {
     "Government Schemes": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
     "Prediction History": "ಮುನ್ಸೂಚನೆ ಇತಿಹಾಸ",
     "Advanced Crop Recommendation": "ಸುಧಾರಿತ ಬೆಳೆ ಶಿಫಾರಸು",
+    "Explore crops supported by your district's agricultural history and selected season.": "ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಕೃಷಿ ಇತಿಹಾಸ ಮತ್ತು ಆಯ್ಕೆಮಾಡಿದ ಋತುವಿನ ಆಧಾರದ ಮೇಲೆ ಬೆಳೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "INTELLIGENT AGRICULTURE": "ಬುದ್ಧಿವಂತ ಕೃಷಿ",
+    "Farm Area (Acres)": "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)",
+    "Crop Year": "ಬೆಳೆ ವರ್ಷದ",
+    "Historical Data Support": "ಐತಿಹಾಸಿಕ ದತ್ತಾಂಶದ ಬೆಂಬಲ",
+    "Yield per Acre": "ಪ್ರತಿ ಎಕರೆಗೆ ಇಳುವರಿ",
+    "Total Production": "ಒಟ್ಟು ಉತ್ಪಾದನೆ",
+    "Production in Quintals": "ಕ್ವಿಂಟಾಲ್‌ಗಳಲ್ಲಿ ಉತ್ಪಾದನೆ",
+    "Historical Coverage": "ಐತಿಹಾಸಿಕ ದತ್ತಾಂಶದ ವ್ಯಾಪ್ತಿ",
+    "Latest Historical Year": "ಇತ್ತೀಚಿನ ಐತಿಹಾಸಿಕ ವರ್ಷ",
+    "Recent Historical Years": "ಇತ್ತೀಚಿನ ಐತಿಹಾಸಿಕ ವರ್ಷಗಳು",
+    "Why this crop?": "ಈ ಬೆಳೆಯನ್ನು ಏಕೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ?",
+    "Recommendation Basis": "ಶಿಫಾರಸಿನ ಆಧಾರ",
+    "Historical Data": "ಐತಿಹಾಸಿಕ ದತ್ತಾಂಶ",
+    "Recommended Crops": "ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು",
+    "Eligible Crops": "ಅರ್ಹ ಬೆಳೆಗಳು",
+    "Recommended Crop Count": "ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳ ಸಂಖ್ಯೆ",
+    "Land Area": "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ",
+    "Prediction Basis": "ಮುನ್ಸೂಚನೆಯ ಆಧಾರ",
+    "Recent Historical Median": "ಇತ್ತೀಚಿನ ಐತಿಹಾಸಿಕ ಮಧ್ಯಕ",
+    "Limited Recent Historical Median": "ಸೀಮಿತ ಇತ್ತೀಚಿನ ಐತಿಹಾಸಿಕ ಮಧ್ಯಕ",
+    "Recommendation Limitations": "ಶಿಫಾರಸಿನ ಮಿತಿಗಳು",
+    "Prediction limitations": "ಮುನ್ಸೂಚನೆಗಳ ಮಿತಿಗಳು",
+    "Method:": "ವಿಧಾನ:",
+    "Rankings represent historical data support, not proven crop suitability.": "ದರ್ಜೆಗಳು bewezen ಬೆಳೆಯ ಸೂಕ್ತತೆಯಲ್ಲ, ಐತಿಹಾಸಿಕ ದತ್ತಾಂಶದ ಬೆಂಬಲವನ್ನು ಸೂಚಿಸುತ್ತವೆ.",
+    "Farm-specific soil and weather suitability have not been evaluated.": "ಪ್ರತಿ ಕೃಷಿ ಹಂತದ ಮಣ್ಣಿನ ಮತ್ತು ಹವಾಮಾನದ ಸೂಕ್ತತೆಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗಿಲ್ಲ.",
+    "Market prices require unit verification.": "ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳಿಗೆ ಘಟಕ ಪರಿಶೀಲನೆ ಅಗತ್ಯವಿದೆ.",
     "Explore crops supported by your district's agricultural history and selected season.":
       "ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಕೃಷಿ ಇತಿಹಾಸ ಮತ್ತು ಆಯ್ದ ಋತುವಿಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
     District: "ಜಿಲ್ಲೆ",
@@ -651,6 +678,31 @@ const cropTranslations = {
     potato: "ಆಲೂಗಡ್ಡೆ",
     banana: "ಬಾಳೆಹಣ್ಣು",
     coconut: "ತೆಂಗಿನಕಾಯಿ",
+    mango: "ಮಾವು",
+    cowpea: "ಅಲಸಂದೆ",
+    "moong green gram": "ಹೆಸರುಕಾಳು",
+    "black gram": "ಉದ್ದಿನಕಾಳು",
+    "horse gram": "ಹುರುಳಿ",
+    "bengal gram": "ಕಡಲೆ",
+    "green gram": "ಹೆಸರುಕಾಳು",
+    "peas and beans pulses": "ಬಟಾಣಿ ಮತ್ತು ಬೀನ್ಸ್",
+    "other kharif pulses": "ಇತರೆ ಖಾರಿಫ್ ದ್ವಿದಳ ಧಾನ್ಯಗಳು",
+    "other rabi pulses": "ಇತರೆ ರಬಿ ದ್ವಿದಳ ಧಾನ್ಯಗಳು",
+    "rapeseed and mustard": "ಸಾಸಿವೆ",
+    "niger seed": "ಗುರೆಳ್ಳು",
+    mesta: "ಮೆಸ್ಟಾ",
+    linseed: "ಅಗಸೆ",
+    "castor seed": "ಹರಳು",
+    "small millets": "ಸಣ್ಣ ಸಿರಿಧಾನ್ಯಗಳು",
+    "sweet potato": "ಸಿಹಿ ಗೆಣಸು",
+    tapioca: "ಮರಗೆಣಸು",
+    tobacco: "ತಂಬಾಕು",
+    sannhamp: "ಸಣಬು",
+    sesamum: "ಎಳ್ಳು",
+    safflower: "ಕುಸುಬೆ",
+    "cotton lint": "ಹತ್ತಿ",
+    "horse gram": "ಹುರುಳಿ",
+    "ground nut seed": "ಕಡಲೆಕಾಯಿ",
   },
   hi: {
     rice: "चावल",
@@ -723,7 +775,18 @@ const districtTranslations = {
     "bengaluru urban": "ಬೆಂಗಳೂರು ನಗರ",
     "bengaluru rural": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
     bangalore: "ಬೆಂಗಳೂರು",
+    "bangalore rural": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+    "bengaluru south": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ",
     mangalore: "ಮಂಗಳೂರು",
+    "mangalore dakshin kannad": "ಮಂಗಳೂರು (ದಕ್ಷಿಣ ಕನ್ನಡ)",
+    "mangalore dakshin kannada": "ಮಂಗಳೂರು (ದಕ್ಷಿಣ ಕನ್ನಡ)",
+    gulbarga: "ಕಲಬುರಗಿ",
+    kalburgi: "ಕಲಬುರಗಿ",
+    bijapur: "ವಿಜಯಪುರ",
+    davangere: "ದಾವಣಗೆರೆ",
+    chikmagalur: "ಚಿಕ್ಕಮಗಳೂರು",
+    chamrajnagar: "ಚಾಮರಾಜನಗರ",
+    "bagalakote": "ಬಾಗಲಕೋಟೆ",
     mysore: "ಮೈಸೂರು",
     bellary: "ಬಳ್ಳಾರಿ",
     belgaum: "ಬೆಳಗಾವಿ",
@@ -807,7 +870,9 @@ const seasonTranslations = {
     summer: "ಬೇಸಿಗೆ",
     monsoon: "ಮಳೆಗಾಲ",
     winter: "ಚಳಿಗಾಲ",
-    "zaid": "ಜೈದ್",
+    zaid: "ಜೈದ್",
+    total: "ಒಟ್ಟು",
+    "whole year": "ವರ್ಷಪೂರ್ತಿ",
   },
   hi: {
     kharif: "खरीफ़",
@@ -845,7 +910,7 @@ function translateDate(source, language) {
 }
 
 function localizeName(source, language) {
-  const key = source.trim().toLowerCase();
+  const key = normalizeLocalizedValue(source);
   return (
     cropTranslations[language]?.[key] ||
     districtTranslations[language]?.[key] ||
@@ -856,36 +921,67 @@ function localizeName(source, language) {
 }
 
 export function translateText(source, language) {
-  if (language === "en" || !source.trim()) {
+  if (language === "en" || typeof source !== "string" || !source.trim()) {
     return source;
   }
-
   const trimmed = source.trim();
   const exactTranslation = localizeName(trimmed, language);
   const localizedDate = translateDate(trimmed, language);
-  const nameTranslations = {
-    ...cropTranslations[language],
-    ...districtTranslations[language],
-    ...seasonTranslations[language],
-  };
-  const localized = exactTranslation || localizedDate || Object.entries(nameTranslations)
-    .sort(([left], [right]) => right.length - left.length)
-    .reduce((text, [name, translation]) => {
-      const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-        .replace(/\s+/g, "\\s+");
-      return text.replace(
-        new RegExp(`(^|[^A-Za-z])(${escapedName})(?=$|[^A-Za-z])`, "gi"),
-        (_match, prefix) => `${prefix}${translation}`
-      );
-    }, trimmed)
-    .replace(/[A-Za-z][A-Za-z'-]*/g, (word) => {
-      const translated = words[language]?.[word.toLowerCase()];
-      return translated || word;
-    });
+  return exactTranslation || localizedDate || source;
+}
 
-  const leading = source.match(/^\s*/)?.[0] || "";
-  const trailing = source.match(/\s*$/)?.[0] || "";
-  return `${leading}${localized}${trailing}`;
+export function normalizeLocalizedValue(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[()_]/g, " ")
+    .replace(/\s*&\s*/g, " and ")
+    .replace(/\s+/g, " ");
+}
+
+export function localizeCrop(value, language) {
+  if (language === "en") return value;
+  return cropTranslations[language]?.[normalizeLocalizedValue(value)] || value;
+}
+
+export function localizeDistrict(value, language) {
+  if (language === "en") return value;
+  return districtTranslations[language]?.[normalizeLocalizedValue(value)] || value;
+}
+
+export function localizeSeason(value, language) {
+  if (language === "en") return value;
+  return seasonTranslations[language]?.[normalizeLocalizedValue(value)] || value;
+}
+
+export function formatLocalizedNumber(value, language, options = {}) {
+  const locale = language === "kn" ? "kn-IN" : language === "hi" ? "hi-IN" : "en-IN";
+  const number = Number(value);
+  if (!Number.isFinite(number)) return value;
+  return new Intl.NumberFormat(locale, options).format(number);
+}
+
+export function formatLocalizedDate(value, language, options = {}) {
+  const locale = language === "kn" ? "kn-IN" : language === "hi" ? "hi-IN" : "en-IN";
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat(locale, options).format(date);
+}
+
+export function translateApiText(source, language) {
+  if (language === "en" || typeof source !== "string") return source;
+  const trimmed = source.trim();
+  if (language === "kn") {
+    let match = trimmed.match(/^Historically cultivated in (.+)\.$/);
+    if (match) return `${localizeDistrict(match[1], language)}ನಲ್ಲಿ ಐತಿಹಾಸಿಕವಾಗಿ ಬೆಳೆದಿದೆ.`;
+    match = trimmed.match(/^Historical records available for (.+)\.$/);
+    if (match) return `${localizeSeason(match[1], language)} ಋತುವಿಗೆ ಐತಿಹಾಸಿಕ ದಾಖಲೆಗಳು ಲಭ್ಯವಿದೆ.`;
+    match = trimmed.match(/^(\d+) historical years available\.$/);
+    if (match) return `${match[1]} ಐತಿಹಾಸಿಕ ವರ್ಷಗಳ ದತ್ತಾಂಶ ಲಭ್ಯವಿದೆ.`;
+    match = trimmed.match(/^(\d+) records by year in the recent training window\.$/);
+    if (match) return `ಇತ್ತೀಚಿನ ತರಬೇತಿ ಅವಧಿಯಲ್ಲಿ ವರ್ಷಕ್ಕೆ ${match[1]} ದಾಖಲೆಗಳಿವೆ.`;
+  }
+  return translateText(trimmed, language);
 }
 
 function translateTextNode(node) {

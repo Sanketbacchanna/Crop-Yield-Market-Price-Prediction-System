@@ -1302,6 +1302,7 @@ function App() {
           <Sidebar
             isOpen={menuOpen}
             activePage={activePage}
+            language={language}
             onNavigate={navigateToPage}
             onClose={() => setMenuOpen(false)}
           />
@@ -1335,7 +1336,7 @@ function App() {
                 </div>
               }
             >
-              <ActivePage {...pageProps[visiblePage]} />
+              <ActivePage language={language} {...pageProps[visiblePage]} />
             </Suspense>
           </main>
           <footer className="footer">

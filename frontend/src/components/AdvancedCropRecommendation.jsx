@@ -7,15 +7,22 @@ import {
 } from "../services/api";
 
 import "./AdvancedCropRecommendation.css";
+import {
+  formatLocalizedNumber,
+  localizeCrop,
+  localizeDistrict,
+  localizeSeason,
+  translateText,
+  translateApiText,
+} from "../utils/localization";
 
-const formatNumber = (value) =>
-  Number(value).toLocaleString("en-IN", {
-    maximumFractionDigits: 2,
-  });
+const formatNumber = (value, language) =>
+  formatLocalizedNumber(value, language, { maximumFractionDigits: 2 });
 
 function AdvancedCropRecommendation({
   initialSelection = {},
   onSelectionChange,
+  language = "en",
 }) {
   const [districts, setDistricts] = useState([]);
   const [seasons, setSeasons] = useState([]);
@@ -148,13 +155,12 @@ function AdvancedCropRecommendation({
   return (
     <div className="acr-container">
       <div className="acr-header">
-        <span>INTELLIGENT AGRICULTURE</span>
+        <span>{translateText("INTELLIGENT AGRICULTURE", language)}</span>
 
-        <h2>Advanced Crop Recommendation</h2>
+        <h2>{translateText("Advanced Crop Recommendation", language)}</h2>
 
         <p>
-          Explore crops supported by your district's
-          agricultural history and selected season.
+          {translateText("Explore crops supported by your district's agricultural history and selected season.", language)}
         </p>
       </div>
 
@@ -164,7 +170,7 @@ function AdvancedCropRecommendation({
       >
         <div className="acr-form-grid">
           <label>
-            District
+            {translateText("District", language)}
             <select
               value={district}
               disabled={loading || initialLoading}
@@ -176,19 +182,19 @@ function AdvancedCropRecommendation({
               required
             >
               <option value="">
-                Select district
+                {translateText("Select district", language)}
               </option>
 
               {districts.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {localizeDistrict(item, language)}
                 </option>
               ))}
             </select>
           </label>
 
           <label>
-            Agricultural Season
+            {translateText("Agricultural Season", language)}
             <select
               value={season}
               disabled={loading || initialLoading}
@@ -200,19 +206,19 @@ function AdvancedCropRecommendation({
               required
             >
               <option value="">
-                Select season
+                {translateText("Select season", language)}
               </option>
 
               {seasons.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {localizeSeason(item, language)}
                 </option>
               ))}
             </select>
           </label>
 
           <label>
-            Farm Area (Acres)
+            {translateText("Farm Area (Acres)", language)}
             <input
               type="number"
               min="0.01"
@@ -230,7 +236,7 @@ function AdvancedCropRecommendation({
           </label>
 
           <label>
-            Crop Year
+            {translateText("Crop Year", language)}
             <input
               type="number"
               min="2023"
@@ -254,10 +260,10 @@ function AdvancedCropRecommendation({
             disabled={loading || initialLoading}
           >
             {initialLoading
-              ? "Loading options..."
+              ? translateText("Loading options...", language)
               : loading
-                ? "Analysing crops..."
-                : "Generate Recommendations"}
+                ? translateText("Analysing crops...", language)
+                : translateText("Generate Recommendations", language)}
           </button>
 
           <button
@@ -335,11 +341,11 @@ function AdvancedCropRecommendation({
                     #{crop.recommendation_rank}
                   </span>
 
-                  <h3>{crop.crop_name}</h3>
+                  <h3>{localizeCrop(crop.crop_name, language)}</h3>
                 </div>
 
                 <div className="acr-score">
-                  <span>Historical Data Support</span>
+                  <span>{translateText("Historical Data Support", language)}</span>
 
                   <strong>
                     {crop.recommendation_score}/100
@@ -362,48 +368,51 @@ function AdvancedCropRecommendation({
 
                 <div className="acr-metrics">
                   <div>
-                    <span>Yield per Acre</span>
+                    <span>{translateText("Yield per Acre", language)}</span>
                     <strong>
                       {formatNumber(
-                        crop.yield_kg_per_acre
+                        crop.yield_kg_per_acre,
+                        language
+                      )} {translateText("kg", language)}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>{translateText("Total Production", language)}</span>
+                    <strong>
+                      {formatNumber(
+                        crop.total_production_kg,
+                        language
                       )} kg
                     </strong>
                   </div>
 
                   <div>
-                    <span>Total Production</span>
+                    <span>{translateText("Production in Quintals", language)}</span>
                     <strong>
                       {formatNumber(
-                        crop.total_production_kg
-                      )} kg
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Production in Quintals</span>
-                    <strong>
-                      {formatNumber(
-                        crop.total_production_quintals
+                        crop.total_production_quintals,
+                        language
                       )}
                     </strong>
                   </div>
 
                   <div>
-                    <span>Historical Coverage</span>
+                    <span>{translateText("Historical Coverage", language)}</span>
                     <strong>
                       {crop.historical_years} years
                     </strong>
                   </div>
 
                   <div>
-                    <span>Latest Historical Year</span>
+                    <span>{translateText("Latest Historical Year", language)}</span>
                     <strong>
                       {crop.latest_historical_year}
                     </strong>
                   </div>
 
                   <div>
-                    <span>Recent Historical Years</span>
+                    <span>{translateText("Recent Historical Years", language)}</span>
                     <strong>
                       {crop.recent_years}
                     </strong>
@@ -411,30 +420,30 @@ function AdvancedCropRecommendation({
                 </div>
 
                 <div className="acr-reasons">
-                  <h4>Why this crop?</h4>
+                  <h4>{translateText("Why this crop?", language)}</h4>
 
                   <ul>
                     {crop.recommendation_reasons.map(
                       (reason, index) => (
-                        <li key={index}>{reason}</li>
+                        <li key={index}>{translateApiText(reason, language)}</li>
                       )
                     )}
                   </ul>
                 </div>
 
                 <div className="acr-method">
-                  Method: {crop.prediction_method}
+                  {translateText("Method:", language)} {translateApiText(crop.prediction_method, language)}
                 </div>
 
                 <details className="acr-details">
                   <summary>
-                    Prediction limitations
+                    {translateText("Prediction limitations", language)}
                   </summary>
 
                   <ul>
                     {crop.warnings.map(
                       (warning, index) => (
-                        <li key={index}>{warning}</li>
+                        <li key={index}>{translateApiText(warning, language)}</li>
                       )
                     )}
                   </ul>
