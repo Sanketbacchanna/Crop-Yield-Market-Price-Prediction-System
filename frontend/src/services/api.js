@@ -7,6 +7,12 @@ function getAuthToken() {
   return localStorage.getItem("crop_prediction_token");
 }
 
+function getCurrentLanguage() {
+  return typeof document === "undefined"
+    ? "en"
+    : document.documentElement.lang || "en";
+}
+
 export function saveAuthSession(token, user) {
   localStorage.setItem("crop_prediction_token", token);
   localStorage.setItem("crop_prediction_user", JSON.stringify(user));
@@ -105,6 +111,9 @@ export function logoutUser() {
 
 async function request(path, options = {}) {
   const requestHeaders = new Headers(options.headers || {});
+  if (!requestHeaders.has("Accept-Language")) {
+    requestHeaders.set("Accept-Language", getCurrentLanguage());
+  }
 
   const token = getAuthToken();
   if (token) {
@@ -297,7 +306,7 @@ export async function getLocationDetails(latitude, longitude) {
     `https://nominatim.openstreetmap.org/reverse?${params}`,
     {
       headers: {
-        "Accept-Language": "en",
+        "Accept-Language": getCurrentLanguage(),
       },
     }
   );
@@ -384,7 +393,7 @@ export async function getTalukCoordinates(taluk, district, signal) {
   });
   const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
     signal,
-    headers: { "Accept-Language": "en" },
+    headers: { "Accept-Language": getCurrentLanguage() },
   });
   if (!response.ok) throw new Error("Unable to locate the selected taluk.");
   const result = (await response.json())?.[0];

@@ -47,6 +47,7 @@ import {
   removePendingCropHistory,
   saveCachedCropHistory,
 } from "./utils/offlineStorage";
+import { setDocumentLanguage } from "./utils/localization";
 import "./App.css";
 import "./design-system.css";
 
@@ -205,7 +206,7 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    setDocumentLanguage(language);
     localStorage.setItem("agripredict_language", language);
   }, [language]);
 

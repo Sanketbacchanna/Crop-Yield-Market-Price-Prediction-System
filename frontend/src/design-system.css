@@ -22,7 +22,7 @@
   --primary: var(--agri-forest);
   --primary-dark: var(--agri-forest-deep);
   --primary-light: var(--agri-sage);
-  --sidebar-width: 264px;
+  --sidebar-width: 300px;
   font-family: "DM Sans", "Segoe UI", sans-serif;
 }
 
@@ -847,7 +847,7 @@ body .app-shell .amp-warning p {
 
   .sidebar {
     top: 68px;
-    width: min(300px, calc(100vw - 48px));
+    width: min(340px, calc(100vw - 32px));
     transform: translateX(-105%);
     box-shadow: 14px 0 32px rgba(20, 42, 30, 0.14);
   }
