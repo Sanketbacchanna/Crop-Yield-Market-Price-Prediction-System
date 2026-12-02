@@ -4540,6 +4540,8 @@ button {
 
   .auth-shell {
     grid-template-rows: 54px minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100lvh;
   }
 
   .auth-corner-brand img {

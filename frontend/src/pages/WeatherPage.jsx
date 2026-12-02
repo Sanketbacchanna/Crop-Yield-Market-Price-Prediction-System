@@ -518,10 +518,10 @@ function WeatherPage({
           <span className="weather-location-breadcrumb">Karnataka › {districtData.district} › {talukData.name}</span>
         </div>
         <div className="weather-location-fields">
-          <label>State<select value="Karnataka" disabled><option>Karnataka</option></select></label>
-          <label>District<select value={districtData.district} onChange={handleDistrictChange}>{KARNATAKA_WEATHER_LOCATIONS.map((item) => <option key={item.district}>{item.district}</option>)}</select></label>
-          <label>Taluk<select value={talukData.name} onChange={handleTalukChange}>{districtData.taluks.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>
-          <label>Village<select value={displayedVillage} onChange={(event) => setSelectedVillage(event.target.value)}><option>{displayedVillage}</option></select></label>
+          <label>State<select value="Karnataka" disabled><option value="Karnataka">Karnataka</option></select></label>
+          <label>District<select value={districtData.district} onChange={handleDistrictChange}>{KARNATAKA_WEATHER_LOCATIONS.map((item) => <option key={item.district} value={item.district}>{item.district}</option>)}</select></label>
+          <label>Taluk<select value={talukData.name} onChange={handleTalukChange}>{districtData.taluks.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label>
+          <label>Village<select value={displayedVillage} onChange={(event) => setSelectedVillage(event.target.value)}><option value={displayedVillage}>{displayedVillage}</option></select></label>
         </div>
       </section>
 
