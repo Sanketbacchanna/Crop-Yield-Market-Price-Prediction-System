@@ -10,6 +10,7 @@ import {
 import { Eye, EyeOff } from "lucide-react";
 import DashboardHeader from "./components/DashboardHeader";
 import Sidebar from "./components/Sidebar";
+import AgriAIAssistant from "./components/AgriAIAssistant";
 import {
   clearAuthSession,
   API_BASE_URL,
@@ -1344,6 +1345,15 @@ function App() {
           </footer>
         </div>
       </div>
+      {isAuthenticated && (
+        <AgriAIAssistant
+          language={language}
+          location={liveLocation}
+          activePage={activePage}
+          selection={sharedSelection}
+          onNavigate={navigateToPage}
+        />
+      )}
     </div>
   );
 }

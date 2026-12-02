@@ -122,7 +122,15 @@ def get_current_user(
     if credentials.scheme.lower() != "bearer":
         raise credentials_exception
 
-    token = credentials.credentials
+    return get_user_from_access_token(credentials.credentials, db)
+
+
+def get_user_from_access_token(token: str, db: Session) -> User:
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"}
+    )
 
     try:
 

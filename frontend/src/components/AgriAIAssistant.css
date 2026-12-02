@@ -1,0 +1,571 @@
+.agri-ai-widget {
+  position: fixed;
+  z-index: 1200;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  font-family: inherit;
+}
+
+.agri-ai-launcher {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #16784a;
+  box-shadow: 0 8px 26px rgb(15 69 44 / 30%);
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.agri-ai-launcher:hover {
+  background: #105f39;
+  transform: translateY(-2px);
+}
+
+.agri-ai-launcher.is-open {
+  background: #315d49;
+}
+
+.agri-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  display: flex;
+  width: min(760px, calc(100vw - 36px));
+  height: min(680px, calc(100dvh - 120px));
+  min-height: 360px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dce8df;
+  border-radius: 18px;
+  color: #1d2b22;
+  background: #fff;
+  box-shadow: 0 20px 70px rgb(13 45 29 / 24%);
+}
+
+.agri-ai-header {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  color: #fff;
+  background: #145f3d;
+}
+
+.agri-ai-brand,
+.agri-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.agri-ai-brand-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 15%);
+}
+
+.agri-ai-brand strong,
+.agri-ai-brand small {
+  display: block;
+}
+
+.agri-ai-brand strong {
+  font-size: 15px;
+}
+
+.agri-ai-brand small {
+  margin-top: 2px;
+  color: #d7eee0;
+  font-size: 11px;
+}
+
+.agri-ai-icon-button,
+.agri-ai-history-item > button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.agri-ai-icon-button:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.agri-ai-layout {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.agri-ai-history {
+  display: flex;
+  width: 180px;
+  flex: 0 0 180px;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  padding: 14px 9px;
+  border-right: 1px solid #e8eee9;
+  background: #f7faf7;
+}
+
+.agri-ai-history-title {
+  padding: 2px 7px 8px;
+  color: #68776d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agri-ai-history-empty {
+  padding: 8px;
+  color: #768178;
+  font-size: 12px;
+}
+
+.agri-ai-history-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  color: #46534a;
+  font-size: 12px;
+}
+
+.agri-ai-history-item.is-active {
+  color: #145f3d;
+  background: #e6f2e9;
+}
+
+.agri-ai-history-open {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 9px 7px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agri-ai-history-item > button {
+  width: 28px;
+  height: 28px;
+  color: #66736a;
+}
+
+.agri-ai-history-item > button:hover {
+  color: #a53131;
+  background: #f7e7e7;
+}
+
+.agri-ai-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.agri-ai-messages {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+
+.agri-ai-empty {
+  display: flex;
+  min-height: 160px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #758279;
+  text-align: center;
+}
+
+.agri-ai-empty p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.agri-ai-message {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f1f5f1;
+  overflow-wrap: anywhere;
+}
+
+.agri-ai-message-user {
+  align-self: flex-end;
+  color: #173c2a;
+  background: #e4f2e7;
+}
+
+.agri-ai-message-author {
+  display: block;
+  margin-bottom: 4px;
+  color: #5e6f63;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.agri-ai-message p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.agri-ai-metadata {
+  margin-top: 10px;
+  color: #47574b;
+  font-size: 11px;
+}
+
+.agri-ai-metadata ul {
+  margin: 4px 0 0;
+  padding-left: 17px;
+}
+
+.agri-ai-metadata li {
+  margin-top: 3px;
+}
+
+.agri-ai-warning {
+  color: #72531d;
+}
+
+.agri-ai-data {
+  margin-top: 10px;
+  color: #4a5b4e;
+  font-size: 11px;
+}
+
+.agri-ai-data summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.agri-ai-data pre {
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 7px;
+  background: #e9eee9;
+  font-size: 10px;
+  white-space: pre-wrap;
+}
+
+.agri-ai-navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 5px 0 0;
+  padding: 7px 9px;
+  border: 1px solid #c8dfcf;
+  border-radius: 8px;
+  color: #175c39;
+  background: #fff;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.agri-ai-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  color: #65756a;
+  font-size: 12px;
+}
+
+.agri-ai-spin {
+  animation: agri-ai-spin 1s linear infinite;
+}
+
+@keyframes agri-ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.agri-ai-voice-status {
+  max-height: 145px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  color: #21573a;
+  background: #eff8f1;
+  font-size: 12px;
+}
+
+.agri-ai-voice-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #32a365;
+  box-shadow: 0 0 0 4px rgb(50 163 101 / 14%);
+}
+
+.agri-ai-voice-transcript {
+  margin-top: 8px;
+  color: #536459;
+  font-size: 10px;
+}
+
+.agri-ai-voice-transcript p {
+  margin: 4px 0;
+}
+
+.agri-ai-error,
+.agri-ai-disabled {
+  margin: 0;
+  padding: 8px 14px;
+  color: #8d2929;
+  background: #fff2f0;
+  font-size: 11px;
+}
+
+.agri-ai-disabled {
+  color: #6b5422;
+  background: #fff8e8;
+}
+
+.agri-ai-consent {
+  padding: 8px 14px;
+  border-top: 1px solid #edf1ed;
+}
+
+.agri-ai-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #5f6e63;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.agri-ai-consent input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #16784a;
+}
+
+.agri-ai-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 9px 12px 12px;
+}
+
+.agri-ai-composer textarea {
+  min-width: 0;
+  min-height: 42px;
+  max-height: 100px;
+  flex: 1;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #dce5dd;
+  border-radius: 10px;
+  color: #24352a;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.agri-ai-composer textarea:focus {
+  border-color: #3b9864;
+  outline: 2px solid rgb(59 152 100 / 18%);
+}
+
+.agri-ai-composer-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.agri-ai-voice-button,
+.agri-ai-send-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  color: #17613d;
+  background: #e9f4ec;
+  cursor: pointer;
+}
+
+.agri-ai-send-button {
+  color: #fff;
+  background: #16784a;
+}
+
+.agri-ai-voice-button:disabled,
+.agri-ai-send-button:disabled,
+.agri-ai-suggestions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.agri-ai-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+
+.agri-ai-suggestions button {
+  padding: 6px 8px;
+  border: 1px solid #d7e5d9;
+  border-radius: 8px;
+  color: #42604c;
+  background: #f8fbf8;
+  cursor: pointer;
+  font-size: 10px;
+  text-align: left;
+}
+
+:root[data-theme="dark"] .agri-ai-panel {
+  border-color: #32453a;
+  color: #e2ebe4;
+  background: #1d2a21;
+}
+
+:root[data-theme="dark"] .agri-ai-history {
+  border-color: #32453a;
+  background: #17231b;
+}
+
+:root[data-theme="dark"] .agri-ai-history-item {
+  color: #d0ddd3;
+}
+
+:root[data-theme="dark"] .agri-ai-history-item.is-active {
+  color: #c7ecd2;
+  background: #294331;
+}
+
+:root[data-theme="dark"] .agri-ai-message {
+  color: #e0e9e2;
+  background: #2a382e;
+}
+
+:root[data-theme="dark"] .agri-ai-message-user {
+  color: #d9f0df;
+  background: #294735;
+}
+
+:root[data-theme="dark"] .agri-ai-consent {
+  border-color: #32453a;
+}
+
+:root[data-theme="dark"] .agri-ai-consent label,
+:root[data-theme="dark"] .agri-ai-message-author,
+:root[data-theme="dark"] .agri-ai-metadata,
+:root[data-theme="dark"] .agri-ai-data {
+  color: #bdcbbf;
+}
+
+:root[data-theme="dark"] .agri-ai-composer textarea {
+  border-color: #405247;
+  color: #e2ebe4;
+  background: #17231b;
+}
+
+:root[data-theme="dark"] .agri-ai-suggestions button,
+:root[data-theme="dark"] .agri-ai-navigation {
+  border-color: #405b48;
+  color: #c7e5d0;
+  background: #25362a;
+}
+
+@media (max-width: 600px) {
+  .agri-ai-widget {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .agri-ai-launcher {
+    width: 52px;
+    height: 52px;
+  }
+
+  .agri-ai-panel {
+    right: 0;
+    bottom: 64px;
+    width: min(440px, calc(100vw - 36px));
+    height: min(720px, calc(100dvh - 96px));
+    min-height: 300px;
+    border-radius: 15px;
+  }
+
+  .agri-ai-layout {
+    flex-direction: column;
+  }
+
+  .agri-ai-history {
+    display: flex;
+    width: auto;
+    max-height: 72px;
+    flex: 0 0 auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid #e8eee9;
+    padding: 6px;
+  }
+
+  .agri-ai-history-title {
+    align-self: center;
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .agri-ai-history-item {
+    width: 155px;
+    flex: 0 0 155px;
+  }
+
+  .agri-ai-messages {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agri-ai-launcher,
+  .agri-ai-spin {
+    animation: none;
+    transition: none;
+  }
+}

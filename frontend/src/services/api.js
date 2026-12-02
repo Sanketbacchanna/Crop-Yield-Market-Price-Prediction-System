@@ -97,6 +97,48 @@ export function verifyEmail(token) {
   });
 }
 
+export function getAssistantStatus(language = "en") {
+  return request(`/ai-assistant/status?language=${encodeURIComponent(language)}`);
+}
+
+export function getAssistantConversations() {
+  return getList(
+    "/ai-assistant/conversations",
+    "Could not load assistant conversations."
+  );
+}
+
+export function createAssistantConversation(language) {
+  return request("/ai-assistant/conversations", {
+    method: "POST",
+    body: JSON.stringify({ language }),
+  });
+}
+
+export function getAssistantConversation(conversationId) {
+  return request(`/ai-assistant/conversations/${conversationId}`);
+}
+
+export function deleteAssistantConversation(conversationId) {
+  return request(`/ai-assistant/conversations/${conversationId}`, {
+    method: "DELETE",
+  });
+}
+
+export function sendAssistantMessage(payload) {
+  return request("/ai-assistant/chat", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createVoiceSession() {
+  return request("/ai-assistant/voice/session", {
+    method: "POST",
+    body: JSON.stringify({}),
+  });
+}
+
 export function getAdminUsers() {
   return getList("/auth/users", "Could not load users.");
 }

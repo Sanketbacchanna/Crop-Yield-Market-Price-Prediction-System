@@ -212,6 +212,16 @@ python migrate_farm_profiles.py
 The migration is safe to rerun. After it completes, sign in and open
 **Settings & Profile** to create, edit, or remove farm profiles.
 
+To enable AgriAI, first create its conversation table in the configured
+database by running `database/ai_assistant_conversations.sql`. Then set
+`GEMINI_API_KEY` and `AI_ASSISTANT_ENABLED=true` in `backend/.env`. Voice is
+disabled by default; enable `AI_VOICE_ENABLED=true` only after reviewing
+Gemini Live audio processing and pricing. The frontend asks for consent before
+sending conversation text or microphone audio to Gemini; location is only
+shared with requested location-based tools after consent. Text conversations
+are stored per account until deleted, while voice audio and transcripts are not
+stored. No Gemini key is exposed to the browser.
+
 **Step 5: Start the Backend**
 
 From the project root in PowerShell:

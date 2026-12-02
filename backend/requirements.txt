@@ -18,3 +18,4 @@ pyarrow==26.0.1
 
 lightgbm>=4.5,<5
 catboost>=1.2,<2
+google-genai>=1.0,<2

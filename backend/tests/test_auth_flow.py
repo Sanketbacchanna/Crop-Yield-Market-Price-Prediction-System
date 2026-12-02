@@ -720,3 +720,98 @@ def test_crop_catalog_includes_all_karnataka_yield_dataset_crops():
     actual_crops = {crop["crop_name"] for crop in response.json()}
     assert actual_crops == expected_crops
     assert len(expected_crops) == 43
+
+
+def test_ai_assistant_conversations_are_private_and_require_consent(monkeypatch):
+    monkeypatch.setattr("app.ai_assistant.router.assistant_enabled", lambda: True)
+    monkeypatch.setattr(
+        "app.ai_assistant.router.generate_response",
+        lambda **_kwargs: {
+            "answer": "ಒಂದು ಉತ್ತರ",
+            "language": "kn",
+            "relevant_data": [],
+            "data_sources": ["Project data"],
+            "source_links": [{"label": "Official source", "url": "https://example.com"}],
+            "data_timestamp": "2026-01-01",
+            "limitations": [],
+            "navigation_links": [],
+            "suggested_questions": [],
+        },
+    )
+
+    def create_account(email):
+        registration = client.post(
+            "/auth/register",
+            json={
+                "name": "Assistant Test Farmer",
+                "email": email,
+                "password": "assistant-test-password",
+                "phone": "9000000000",
+                "region": "Karnataka",
+            },
+        )
+        assert registration.status_code == 200, registration.text
+        login = client.post(
+            "/auth/login",
+            json={"email": email, "password": "assistant-test-password"},
+        )
+        assert login.status_code == 200, login.text
+        return {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    owner_headers = create_account("assistant-owner@example.com")
+    other_headers = create_account("assistant-other@example.com")
+    created = client.post(
+        "/ai-assistant/conversations",
+        headers=owner_headers,
+        json={"language": "kn"},
+    )
+    assert created.status_code == 201, created.text
+    conversation_id = created.json()["conversation_id"]
+
+    missing_consent = client.post(
+        "/ai-assistant/chat",
+        headers=owner_headers,
+        json={
+            "message": "ಬೆಳೆ ಬಗ್ಗೆ ತಿಳಿಸಿ",
+            "conversation_id": conversation_id,
+            "language": "kn",
+            "external_processing_consent": False,
+        },
+    )
+    assert missing_consent.status_code == 400
+
+    answer = client.post(
+        "/ai-assistant/chat",
+        headers=owner_headers,
+        json={
+            "message": "ಬೆಳೆ ಬಗ್ಗೆ ತಿಳಿಸಿ",
+            "conversation_id": conversation_id,
+            "language": "kn",
+            "external_processing_consent": True,
+            "farm_context": {"current_page": "crop-recommendation"},
+        },
+    )
+    assert answer.status_code == 200, answer.text
+    persisted = client.get(
+        f"/ai-assistant/conversations/{conversation_id}",
+        headers=owner_headers,
+    )
+    assert persisted.status_code == 200, persisted.text
+    assert persisted.json()["messages"][-1]["source_links"] == [
+        {"label": "Official source", "url": "https://example.com"}
+    ]
+
+    private_conversation = client.get(
+        f"/ai-assistant/conversations/{conversation_id}",
+        headers=other_headers,
+    )
+    assert private_conversation.status_code == 404
+
+    deleted = client.delete(
+        f"/ai-assistant/conversations/{conversation_id}",
+        headers=owner_headers,
+    )
+    assert deleted.status_code == 204
+
+    unauthenticated_voice_session = client.post("/ai-assistant/voice/session")
+    assert unauthenticated_voice_session.status_code == 401

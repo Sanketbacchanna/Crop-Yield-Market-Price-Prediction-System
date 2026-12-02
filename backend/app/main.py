@@ -31,6 +31,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes import advanced_yield
 from app.routes import advanced_market
 from app.routes import advanced_crop_recommendation
+from app.ai_assistant.router import router as ai_assistant_router
+from app.ai_assistant.voice import router as ai_voice_router
 
 app = FastAPI(
     title="Crop Yield & Market Price Prediction Portal",
@@ -70,6 +72,8 @@ app.include_router(price_prediction_router)
 app.include_router(crop_recommendation_router)
 app.include_router(advanced_yield.router)
 app.include_router(advanced_market.router)
+app.include_router(ai_assistant_router)
+app.include_router(ai_voice_router)
 
 @app.get("/")
 def root():
