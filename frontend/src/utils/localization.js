@@ -83,6 +83,82 @@ const phrases = {
     "Nearby Mandis": "ಹತ್ತಿರದ ಕೃಷಿ ಮಾರುಕಟ್ಟೆಗಳು",
     "Farming Calendar": "ಕೃಷಿ ಕ್ಯಾಲೆಂಡರ್",
     "Government Schemes": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+    "Government schemes and farmer support": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು ಮತ್ತು ರೈತರಿಗೆ ಬೆಂಬಲ",
+    "Explore verified government resources. Suggestions use saved farm details and do not confirm eligibility.":
+      "ಪರಿಶೀಲಿಸಿದ ಸರ್ಕಾರಿ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ಸಲಹೆಗಳು ಉಳಿಸಿದ ಕೃಷಿ ವಿವರಗಳನ್ನು ಬಳಸುತ್ತವೆ; ಅರ್ಹತೆಯನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.",
+    "Recommendations use saved farm profiles only. Taluk is not currently stored in farm profiles.":
+      "ಶಿಫಾರಸುಗಳು ಉಳಿಸಿದ ಕೃಷಿ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತವೆ. ಪ್ರಸ್ತುತ ಕೃಷಿ ಪ್ರೊಫೈಲ್‌ಗಳಲ್ಲಿ ತಾಲೂಕು ಮಾಹಿತಿ ಇಲ್ಲ.",
+    "Search schemes": "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ",
+    "Search scheme name, category, crop or service": "ಯೋಜನೆ ಹೆಸರು, ವರ್ಗ, ಬೆಳೆ ಅಥವಾ ಸೇವೆ ಹುಡುಕಿ",
+    Government: "ಸರ್ಕಾರ",
+    "All governments": "ಎಲ್ಲಾ ಸರ್ಕಾರಗಳು",
+    "Central Government": "ಕೇಂದ್ರ ಸರ್ಕಾರ",
+    "Karnataka Government": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+    "Central and State": "ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ",
+    "Scheme category": "ಯೋಜನೆಯ ವರ್ಗ",
+    "All categories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
+    "Recommended for your farm": "ನಿಮ್ಮ ಕೃಷಿಗೆ ಶಿಫಾರಸುಗಳು",
+    "Potential matches based on your saved farm details. Always check official guidelines.":
+      "ಉಳಿಸಿದ ಕೃಷಿ ವಿವರಗಳ ಆಧಾರದ ಮೇಲೆ ಸಂಭಾವ್ಯ ಹೊಂದಾಣಿಕೆಗಳು. ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "Recommendations are informational only. They are not an eligibility check.":
+      "ಶಿಫಾರಸುಗಳು ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ. ಇವು ಅರ್ಹತಾ ಪರಿಶೀಲನೆಯಲ್ಲ.",
+    "No recommendations yet. Add crop, district, area, soil, irrigation or season details in Farm Profiles to see potential matches.":
+      "ಇನ್ನೂ ಶಿಫಾರಸುಗಳಿಲ್ಲ. ಸಂಭಾವ್ಯ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ನೋಡಲು ಕೃಷಿ ಪ್ರೊಫೈಲ್‌ಗಳಲ್ಲಿ ಬೆಳೆ, ಜಿಲ್ಲೆ, ವಿಸ್ತೀರ್ಣ, ಮಣ್ಣು, ನೀರಾವರಿ ಅಥವಾ ಋತುವಿನ ವಿವರ ಸೇರಿಸಿ.",
+    "All schemes and services": "ಎಲ್ಲಾ ಯೋಜನೆಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+    "No schemes match your filters.": "ನಿಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ಯೋಜನೆಗಳಿಲ್ಲ.",
+    "Potentially relevant": "ಸಂಭಾವ್ಯವಾಗಿ ಸಂಬಂಧಿತ",
+    "Eligibility verification required": "ಅರ್ಹತೆ ಪರಿಶೀಲನೆ ಅಗತ್ಯ",
+    "View details": "ವಿವರಗಳನ್ನು ನೋಡಿ",
+    "Open official website": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ",
+    "You are leaving AgriPredict to open an official government website in a new tab. Continue?":
+      "ನೀವು AgriPredict‌ನಿಂದ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರಳುತ್ತಿದ್ದೀರಿ. ಮುಂದುವರಿಯಬೇಕೇ?",
+    "Official source": "ಅಧಿಕೃತ ಮೂಲ",
+    "Last verified": "ಕೊನೆಯದಾಗಿ ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ",
+    "About the scheme": "ಯೋಜನೆಯ ಬಗ್ಗೆ",
+    Objectives: "ಉದ್ದೇಶಗಳು",
+    "Financial benefits": "ಹಣಕಾಸಿನ ಪ್ರಯೋಜನಗಳು",
+    "Eligibility criteria": "ಅರ್ಹತಾ ಮಾನದಂಡಗಳು",
+    "Exclusion criteria": "ಹೊರತಾಗುವ ಮಾನದಂಡಗಳು",
+    "Required documents": "ಅಗತ್ಯ ದಾಖಲೆಗಳು",
+    "Application procedure": "ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆ",
+    "Application deadline": "ಅರ್ಜಿ ಗಡುವು",
+    "Official helpline": "ಅಧಿಕೃತ ಸಹಾಯವಾಣಿ",
+    "Relevance to your saved farm": "ನಿಮ್ಮ ಉಳಿಸಿದ ಕೃಷಿಗೆ ಸಂಬಂಧಿತತೆ",
+    "No rule-based match was found from the saved farm details. This does not mean you are ineligible.":
+      "ಉಳಿಸಿದ ಕೃಷಿ ವಿವರಗಳಿಂದ ನಿಯಮ ಆಧಾರಿತ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ. ಇದರಿಂದ ನೀವು ಅನರ್ಹರೆಂದು ಅರ್ಥವಲ್ಲ.",
+    "Close details": "ವಿವರಗಳನ್ನು ಮುಚ್ಚಿ",
+    "Search results": "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
+    "Filter by government": "ಸರ್ಕಾರದ ಆಧಾರದ ಮೇಲೆ ವಿಂಗಡಿಸಿ",
+    "Filter by category": "ವರ್ಗದ ಆಧಾರದ ಮೇಲೆ ವಿಂಗಡಿಸಿ",
+    "Official website": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್",
+    "Verified source reference": "ಪರಿಶೀಲಿಸಿದ ಮೂಲ ಉಲ್ಲೇಖ",
+    "Read official details before applying.": "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವಿವರಗಳನ್ನು ಓದಿ.",
+    "A farm crop is saved; check whether PM-KISAN requirements may apply.":
+      "ಕೃಷಿ ಬೆಳೆಯ ವಿವರ ಉಳಿಸಲಾಗಿದೆ; ಪಿಎಂ-ಕಿಸಾನ್ ನಿಯಮಗಳು ಅನ್ವಯಿಸಬಹುದೇ ಪರಿಶೀಲಿಸಿ.",
+    "A saved crop may require seasonal working capital; check Kisan Credit Card conditions.":
+      "ಉಳಿಸಿದ ಬೆಳೆಗೆ ಋತುಮಾನದ ಕಾರ್ಯನಿಧಿ ಸಾಲ ಬೇಕಾಗಿರಬಹುದು; ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಷರತ್ತು ಪರಿಶೀಲಿಸಿ.",
+    "A crop and season are saved; check whether a participating e-NAM mandi handles this produce.":
+      "ಬೆಳೆ ಮತ್ತು ಋತುವಿನ ವಿವರ ಉಳಿಸಲಾಗಿದೆ; ಭಾಗವಹಿಸುವ ಇ-ನಾಮ್ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಈ ಉತ್ಪನ್ನದ ವ್ಯಾಪಾರವಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.",
+    "This saved crop may appear under a price-support component; check current PM-AASHA notifications.":
+      "ಉಳಿಸಿದ ಬೆಳೆ ಬೆಂಬಲ ಬೆಲೆ ಘಟಕಕ್ಕೆ ಒಳಪಡಬಹುದೇ ಪರಿಶೀಲಿಸಿ; ಪ್ರಸ್ತುತ ಪಿಎಂ-ಆಶಾ ಅಧಿಸೂಚನೆಗಳನ್ನು ನೋಡಿ.",
+    "Rain-fed irrigation is recorded; explore available irrigation assistance.":
+      "ಮಳೆಯಾಶ್ರಿತ ನೀರಾವರಿ ಎಂದು ದಾಖಲಿಸಲಾಗಿದೆ; ಲಭ್ಯವಿರುವ ನೀರಾವರಿ ಸಹಾಯ ಪರಿಶೀಲಿಸಿ.",
+    "Rain-fed crop details are recorded; check the current crop-insurance notification.":
+      "ಮಳೆಯಾಶ್ರಿತ ಬೆಳೆಯ ವಿವರ ದಾಖಲಾಗಿದೆ; ಪ್ರಸ್ತುತ ಬೆಳೆ ವಿಮೆ ಅಧಿಸೂಚನೆ ಪರಿಶೀಲಿಸಿ.",
+    "A crop and season are saved; check the official crop-insurance notification for your area.":
+      "ಬೆಳೆ ಮತ್ತು ಋತುವಿನ ವಿವರ ಉಳಿಸಲಾಗಿದೆ; ನಿಮ್ಮ ಪ್ರದೇಶದ ಅಧಿಕೃತ ಬೆಳೆ ವಿಮೆ ಅಧಿಸೂಚನೆ ಪರಿಶೀಲಿಸಿ.",
+    "A soil concern is noted; confirm it through official soil testing.":
+      "ಮಣ್ಣಿನ ಸಮಸ್ಯೆ ದಾಖಲಿಸಲಾಗಿದೆ; ಅಧಿಕೃತ ಮಣ್ಣು ಪರೀಕ್ಷೆಯ ಮೂಲಕ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    "Soil type is saved; soil testing may help guide nutrient management.":
+      "ಮಣ್ಣಿನ ಪ್ರಕಾರ ಉಳಿಸಲಾಗಿದೆ; ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಗೆ ಮಣ್ಣು ಪರೀಕ್ಷೆ ನೆರವಾಗಬಹುದು.",
+    "The saved area is within the scheme's stated land-size range; age and other conditions still need verification.":
+      "ಉಳಿಸಿದ ವಿಸ್ತೀರ್ಣವು ಯೋಜನೆಯಲ್ಲಿ ಸೂಚಿಸಿದ ಭೂಮಿ ಮಿತಿ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದೆ; ವಯಸ್ಸು ಮತ್ತು ಇತರ ಷರತ್ತುಗಳನ್ನು ಇನ್ನೂ ಪರಿಶೀಲಿಸಬೇಕು.",
+    "Organic or natural farming interest is recorded; check current group and programme availability.":
+      "ಸಾವಯವ ಅಥವಾ ನೈಸರ್ಗಿಕ ಕೃಷಿಯ ಆಸಕ್ತಿ ದಾಖಲಾಗಿದೆ; ಪ್ರಸ್ತುತ ಗುಂಪು ಮತ್ತು ಕಾರ್ಯಕ್ರಮ ಲಭ್ಯತೆ ಪರಿಶೀಲಿಸಿ.",
+    "A Karnataka farm location is saved; this state service may provide relevant information.":
+      "ಕರ್ನಾಟಕದ ಕೃಷಿ ಸ್ಥಳ ಉಳಿಸಲಾಗಿದೆ; ಈ ರಾಜ್ಯ ಸೇವೆಯಲ್ಲಿ ಸಂಬಂಧಿತ ಮಾಹಿತಿ ಇರಬಹುದು.",
+    "Crop details are saved; check Karnataka's current crop-insurance season and notification.":
+      "ಬೆಳೆಯ ವಿವರ ಉಳಿಸಲಾಗಿದೆ; ಕರ್ನಾಟಕದ ಪ್ರಸ್ತುತ ಬೆಳೆ ವಿಮೆ ಋತು ಮತ್ತು ಅಧಿಸೂಚನೆ ಪರಿಶೀಲಿಸಿ.",
     "Prediction History": "ಮುನ್ಸೂಚನೆ ಇತಿಹಾಸ",
     "Advanced Crop Recommendation": "ಸುಧಾರಿತ ಬೆಳೆ ಶಿಫಾರಸು",
     "INTELLIGENT AGRICULTURE": "ಬುದ್ಧಿವಂತ ಕೃಷಿ",
@@ -147,7 +223,6 @@ const phrases = {
     "Add farm": "ಕೃಷಿ ಸೇರಿಸಿ",
     "Add crop record": "ಬೆಳೆ ದಾಖಲೆ ಸೇರಿಸಿ",
     "Delete record": "ದಾಖಲೆ ಅಳಿಸಿ",
-    "View details": "ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
     "Search markets": "ಮಾರುಕಟ್ಟೆಗಳನ್ನು ಹುಡುಕಿ",
     "Your current location": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳ",
     "Unable to load options.": "ಆಯ್ಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",

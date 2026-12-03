@@ -1,4 +1,5 @@
 import { useState } from "react";
+import GovernmentSchemesDashboard from "../components/GovernmentSchemesDashboard";
 import { downloadExcelCsv } from "../utils/export";
 import "./FarmerToolsPage.css";
 
@@ -22,49 +23,6 @@ const MONTHLY_GUIDE = [
   "Monitor Rabi crops and irrigation; plan next season's inputs.",
 ];
 
-const SCHEMES = [
-  {
-    name: "PM-KISAN Samman Nidhi",
-    category: "Income support",
-    summary: "Check current beneficiary, registration, and eKYC services.",
-    url: "https://pmkisan.gov.in/",
-    source: "Government of India · Department of Agriculture and Farmers Welfare",
-    match: "May be relevant to farmer households; eligibility is determined by the programme.",
-  },
-  {
-    name: "Pradhan Mantri Fasal Bima Yojana",
-    category: "Crop insurance",
-    summary: "Review notified crops, enrollment windows, and insurance services.",
-    url: "https://pmfby.gov.in/",
-    source: "Government of India · PMFBY portal",
-    match: "Check whether your crop, district, and season are currently notified.",
-  },
-  {
-    name: "Soil Health Card",
-    category: "Soil services",
-    summary: "Explore soil testing and nutrient-management information.",
-    url: "https://soilhealth.dac.gov.in/",
-    source: "Government of India · Department of Agriculture and Farmers Welfare",
-    match: "Useful when planning inputs for a registered field or crop.",
-  },
-  {
-    name: "Karnataka Raita Mitra",
-    category: "Karnataka services",
-    summary: "Visit the state agriculture portal for current notices and farmer services.",
-    url: "https://raitamitra.karnataka.gov.in/",
-    source: "Government of Karnataka · Department of Agriculture",
-    match: "State-focused services and updates for farmers in Karnataka.",
-  },
-  {
-    name: "myScheme",
-    category: "Scheme discovery",
-    summary: "Search and check scheme eligibility using the Government of India's scheme finder.",
-    url: "https://www.myscheme.gov.in/",
-    source: "Government of India · myScheme",
-    match: "Use your current location and personal details on the official portal to find applicable schemes.",
-  },
-];
-
 function localDateString() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -81,6 +39,7 @@ function FarmerToolsPage({
   onNavigate,
   isOnline,
   initialView = "calendar",
+  language = "en",
 }) {
   const userId = currentUser?.user_id;
   const plannerKey = userId ? `crop_prediction_calendar_${userId}` : "";
@@ -182,6 +141,16 @@ function FarmerToolsPage({
     recommendations?.recommendation_basis === "yield_and_forecast_price"
       ? "Your yield estimate and your own saved price forecasts"
       : "Your district, season, soil information, and estimated yield";
+
+  if (initialView === "schemes") {
+    return (
+      <GovernmentSchemesDashboard
+        farms={farms}
+        currentUser={currentUser}
+        language={language}
+      />
+    );
+  }
 
   return (
     <section className={`farmer-tools farmer-tools-view-${initialView} page-section`}>
@@ -451,54 +420,6 @@ function FarmerToolsPage({
         )}
       </section>
 
-      {initialView === "schemes" && (
-        <section className="business-panel schemes-panel" aria-labelledby="scheme-suggestions-title">
-          <div>
-            <p className="section-eyebrow">OFFICIAL GOVERNMENT RESOURCES</p>
-            <h3 id="scheme-suggestions-title">Scheme suggestions for Karnataka farmers</h3>
-            <p>
-              Starting points based on your farmer profile and region ({region}); this
-              portal does not determine eligibility or submit applications.
-            </p>
-          </div>
-          <div className="scheme-grid">
-            {SCHEMES.map((scheme) => (
-              <article className="scheme-card" key={scheme.name}>
-                <span>{scheme.category}</span>
-                <h4>{scheme.name}</h4>
-                <p>{scheme.summary}</p>
-                <small>
-                  {firstFarm?.primary_crop
-                    ? `Farm context: ${firstFarm.primary_crop} in ${region}. `
-                    : ""}
-                  {scheme.match}
-                </small>
-                <a
-                  href={scheme.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(event) => {
-                    const officialSite = new URL(scheme.url).hostname;
-                    const shouldContinue = window.confirm(
-                      `You are leaving this portal to visit the official government website:\n${officialSite}\n\nContinue?`,
-                    );
-                    if (!shouldContinue) {
-                      event.preventDefault();
-                    }
-                  }}
-                >
-                  Visit official resource <span aria-hidden="true">↗</span>
-                </a>
-                <small className="scheme-source">{scheme.source}</small>
-              </article>
-            ))}
-          </div>
-          <p className="calendar-caveat">
-            Programme rules, dates, and availability can change. Confirm the latest
-            information with the linked government portal or your local agriculture office.
-          </p>
-        </section>
-      )}
     </section>
   );
 }

@@ -85,8 +85,7 @@
 }
 
 .farmer-tools h3,
-.planner-section h4,
-.scheme-card h4 {
+.planner-section h4 {
   margin-top: 0;
 }
 
@@ -277,65 +276,6 @@
   text-align: right;
 }
 
-.schemes-panel > div:first-child > p:not(.section-eyebrow) {
-  margin-top: -6px;
-  color: var(--text-secondary);
-  font-size: 22px;
-}
-
-.scheme-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.scheme-card {
-  display: grid;
-  align-content: start;
-  gap: 9px;
-  padding: 17px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: #fbfdfb;
-}
-
-.scheme-card > span {
-  color: var(--primary-dark);
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.scheme-card h4 {
-  margin-bottom: 0;
-  font-size: 25px;
-}
-
-.scheme-card p,
-.scheme-card small {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 20px;
-  line-height: 1.5;
-}
-
-.scheme-card a {
-  color: var(--primary-dark);
-  font-size: 21px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.scheme-card a:hover {
-  text-decoration: underline;
-}
-
-.scheme-card .scheme-source {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-
 @media (max-width: 900px) {
   .calendar-month-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -348,7 +288,6 @@
 
 @media (max-width: 620px) {
   .calendar-month-grid,
-  .scheme-grid,
   .planner-form {
     grid-template-columns: 1fr;
   }
