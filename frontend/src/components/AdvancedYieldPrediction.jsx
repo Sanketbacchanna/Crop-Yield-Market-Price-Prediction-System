@@ -7,6 +7,7 @@ import {
   getAdvancedYieldSeasons,
   getLocationDetails,
 } from "../services/api";
+import { localizeSeason } from "../utils/localization";
 
 function AdvancedYieldPrediction({
   onSubmit,
@@ -586,7 +587,7 @@ function AdvancedYieldPrediction({
 
                   {seasons.map((item) => (
                     <option key={item} value={item}>
-                      {item}
+                      {localizeSeason(item)}
                     </option>
                   ))}
                 </select>
@@ -760,7 +761,7 @@ function AdvancedYieldPrediction({
                   <dd>{input.crop}</dd>
 
                   <dt>Season</dt>
-                  <dd>{input.season}</dd>
+                  <dd>{localizeSeason(input.season)}</dd>
 
                   <dt>Agricultural Year</dt>
                   <dd>{input.year}</dd>

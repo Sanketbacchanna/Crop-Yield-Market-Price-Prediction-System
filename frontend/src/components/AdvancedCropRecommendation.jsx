@@ -289,7 +289,7 @@ function AdvancedCropRecommendation({
             <h3>Recommended Crop Options</h3>
 
             <p>
-              {result.district} | {result.season} |
+              {result.district} | {localizeSeason(result.season, language)} |
               {" "}{result.area_acres} acres |
               {" "}{result.year}
             </p>

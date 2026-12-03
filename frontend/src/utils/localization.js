@@ -1493,23 +1493,29 @@ const districtTranslations = {
 };
 
 const seasonTranslations = {
+  en: {
+    kharif: "Kharif (Monsoon crops / Rainy season crops)",
+    rabi: "Rabi (Winter crops)",
+    summer: "Zaid (Summer crops)",
+    zaid: "Zaid (Summer crops)",
+  },
   kn: {
-    kharif: "ಖಾರಿಫ್",
-    rabi: "ರಬಿ",
-    summer: "ಬೇಸಿಗೆ",
+    kharif: "ಖಾರಿಫ್ (ಮುಂಗಾರು ಬೆಳೆಗಳು / ಮಳೆಗಾಲದ ಬೆಳೆಗಳು)",
+    rabi: "ರಬಿ (ಚಳಿಗಾಲದ ಬೆಳೆಗಳು)",
+    summer: "ಜೈದ್ (ಬೇಸಿಗೆ ಬೆಳೆಗಳು)",
     monsoon: "ಮಳೆಗಾಲ",
     winter: "ಚಳಿಗಾಲ",
-    zaid: "ಜೈದ್",
+    zaid: "ಜೈದ್ (ಬೇಸಿಗೆ ಬೆಳೆಗಳು)",
     total: "ಒಟ್ಟು",
     "whole year": "ವರ್ಷಪೂರ್ತಿ",
   },
   hi: {
-    kharif: "खरीफ़",
-    rabi: "रबी",
-    summer: "ग्रीष्म",
+    kharif: "खरीफ़ (मानसून की फसलें / वर्षा ऋतु की फसलें)",
+    rabi: "रबी (शीतकालीन फसलें)",
+    summer: "ज़ायद (ग्रीष्मकालीन फसलें)",
     monsoon: "मानसून",
     winter: "शीतकाल",
-    zaid: "ज़ायद",
+    zaid: "ज़ायद (ग्रीष्मकालीन फसलें)",
   },
 };
 
@@ -1834,8 +1840,7 @@ export function localizeDistrict(value, language) {
   return lookupTranslation(districtTranslations, value, language) || value;
 }
 
-export function localizeSeason(value, language) {
-  if (language === "en") return value;
+export function localizeSeason(value, language = activeLanguage) {
   return lookupTranslation(seasonTranslations, value, language) || value;
 }
 

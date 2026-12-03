@@ -6,6 +6,7 @@ import {
   getAdvancedCropRecommendations,
   getLiveWeather,
 } from "../services/api";
+import { localizeSeason } from "../utils/localization";
 
 import "./IntelligentFarmPlanner.css";
 
@@ -477,7 +478,7 @@ function IntelligentFarmPlanner({
                   <option value="">Select season</option>
                   {SEASONS.map((item) => (
                     <option key={item} value={item}>
-                      {item}
+                      {localizeSeason(item)}
                     </option>
                   ))}
                 </select>
@@ -819,7 +820,7 @@ function IntelligentFarmPlanner({
           <div className="ifp-grid">
             {[
               ["District", district],
-              ["Season", season],
+              ["Season", localizeSeason(season)],
               ["Year", year],
               ["Selected Crop", selectedCrop.crop_name],
               ["Farm Area", `${area} acres`],

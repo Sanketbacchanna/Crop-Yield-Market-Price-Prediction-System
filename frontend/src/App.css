@@ -4512,6 +4512,23 @@ button {
 }
 
 @media (max-width: 760px) {
+  .auth-shell {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .auth-shell::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(14, 47, 28, 0.5), rgba(17, 54, 31, 0.32)),
+      url("/crops/Rice.png") center / cover no-repeat,
+      #1b5e20;
+    content: "";
+    pointer-events: none;
+  }
+
   .auth-card {
     grid-template-columns: 1fr;
   }

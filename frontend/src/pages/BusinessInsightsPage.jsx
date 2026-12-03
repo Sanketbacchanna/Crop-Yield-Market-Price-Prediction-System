@@ -5,6 +5,7 @@ import {
   getHistoricalYield,
 } from "../services/api";
 import { downloadExcelCsv } from "../utils/export";
+import { localizeSeason } from "../utils/localization";
 import "./BusinessInsightsPage.css";
 
 function TrendChart({ values, valueKey, label, formatValue }) {
@@ -517,7 +518,9 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
                   onChange={(event) => setSelectedSeason(event.target.value)}
                 >
                   {["All seasons", "Kharif", "Rabi", "Summer", "Whole Year"].map((season) => (
-                    <option key={season} value={season}>{season}</option>
+                    <option key={season} value={season}>
+                      {season === "All seasons" ? season : localizeSeason(season)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -534,13 +537,13 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
               <TrendChart
                 values={yieldHistory}
                 valueKey="yield"
-                label={`${activeYieldCrop} historical yield for ${activeDistrict}, ${activeSeason}`}
+                label={`${activeYieldCrop} historical yield for ${activeDistrict}, ${localizeSeason(activeSeason)}`}
                 formatValue={(value) => Number(value).toFixed(2)}
               />
               {yieldHistory.length > 0 && (
                 <p className="data-note">
                   {yieldHistory.length} crop years · area-weighted tonnes/hectare ·
-                  {activeSeason} · years available: {yieldHistory.map((item) => item.crop_year).join(", ")}
+                  {localizeSeason(activeSeason)} · years available: {yieldHistory.map((item) => item.crop_year).join(", ")}
                 </p>
               )}
               <ReportActions
@@ -555,7 +558,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
                   "Source rows",
                 ]}
                 rows={yieldRows}
-                title={`${activeDistrict} ${activeYieldCrop} yield history · ${activeSeason}`}
+                title={`${activeDistrict} ${activeYieldCrop} yield history · ${localizeSeason(activeSeason)}`}
                 onSave={saveReport}
                 onShare={shareReport}
               />

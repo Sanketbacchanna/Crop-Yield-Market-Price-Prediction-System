@@ -5,6 +5,7 @@ import {
   getAdvancedYieldHistory,
   deleteAdvancedYieldPrediction,
 } from "../services/api";
+import { localizeSeason } from "../utils/localization";
 
 const PAGE_SIZE = 10;
 
@@ -324,9 +325,9 @@ export default function AdvancedYieldHistory() {
             onChange={handleFilterChange}
           >
             <option value="">All seasons</option>
-            <option value="Kharif">Kharif</option>
-            <option value="Rabi">Rabi</option>
-            <option value="Summer">Summer</option>
+            <option value="Kharif">{localizeSeason("Kharif")}</option>
+            <option value="Rabi">{localizeSeason("Rabi")}</option>
+            <option value="Summer">{localizeSeason("Summer")}</option>
             <option value="Whole Year">Whole Year</option>
           </select>
         </label>
@@ -435,7 +436,7 @@ export default function AdvancedYieldHistory() {
 
                     <td>{record.district}</td>
 
-                    <td>{record.season}</td>
+                    <td>{localizeSeason(record.season)}</td>
 
                     <td>{record.crop_year}</td>
 
@@ -552,7 +553,7 @@ export default function AdvancedYieldHistory() {
             <dd>{selectedRecord.crop_name}</dd>
 
             <dt>Season</dt>
-            <dd>{selectedRecord.season}</dd>
+            <dd>{localizeSeason(selectedRecord.season)}</dd>
 
             <dt>Crop Year</dt>
             <dd>{selectedRecord.crop_year}</dd>

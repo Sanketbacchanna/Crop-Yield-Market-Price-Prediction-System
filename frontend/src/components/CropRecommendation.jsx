@@ -1,3 +1,5 @@
+import { localizeSeason } from "../utils/localization";
+
 function CropRecommendation({
   onSubmit,
   loading,
@@ -125,7 +127,7 @@ function CropRecommendation({
                 <option value="">Select season</option>
                 {["Kharif", "Rabi", "Summer", "Whole Year"].map((seasonOption) => (
                   <option key={seasonOption} value={seasonOption}>
-                    {seasonOption}
+                    {localizeSeason(seasonOption)}
                   </option>
                 ))}
               </select>
@@ -172,7 +174,7 @@ function CropRecommendation({
               <strong>#{recommendation.recommendation_rank}</strong>
             </div>
             <p className="recommendation-personalized-context">
-              {rankingContext} Location: {result.district}, {result.season}.
+              {rankingContext} Location: {result.district}, {localizeSeason(result.season)}.
             </p>
 
             <div className="recommended-crop">
