@@ -473,7 +473,20 @@ function FarmerToolsPage({
                     : ""}
                   {scheme.match}
                 </small>
-                <a href={scheme.url} target="_blank" rel="noreferrer">
+                <a
+                  href={scheme.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(event) => {
+                    const officialSite = new URL(scheme.url).hostname;
+                    const shouldContinue = window.confirm(
+                      `You are leaving this portal to visit the official government website:\n${officialSite}\n\nContinue?`,
+                    );
+                    if (!shouldContinue) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
                   Visit official resource <span aria-hidden="true">↗</span>
                 </a>
                 <small className="scheme-source">{scheme.source}</small>

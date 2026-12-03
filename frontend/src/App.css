@@ -4182,7 +4182,7 @@ button {
 }
 
 .auth-content {
-  align-self: center;
+  align-self: start;
   width: 100%;
   max-width: none;
   margin: 0 auto;
@@ -4567,7 +4567,7 @@ button {
   }
 
   .auth-shell > .auth-card {
-    min-height: min(700px, calc(100dvh - 88px));
+    min-height: min(700px, calc(100lvh - 88px));
   }
 
   .auth-content {
