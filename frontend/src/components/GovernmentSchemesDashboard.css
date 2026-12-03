@@ -265,7 +265,8 @@
 .scheme-details-dialog {
   width: min(760px, calc(100vw - 28px));
   max-width: 760px;
-  max-height: min(90dvh, 900px);
+  height: min(90dvh, 900px);
+  max-height: calc(100dvh - 24px);
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -273,6 +274,11 @@
   color: var(--text);
   background: var(--surface);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.scheme-details-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
 .scheme-details-dialog::backdrop {
@@ -329,7 +335,7 @@
 
 .scheme-dialog-content {
   display: grid;
-  max-height: calc(min(90dvh, 900px) - 155px);
+  min-height: 0;
   gap: 15px;
   padding: 18px 22px;
   overflow-y: auto;
@@ -515,7 +521,8 @@
 
   .scheme-details-dialog {
     width: calc(100vw - 18px);
-    max-height: 94dvh;
+    height: 94dvh;
+    max-height: calc(100dvh - 10px);
     border-radius: 14px;
   }
 
@@ -524,7 +531,6 @@
   }
 
   .scheme-dialog-content {
-    max-height: calc(94dvh - 142px);
     padding: 14px;
   }
 

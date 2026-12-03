@@ -1294,6 +1294,9 @@ function App() {
         onProfileClick={() => {
           navigateToPage("user-profile");
         }}
+        onFarmProfilesClick={() => {
+          navigateToPage("settings");
+        }}
         onThemeToggle={() =>
           setTheme((current) => (current === "dark" ? "light" : "dark"))
         }
