@@ -145,6 +145,14 @@ function resampleTo16k(samples, sampleRate) {
 }
 
 function parseError(error, fallback) {
+  if (
+    error instanceof TypeError &&
+    /^(failed to fetch|load failed|networkerror when attempting to fetch resource\.?)$/i.test(
+      error.message
+    )
+  ) {
+    return fallback;
+  }
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
@@ -213,22 +221,25 @@ function AgriAIAssistant({
   useEffect(() => {
     if (!isOpen) return undefined;
     let active = true;
-    Promise.allSettled([
-      getAssistantStatus(language),
-      getAssistantConversations(),
-    ])
-      .then(([statusResult, conversationsResult]) => {
+    getAssistantStatus(language)
+      .then(async (assistantStatus) => {
         if (!active) return;
-        if (statusResult.status === "fulfilled") {
-          setStatus(statusResult.value);
-        } else {
-          setError(parseError(statusResult.reason, text.loadError));
+        setStatus(assistantStatus);
+        if (!assistantStatus.enabled) {
+          setConversations([]);
+          return;
         }
-        if (conversationsResult.status === "rejected") {
-          setError(parseError(conversationsResult.reason, text.loadError));
-        } else {
-          setConversations(conversationsResult.value);
+        try {
+          const assistantConversations = await getAssistantConversations();
+          if (active) setConversations(assistantConversations);
+        } catch (conversationsError) {
+          if (active) {
+            setError(parseError(conversationsError, text.loadError));
+          }
         }
+      })
+      .catch((statusError) => {
+        if (active) setError(parseError(statusError, text.loadError));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -236,7 +247,7 @@ function AgriAIAssistant({
     return () => {
       active = false;
     };
-  }, [isOpen, language, refreshConversations, text.loadError]);
+  }, [isOpen, language, text.loadError]);
 
   useEffect(() => {
     if (messagesRef.current) {
