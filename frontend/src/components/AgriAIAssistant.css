@@ -78,13 +78,13 @@
 }
 
 .agri-ai-brand strong {
-  font-size: 17px;
+  font-size: 20px;
 }
 
 .agri-ai-brand small {
   margin-top: 2px;
   color: #d7eee0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .agri-ai-icon-button,
@@ -113,8 +113,8 @@
 
 .agri-ai-history {
   display: flex;
-  width: 200px;
-  flex: 0 0 200px;
+  width: 220px;
+  flex: 0 0 220px;
   flex-direction: column;
   gap: 5px;
   overflow-y: auto;
@@ -126,14 +126,14 @@
 .agri-ai-history-title {
   padding: 2px 7px 8px;
   color: #68776d;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .agri-ai-history-empty {
   padding: 8px;
   color: #768178;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .agri-ai-history-item {
@@ -143,7 +143,7 @@
   gap: 2px;
   border-radius: 8px;
   color: #46534a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .agri-ai-history-item.is-active {
@@ -207,7 +207,7 @@
 
 .agri-ai-empty p {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .agri-ai-message {
@@ -228,13 +228,13 @@
   display: block;
   margin-bottom: 4px;
   color: #5e6f63;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .agri-ai-message p {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   white-space: pre-wrap;
 }
@@ -242,7 +242,7 @@
 .agri-ai-metadata {
   margin-top: 10px;
   color: #47574b;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .agri-ai-metadata ul {
@@ -261,7 +261,7 @@
 .agri-ai-data {
   margin-top: 10px;
   color: #4a5b4e;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .agri-ai-data summary {
@@ -275,7 +275,7 @@
   padding: 8px;
   border-radius: 7px;
   background: #e9eee9;
-  font-size: 11px;
+  font-size: 13px;
   white-space: pre-wrap;
 }
 
@@ -290,7 +290,7 @@
   color: #175c39;
   background: #fff;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .agri-ai-pending {
@@ -299,7 +299,7 @@
   gap: 8px;
   align-self: flex-start;
   color: #65756a;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .agri-ai-spin {
@@ -318,7 +318,7 @@
   padding: 10px 14px;
   color: #21573a;
   background: #eff8f1;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .agri-ai-voice-indicator {
@@ -334,7 +334,7 @@
 .agri-ai-voice-transcript {
   margin-top: 8px;
   color: #536459;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .agri-ai-voice-transcript p {
@@ -344,10 +344,11 @@
 .agri-ai-error,
 .agri-ai-disabled {
   margin: 0;
-  padding: 8px 14px;
+  padding: 12px 16px;
   color: #8d2929;
   background: #fff2f0;
-  font-size: 13px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
 .agri-ai-disabled {
@@ -366,13 +367,13 @@
   gap: 8px;
   color: #5f6e63;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
 .agri-ai-consent input {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   flex: 0 0 auto;
   margin: 0;
   accent-color: #16784a;
@@ -387,8 +388,8 @@
 
 .agri-ai-composer textarea {
   min-width: 0;
-  min-height: 50px;
-  max-height: 140px;
+  min-height: 56px;
+  max-height: 160px;
   flex: 1;
   resize: vertical;
   padding: 10px;
@@ -397,7 +398,7 @@
   color: #24352a;
   background: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .agri-ai-composer textarea:focus {
@@ -413,8 +414,8 @@
 .agri-ai-voice-button,
 .agri-ai-send-button {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border: 0;
@@ -450,7 +451,7 @@
   color: #42604c;
   background: #f8fbf8;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
   text-align: left;
 }
 
