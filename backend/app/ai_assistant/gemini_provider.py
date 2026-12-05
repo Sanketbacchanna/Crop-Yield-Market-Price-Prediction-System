@@ -101,6 +101,9 @@ class GeminiTextProvider:
                 tools=[tool],
                 temperature=0.2,
                 max_output_tokens=900,
+                thinking_config=self.types.ThinkingConfig(
+                    thinking_level=self.types.ThinkingLevel.LOW,
+                ),
             )
             data_results = []
 
