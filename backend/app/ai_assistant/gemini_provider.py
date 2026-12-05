@@ -157,10 +157,14 @@ class GeminiTextProvider:
                     code = None
             if status_code is None and isinstance(code, int):
                 status_code = code
+            provider_reason = (
+                getattr(error, "message", None) if status_code is not None else None
+            )
             logger.warning(
-                "Gemini request failed (status=%s, type=%s)",
+                "Gemini request failed (status=%s, type=%s, reason=%s)",
                 status_code,
                 type(error).__name__,
+                provider_reason or "No provider message",
             )
             raise AIProviderError(
                 "The assistant provider could not complete the request.",
