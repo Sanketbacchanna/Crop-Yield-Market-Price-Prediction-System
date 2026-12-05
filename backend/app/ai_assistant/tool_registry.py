@@ -160,6 +160,8 @@ def _google_schema(schema: dict) -> dict:
             }
         elif key == "items":
             normalized[key] = _google_schema(value)
+        elif key == "additionalProperties":
+            continue
         elif key in {"$defs", "$ref"}:
             raise ValueError("Nested references are not supported in tool schemas.")
         else:

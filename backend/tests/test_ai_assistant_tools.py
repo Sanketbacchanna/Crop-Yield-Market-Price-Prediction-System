@@ -9,11 +9,25 @@ from app.ai_assistant.tool_registry import (
 )
 
 
+def _contains_additional_properties(value):
+    if isinstance(value, dict):
+        return "additionalProperties" in value or any(
+            _contains_additional_properties(item) for item in value.values()
+        )
+    if isinstance(value, list):
+        return any(_contains_additional_properties(item) for item in value)
+    return False
+
+
 def test_tool_schemas_are_accepted_by_genai_sdk():
     tool = types.Tool(function_declarations=FUNCTION_DECLARATIONS)
 
     assert len(tool.function_declarations) == 10
     assert tool.function_declarations[0].parameters.type == types.Type.OBJECT
+    assert all(
+        not _contains_additional_properties(declaration["parameters"])
+        for declaration in FUNCTION_DECLARATIONS
+    )
 
 
 def test_location_tools_return_permission_state_without_coordinates():
@@ -22,6 +36,12 @@ def test_location_tools_return_permission_state_without_coordinates():
 
     assert weather == {"available": False, "needs_location_permission": True}
     assert mandis == {"available": False, "needs_location_permission": True}
+
+
+def test_tool_inputs_still_reject_unknown_fields():
+    result = execute_tool("get_available_options", {"unexpected": True})
+
+    assert "unexpected" in result["error"]
 
 
 def test_soil_guidance_tool_accepts_empty_arguments():
