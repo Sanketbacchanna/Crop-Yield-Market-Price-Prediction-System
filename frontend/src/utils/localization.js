@@ -113,7 +113,6 @@ const phrases = {
     "You are leaving AgriPredict to open an official government website in a new tab. Continue?":
       "ನೀವು AgriPredict‌ನಿಂದ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರಳುತ್ತಿದ್ದೀರಿ. ಮುಂದುವರಿಯಬೇಕೇ?",
     "Official source": "ಅಧಿಕೃತ ಮೂಲ",
-    "Last verified": "ಕೊನೆಯದಾಗಿ ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ",
     "About the scheme": "ಯೋಜನೆಯ ಬಗ್ಗೆ",
     Objectives: "ಉದ್ದೇಶಗಳು",
     "Financial benefits": "ಹಣಕಾಸಿನ ಪ್ರಯೋಜನಗಳು",
@@ -121,7 +120,7 @@ const phrases = {
     "Exclusion criteria": "ಹೊರತಾಗುವ ಮಾನದಂಡಗಳು",
     "Required documents": "ಅಗತ್ಯ ದಾಖಲೆಗಳು",
     "Application procedure": "ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆ",
-    "Application deadline": "ಅರ್ಜಿ ಗಡುವು",
+    "Last date to apply": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ",
     "Official helpline": "ಅಧಿಕೃತ ಸಹಾಯವಾಣಿ",
     "Relevance to your saved farm": "ನಿಮ್ಮ ಉಳಿಸಿದ ಕೃಷಿಗೆ ಸಂಬಂಧಿತತೆ",
     "No rule-based match was found from the saved farm details. This does not mean you are ineligible.":

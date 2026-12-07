@@ -57,7 +57,6 @@ function createScheme({
   sourceName,
   sourceUrl,
   sourceNote,
-  verifiedOn = "2026-12-03",
 }) {
   return {
     id,
@@ -75,7 +74,6 @@ function createScheme({
     helpline,
     url,
     source: { name: sourceName, url: sourceUrl, note: sourceNote },
-    verifiedOn,
   };
 }
 

@@ -91,7 +91,7 @@ function SchemeCard({ scheme, language, recommendation, onViewDetails }) {
       )}
       <p className="scheme-card-about">{getLocalized(scheme.about, language)}</p>
       <p className="scheme-card-deadline">
-        <strong>{translateText("Application deadline", language)}:</strong>{" "}
+        <strong>{translateText("Last date to apply", language)}:</strong>{" "}
         {getLocalized(scheme.deadline, language)}
       </p>
       <div className="scheme-card-actions">
@@ -116,12 +116,6 @@ function SchemeDetailsDialog({ scheme, recommendation, language, dialogRef, onCl
   if (!scheme) return null;
 
   const value = (field) => getLocalized(scheme[field], language);
-  const date = new Intl.DateTimeFormat(language === "kn" ? "kn-IN" : "en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${scheme.verifiedOn}T00:00:00Z`));
 
   return (
     <dialog
@@ -206,16 +200,12 @@ function SchemeDetailsDialog({ scheme, recommendation, language, dialogRef, onCl
         </section>
         <section className="scheme-detail-meta">
           <div>
-            <h3>{translateText("Application deadline", language)}</h3>
+            <h3>{translateText("Last date to apply", language)}</h3>
             <p>{value("deadline")}</p>
           </div>
           <div>
             <h3>{translateText("Official helpline", language)}</h3>
             <p>{value("helpline")}</p>
-          </div>
-          <div>
-            <h3>{translateText("Last verified", language)}</h3>
-            <p>{date}</p>
           </div>
         </section>
         <section className="scheme-detail-source">
