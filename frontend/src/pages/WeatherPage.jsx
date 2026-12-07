@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SummaryCard from "../components/SummaryCard";
 import {
   getLiveWeather,
@@ -236,7 +236,9 @@ function WeatherPage({
   const [selectedCoordinates, setSelectedCoordinates] = useState(null);
   const [manualLocationSelected, setManualLocationSelected] = useState(false);
   const [selectedWeather, setSelectedWeather] = useState(null);
+  const [chartViewportWidth, setChartViewportWidth] = useState(900);
   const [forecastView, setForecastView] = useState("current");
+  const chartSvgRef = useRef(null);
   const [outlookState, setOutlookState] = useState({
     key: null,
     data: null,
@@ -364,15 +366,42 @@ function WeatherPage({
   const chartMinimum = chartTemperatures.length ? Math.min(...chartTemperatures) : 0;
   const chartMaximum = chartTemperatures.length ? Math.max(...chartTemperatures) : 1;
   const chartRange = Math.max(1, chartMaximum - chartMinimum);
+  useEffect(() => {
+    const svg = chartSvgRef.current;
+    if (!svg) return undefined;
+
+    const updateWidth = () => {
+      const width = Math.round(svg.getBoundingClientRect().width);
+      if (width > 0) setChartViewportWidth(width);
+    };
+
+    updateWidth();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", updateWidth);
+      return () => window.removeEventListener("resize", updateWidth);
+    }
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [chartForecast.length]);
+  const chartPadding = 20;
+  const chartWidth = Math.max(chartViewportWidth, chartPadding * 2 + 1);
+  const chartPlotWidth = chartWidth - chartPadding * 2;
   const chartPoints = chartForecast.map((item, index) => {
     const temperature = Number(item.temperature);
     if (!Number.isFinite(temperature)) return null;
-    const x = chartForecast.length === 1 ? 450 : (index / (chartForecast.length - 1)) * 860 + 20;
+    const x =
+      chartForecast.length === 1
+        ? chartWidth / 2
+        : (index / (chartForecast.length - 1)) * chartPlotWidth + chartPadding;
     const y = 168 - ((temperature - chartMinimum) / chartRange) * 110;
     return { item, x, y };
   }).filter(Boolean);
   const chartLine = chartPoints.map(({ x, y }) => `${x},${y}`).join(" ");
-  const chartArea = chartLine ? `20,184 ${chartLine} 880,184` : "";
+  const chartArea = chartLine
+    ? `${chartPadding},184 ${chartLine} ${chartWidth - chartPadding},184`
+    : "";
   const farmingAlerts = outlook?.alerts || [];
   const seasonal = outlook?.seasonal;
   const rainfallSignal = getRainfallSignal(seasonal, dailyForecast);
@@ -495,13 +524,21 @@ function WeatherPage({
           </div>
           {chartPoints.length > 0 ? (
             <div className="weather-temperature-chart">
-              <svg viewBox="0 0 900 220" role="img" aria-label="Hourly temperature forecast">
+              <svg
+                ref={chartSvgRef}
+                viewBox={`0 0 ${chartWidth} 220`}
+                role="img"
+                aria-label={forecastView === "5d" ? "Daily maximum temperature forecast" : "Hourly temperature forecast"}
+              >
                 <defs><linearGradient id="temperatureFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#ff7777" stopOpacity="0.78" /><stop offset="100%" stopColor="#fff3e7" stopOpacity="0.2" /></linearGradient></defs>
                 <polygon points={chartArea} fill="url(#temperatureFill)" />
                 <polyline points={chartLine} fill="none" stroke="#ff7777" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
                 {chartPoints.map(({ item, x, y }) => <text key={item.time} x={x} y={y - 12} textAnchor="middle" className="weather-chart-temperature">{Math.round(item.temperature)}°</text>)}
               </svg>
-              <div className="weather-chart-details">
+              <div
+                className="weather-chart-details"
+                style={{ "--weather-chart-columns": chartForecast.length }}
+              >
                 {chartForecast.map((item) => <div key={item.time}><span>{forecastView === "5d" ? formatForecastDate(item.date, { weekday: "short" }) : new Intl.DateTimeFormat([], { hour: "numeric" }).format(new Date(item.time))}</span><b>{weatherIcon(item)}</b><small>💧 {item.probability ?? 0}%</small></div>)}
               </div>
             </div>
