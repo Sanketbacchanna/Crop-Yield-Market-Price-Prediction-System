@@ -39,7 +39,8 @@ const COPY = {
     consentRequired: "Give consent before sending a message or starting voice.",
     unavailable: "AgriAI is not enabled for this deployment.",
     loadError: "Could not load AgriAI. Please try again.",
-    empty: "Ask a question to get started.",
+    greeting: "Hello! I'm AgriAI.",
+    greetingPrompt: "How can I help you today?",
     assistantError: "AgriAI could not answer. Your message was not saved.",
     voice: "Start voice conversation",
     stopVoice: "Stop voice conversation",
@@ -71,7 +72,8 @@ const COPY = {
     consentRequired: "ಸಂದೇಶ ಕಳುಹಿಸಲು ಅಥವಾ ಧ್ವನಿ ಆರಂಭಿಸಲು ಮೊದಲು ಒಪ್ಪಿಗೆ ನೀಡಿ.",
     unavailable: "ಈ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ AgriAI ಸಕ್ರಿಯವಾಗಿಲ್ಲ.",
     loadError: "AgriAI ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    empty: "ಆರಂಭಿಸಲು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.",
+    greeting: "ನಮಸ್ಕಾರ! ನಾನು AgriAI.",
+    greetingPrompt: "ಇಂದು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
     assistantError: "AgriAI ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂದೇಶ ಉಳಿಸಲಾಗಿಲ್ಲ.",
     voice: "ಧ್ವನಿ ಸಂಭಾಷಣೆ ಪ್ರಾರಂಭಿಸಿ",
     stopVoice: "ಧ್ವನಿ ಸಂಭಾಷಣೆ ನಿಲ್ಲಿಸಿ",
@@ -103,7 +105,8 @@ const COPY = {
     consentRequired: "संदेश भेजने या आवाज़ शुरू करने से पहले सहमति दें।",
     unavailable: "इस डिप्लॉयमेंट में AgriAI सक्षम नहीं है।",
     loadError: "AgriAI लोड नहीं हो सका। कृपया फिर कोशिश करें।",
-    empty: "शुरू करने के लिए कोई सवाल पूछें।",
+    greeting: "नमस्ते! मैं AgriAI हूँ।",
+    greetingPrompt: "आज मैं आपकी कैसे मदद कर सकता/सकती हूँ?",
     assistantError: "AgriAI जवाब नहीं दे सका। आपका संदेश सेव नहीं हुआ।",
     voice: "आवाज़ में बातचीत शुरू करें",
     stopVoice: "आवाज़ में बातचीत रोकें",
@@ -636,7 +639,8 @@ function AgriAIAssistant({
                 {messages.length === 0 && !loading && (
                   <div className="agri-ai-empty">
                     <MessageCircle size={25} aria-hidden="true" />
-                    <p>{text.empty}</p>
+                    <strong>{text.greeting}</strong>
+                    <p>{text.greetingPrompt}</p>
                   </div>
                 )}
                 {messages.map((message, index) => (
