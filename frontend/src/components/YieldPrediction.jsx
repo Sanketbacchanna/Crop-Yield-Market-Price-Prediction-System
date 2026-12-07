@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { findKarnatakaDistrict } from "../utils/karnatakaDistrict";
+import { localizeAgriculturalCropName } from "../utils/localization";
 
 const KARNATAKA_YIELD_CROPS = [
   "Arecanut",
@@ -236,7 +237,7 @@ function YieldPrediction({
                   <option value="">Select crop</option>
                   {availableCrops.map((crop) => (
                     <option key={crop.crop_id ?? crop.crop_name} value={crop.crop_name}>
-                      {crop.crop_name}
+                      {localizeAgriculturalCropName(crop.crop_name)}
                     </option>
                   ))}
                 </select>
@@ -392,7 +393,7 @@ function YieldPrediction({
             <div className="yield-details">
               <div>
                 <span>Crop</span>
-                <strong>{result.crop_name || "—"}</strong>
+                <strong>{localizeAgriculturalCropName(result.crop_name || "—")}</strong>
               </div>
 
               <div>

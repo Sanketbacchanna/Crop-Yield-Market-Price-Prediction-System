@@ -1,4 +1,7 @@
-import { localizeSeason } from "../utils/localization";
+import {
+  localizeAgriculturalCropName,
+  localizeSeason,
+} from "../utils/localization";
 
 function CropRecommendation({
   onSubmit,
@@ -182,7 +185,7 @@ function CropRecommendation({
                 {cropImage ? (
                   <img
                     src={cropImage}
-                    alt={recommendation.crop_name}
+                    alt={localizeAgriculturalCropName(recommendation.crop_name)}
                   />
                 ) : (
                   <span>🌱</span>
@@ -191,7 +194,7 @@ function CropRecommendation({
 
               <div>
                 <p>Top yield-based option</p>
-                <h3>{recommendation.crop_name}</h3>
+                <h3>{localizeAgriculturalCropName(recommendation.crop_name)}</h3>
               </div>
             </div>
 
@@ -279,7 +282,7 @@ function CropRecommendation({
                     className="recommendation-alternative"
                     key={`${item.crop_id}-${item.recommendation_rank}`}
                   >
-                    <strong>#{item.recommendation_rank} {item.crop_name}</strong>
+                    <strong>#{item.recommendation_rank} {localizeAgriculturalCropName(item.crop_name)}</strong>
                     <span>
                       Yield {Number(item.expected_yield_quantity).toLocaleString("en-IN", { maximumFractionDigits: 2 })} {item.yield_unit} · Profit {formatCurrency(item.expected_profit)} · Score {Number(item.recommendation_score).toFixed(1)}%
                     </span>

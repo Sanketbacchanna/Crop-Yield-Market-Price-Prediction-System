@@ -4,6 +4,7 @@ import {
   getAdvancedMarketCommodities,
   getNearestMandiMarkets,
 } from "../services/api";
+import { localizeAgriculturalCropName } from "../utils/localization";
 
 import AdvancedMarketLatest from "./AdvancedMarketLatest";
 
@@ -124,7 +125,7 @@ function FarmPlannerMarket({ district, cropName }) {
 
         <div>
           <span>Selected Crop</span>
-          <strong>{cropName}</strong>
+          <strong>{localizeAgriculturalCropName(cropName)}</strong>
         </div>
       </div>
 

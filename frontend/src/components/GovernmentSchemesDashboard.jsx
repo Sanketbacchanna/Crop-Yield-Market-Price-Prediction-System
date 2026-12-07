@@ -90,6 +90,10 @@ function SchemeCard({ scheme, language, recommendation, onViewDetails }) {
         </div>
       )}
       <p className="scheme-card-about">{getLocalized(scheme.about, language)}</p>
+      <p className="scheme-card-deadline">
+        <strong>{translateText("Application deadline", language)}:</strong>{" "}
+        {getLocalized(scheme.deadline, language)}
+      </p>
       <div className="scheme-card-actions">
         <button type="button" className="scheme-details-button" onClick={onViewDetails}>
           {translateText("View details", language)}

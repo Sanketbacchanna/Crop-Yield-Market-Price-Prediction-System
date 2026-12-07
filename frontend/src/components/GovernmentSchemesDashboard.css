@@ -196,6 +196,16 @@
   line-height: 1.5;
 }
 
+.scheme-card-deadline {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.scheme-card-deadline strong {
+  color: var(--text);
+}
+
 .scheme-recommendation-note {
   width: 100%;
   padding: 10px 12px;

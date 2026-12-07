@@ -1,4 +1,14 @@
 :root {
+  --font-size-website-name: 24px;
+  --font-size-page-title: 30px;
+  --font-size-section-title: 24px;
+  --font-size-card-title: 20px;
+  --font-size-navigation: 16px;
+  --font-size-paragraph: 16px;
+  --font-size-label: 15px;
+  --font-size-control: 16px;
+  --font-size-table: 15px;
+  --font-size-dashboard-stat: 32px;
   color-scheme: light;
   --agri-forest: #193f32;
   --agri-forest-deep: #123126;
@@ -957,6 +967,82 @@ body .app-shell .amp-warning p {
   .auth-content {
     padding: 28px 22px;
   }
+}
+
+/* Recommended typography scale */
+#root h1 {
+  font-size: var(--font-size-page-title);
+  font-weight: 700;
+}
+
+#root .top-header-brand h1,
+#root .sidebar-brand h2 {
+  font-size: var(--font-size-website-name);
+  font-weight: 700;
+}
+
+#root h2 {
+  font-size: var(--font-size-section-title);
+  font-weight: 600;
+}
+
+#root h3,
+#root h4 {
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+}
+
+#root p:not([class*="eyebrow"]):not(.nav-label) {
+  font-size: var(--font-size-paragraph);
+  font-weight: 400;
+}
+
+#root label {
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+#root select {
+  font-size: var(--font-size-control);
+  font-weight: 400;
+}
+
+#root button,
+#root .ui-button {
+  font-size: var(--font-size-control);
+  font-weight: 600;
+}
+
+#root .nav-item {
+  font-size: var(--font-size-navigation);
+  font-weight: 500;
+}
+
+#root .nav-label {
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+#root table,
+#root table th,
+#root table td {
+  font-size: var(--font-size-table);
+  font-weight: 400;
+}
+
+#root .sd-stat div > span {
+  font-size: var(--font-size-paragraph);
+  font-weight: 400;
+}
+
+#root .sd-stat strong {
+  font-size: var(--font-size-dashboard-stat);
+  font-weight: 700;
+}
+
+#root .sd-service-content > strong {
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

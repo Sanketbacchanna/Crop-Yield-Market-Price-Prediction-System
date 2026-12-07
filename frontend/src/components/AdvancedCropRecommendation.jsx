@@ -9,7 +9,7 @@ import {
 import "./AdvancedCropRecommendation.css";
 import {
   formatLocalizedNumber,
-  localizeCrop,
+  localizeAgriculturalCropName,
   localizeDistrict,
   localizeSeason,
   translateText,
@@ -341,7 +341,7 @@ function AdvancedCropRecommendation({
                     #{crop.recommendation_rank}
                   </span>
 
-                  <h3>{localizeCrop(crop.crop_name, language)}</h3>
+                  <h3>{localizeAgriculturalCropName(crop.crop_name, language)}</h3>
                 </div>
 
                 <div className="acr-score">

@@ -5,7 +5,10 @@ import {
   getHistoricalYield,
 } from "../services/api";
 import { downloadExcelCsv } from "../utils/export";
-import { localizeSeason } from "../utils/localization";
+import {
+  localizeAgriculturalCropName,
+  localizeSeason,
+} from "../utils/localization";
 import "./BusinessInsightsPage.css";
 
 function TrendChart({ values, valueKey, label, formatValue }) {
@@ -219,6 +222,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
   const activePriceCrop = selectedPriceCrop || priceCrops[0] || "";
   const activeDistrict = selectedDistrict || districts[0] || "";
   const activeYieldCrop = selectedYieldCrop || cropNames[0] || "";
+  const displayYieldCrop = localizeAgriculturalCropName(activeYieldCrop);
   const activeSeason = selectedSeason;
   const priceLoading =
     priceCropsLoading ||
@@ -322,7 +326,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
   ]);
   const yieldRows = yieldHistory.map((item) => [
     item.district,
-    item.crop_name,
+    localizeAgriculturalCropName(item.crop_name),
     item.season,
     item.crop_year,
     item.yield,
@@ -507,7 +511,9 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
                   onChange={(event) => setSelectedYieldCrop(event.target.value)}
                 >
                   {cropNames.map((crop) => (
-                    <option key={crop} value={crop}>{crop}</option>
+                    <option key={crop} value={crop}>
+                      {localizeAgriculturalCropName(crop)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -537,7 +543,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
               <TrendChart
                 values={yieldHistory}
                 valueKey="yield"
-                label={`${activeYieldCrop} historical yield for ${activeDistrict}, ${localizeSeason(activeSeason)}`}
+                label={`${displayYieldCrop} historical yield for ${activeDistrict}, ${localizeSeason(activeSeason)}`}
                 formatValue={(value) => Number(value).toFixed(2)}
               />
               {yieldHistory.length > 0 && (
@@ -547,7 +553,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
                 </p>
               )}
               <ReportActions
-                filename={`${activeDistrict}-${activeYieldCrop}-${activeSeason}-yield-history`}
+                filename={`${activeDistrict}-${displayYieldCrop}-${activeSeason}-yield-history`}
                 headers={[
                   "District",
                   "Crop",
@@ -558,7 +564,7 @@ function BusinessInsightsPage({ districts = [], crops = [], userId }) {
                   "Source rows",
                 ]}
                 rows={yieldRows}
-                title={`${activeDistrict} ${activeYieldCrop} yield history · ${localizeSeason(activeSeason)}`}
+                title={`${activeDistrict} ${displayYieldCrop} yield history · ${localizeSeason(activeSeason)}`}
                 onSave={saveReport}
                 onShare={shareReport}
               />

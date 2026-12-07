@@ -1,6 +1,7 @@
 import { useState } from "react";
 import GovernmentSchemesDashboard from "../components/GovernmentSchemesDashboard";
 import { downloadExcelCsv } from "../utils/export";
+import { localizeAgriculturalCropName } from "../utils/localization";
 import "./FarmerToolsPage.css";
 
 const MONTHS = [
@@ -238,12 +239,12 @@ function FarmerToolsPage({
                     <p>{MONTHLY_GUIDE[index]}</p>
                     {tasks.map((task) => (
                       <span className="calendar-event" key={task.id}>
-                        {task.due_date.slice(8, 10)} · {task.crop_name}: {task.activity}
+                        {task.due_date.slice(8, 10)} · {localizeAgriculturalCropName(task.crop_name)}: {task.activity}
                       </span>
                     ))}
                     {fieldEntries.map((entry) => (
                       <span className="calendar-event field-record" key={entry.history_id}>
-                        {entry.planted_date.slice(8, 10)} · {entry.crop_name} planted
+                        {entry.planted_date.slice(8, 10)} · {localizeAgriculturalCropName(entry.crop_name)} planted
                       </span>
                     ))}
                   </article>
@@ -275,7 +276,10 @@ function FarmerToolsPage({
                   />
                   <datalist id="planner-crop-options">
                     {crops.map((crop) => (
-                      <option key={crop.crop_id} value={crop.crop_name} />
+                      <option
+                        key={crop.crop_id}
+                        value={localizeAgriculturalCropName(crop.crop_name)}
+                      />
                     ))}
                   </datalist>
                 </label>
@@ -324,14 +328,14 @@ function FarmerToolsPage({
                   {plannerItems.map((task) => (
                     <li key={task.id}>
                       <div>
-                        <strong>{task.due_date} · {task.crop_name} — {task.activity}</strong>
+                        <strong>{task.due_date} · {localizeAgriculturalCropName(task.crop_name)} — {task.activity}</strong>
                         {task.notes && <span>{task.notes}</span>}
                       </div>
                       <button
                         type="button"
                         className="text-button"
                         onClick={() => handleDeleteTask(task.id)}
-                        aria-label={`Remove ${task.crop_name} ${task.activity} task`}
+                        aria-label={`Remove ${localizeAgriculturalCropName(task.crop_name)} ${task.activity} task`}
                       >
                         Remove
                       </button>
@@ -349,7 +353,7 @@ function FarmerToolsPage({
                         "my-crop-calendar",
                         ["Crop", "Activity", "Due date", "Notes"],
                         plannerItems.map((task) => [
-                          task.crop_name,
+                          localizeAgriculturalCropName(task.crop_name),
                           task.activity,
                           task.due_date,
                           task.notes,
@@ -398,7 +402,7 @@ function FarmerToolsPage({
               <li key={`${item.crop_id}-${item.recommendation_rank}`}>
                 <span className="recommendation-rank">#{item.recommendation_rank}</span>
                 <div>
-                  <strong>{item.crop_name}</strong>
+                  <strong>{localizeAgriculturalCropName(item.crop_name)}</strong>
                   <span>Estimated yield: {Number(item.predicted_yield).toFixed(2)}</span>
                   {item.expected_profit != null && (
                     <span>Expected profit: ₹{Number(item.expected_profit).toLocaleString("en-IN")}</span>

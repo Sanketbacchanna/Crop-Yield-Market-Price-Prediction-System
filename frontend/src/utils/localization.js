@@ -740,8 +740,8 @@ const phrases = {
     "e.g. North Field": "ಉದಾ: ಉತ್ತರದ ಜಮೀನು",
     "e.g. Ragi": "ಉದಾ: ರಾಗಿ",
     "e.g. red soil": "ಉದಾ: ಕೆಂಪು ಮಣ್ಣು",
-    "e.g. rice": "ಉದಾ: ಭತ್ತ",
-    "e.g. Rice": "ಉದಾ: ಭತ್ತ",
+    "e.g. paddy": "ಉದಾ: ಭತ್ತ",
+    "e.g. Paddy": "ಉದಾ: ಭತ್ತ",
     "Enter your email address": "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ",
     "No results found.": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
     "Unable to load data.": "ದತ್ತಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
@@ -1910,6 +1910,25 @@ export function localizeCrop(value, language) {
   );
 }
 
+export function localizeAgriculturalCropName(value, language = activeLanguage) {
+  if (typeof value !== "string") return value;
+
+  const normalized = normalizeLocalizedValue(value);
+  if (["rice", "paddy", "ಭತ್ತ", "ಅಕ್ಕಿ"].includes(normalized)) {
+    if (language === "en") return "Paddy";
+    if (language === "kn") return "ಭತ್ತ";
+  }
+
+  return localizeCrop(value, language);
+}
+
+export function normalizeModelCropName(value) {
+  if (typeof value !== "string") return value;
+  return ["paddy", "ಭತ್ತ", "ಅಕ್ಕಿ"].includes(normalizeLocalizedValue(value))
+    ? "Rice"
+    : value;
+}
+
 export function localizeDistrict(value, language) {
   if (language === "en") return value;
   return lookupTranslation(districtTranslations, value, language) || value;
@@ -1977,7 +1996,9 @@ function translateDynamicText(trimmed, language) {
         : "ಮುನ್ಸೂಚನೆಯಲ್ಲಿ ಅಮಾನ್ಯ ಮೌಲ್ಯ ಕಂಡುಬಂದಿದೆ.";
     }
     match = trimmed.match(/^The yield model returned an invalid prediction for (.+)\.$/);
-    if (match) return `${localizeCrop(match[1], language)}ಗೆ ಇಳುವರಿ ಮುನ್ಸೂಚನೆ ಸರಿಯಾಗಿಲ್ಲ.`;
+    if (match) {
+      return `${localizeAgriculturalCropName(match[1], language)}ಗೆ ಇಳುವರಿ ಮುನ್ಸೂಚನೆ ಸರಿಯಾಗಿಲ್ಲ.`;
+    }
   }
   return null;
 }

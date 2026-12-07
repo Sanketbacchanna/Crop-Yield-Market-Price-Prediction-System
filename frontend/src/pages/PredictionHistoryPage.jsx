@@ -1,6 +1,7 @@
 
 import AdvancedYieldHistory from "../components/AdvancedYieldHistory";
 import HistoryTable from "../components/HistoryTable";
+import { localizeAgriculturalCropName } from "../utils/localization";
 
 function PredictionHistoryPage({
   yieldHistory = [],
@@ -12,7 +13,12 @@ function PredictionHistoryPage({
   priceHistoryError,
   loadPriceHistory,
 }) {
-  const cropNames = {
+  const yieldCropNames = {
+    1: "Rice",
+    2: "Wheat",
+    3: "Maize",
+  };
+  const priceCropNames = {
     1: "Rice",
     2: "Wheat",
     3: "Maize",
@@ -62,8 +68,10 @@ function PredictionHistoryPage({
 
               <td>
                 <strong>
-                  {cropNames[Number(item.crop_id)] ||
-                    `Crop ${item.crop_id ?? "—"}`}
+                  {localizeAgriculturalCropName(
+                    yieldCropNames[Number(item.crop_id)] ||
+                      `Crop ${item.crop_id ?? "—"}`
+                  )}
                 </strong>
               </td>
 
@@ -121,7 +129,7 @@ function PredictionHistoryPage({
             >
               <td>
                 <strong>
-                  {cropNames[Number(item.crop_id)] ||
+                  {priceCropNames[Number(item.crop_id)] ||
                     `Crop ${item.crop_id ?? "—"}`}
                 </strong>
               </td>

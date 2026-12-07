@@ -5,7 +5,11 @@ import {
   getAdvancedYieldHistory,
   deleteAdvancedYieldPrediction,
 } from "../services/api";
-import { localizeSeason } from "../utils/localization";
+import {
+  localizeAgriculturalCropName,
+  localizeSeason,
+  normalizeModelCropName,
+} from "../utils/localization";
 
 const PAGE_SIZE = 10;
 
@@ -116,7 +120,7 @@ export default function AdvancedYieldHistory() {
 
     setAppliedFilters({
       district: filters.district.trim(),
-      crop: filters.crop.trim(),
+      crop: normalizeModelCropName(filters.crop.trim()),
       season: filters.season,
       year: filters.year,
     });
@@ -134,7 +138,7 @@ export default function AdvancedYieldHistory() {
 
   async function handleDelete(record) {
     const confirmed = window.confirm(
-      `Delete the ${record.crop_name} prediction for ${record.district}?`
+      `Delete the ${localizeAgriculturalCropName(record.crop_name)} prediction for ${record.district}?`
     );
 
     if (!confirmed) return;
@@ -192,7 +196,7 @@ export default function AdvancedYieldHistory() {
     const rows = records.map((record) => [
       record.prediction_id,
       record.district,
-      record.crop_name,
+      localizeAgriculturalCropName(record.crop_name),
       record.season,
       record.crop_year,
       record.area_acres,
@@ -310,7 +314,7 @@ export default function AdvancedYieldHistory() {
           <input
             type="text"
             name="crop"
-            placeholder="e.g. Rice"
+            placeholder={`e.g. ${localizeAgriculturalCropName("Rice")}`}
             value={filters.crop}
             onChange={handleFilterChange}
           />
@@ -432,7 +436,7 @@ export default function AdvancedYieldHistory() {
                 {records.map((record) => (
                   <tr key={record.prediction_id}>
 
-                    <td>{record.crop_name}</td>
+                    <td>{localizeAgriculturalCropName(record.crop_name)}</td>
 
                     <td>{record.district}</td>
 
@@ -550,7 +554,7 @@ export default function AdvancedYieldHistory() {
             <dd>{selectedRecord.district}</dd>
 
             <dt>Crop</dt>
-            <dd>{selectedRecord.crop_name}</dd>
+            <dd>{localizeAgriculturalCropName(selectedRecord.crop_name)}</dd>
 
             <dt>Season</dt>
             <dd>{localizeSeason(selectedRecord.season)}</dd>

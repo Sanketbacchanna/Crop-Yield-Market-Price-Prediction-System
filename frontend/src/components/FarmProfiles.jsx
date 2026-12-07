@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { localizeAgriculturalCropName } from "../utils/localization";
 import "./FarmProfiles.css";
 
 const EMPTY_FARM = {
@@ -186,10 +187,10 @@ function FarmProfiles({
           <input
             id="farm-primary-crop"
             name="primary_crop"
-            value={form.primary_crop}
+            value={localizeAgriculturalCropName(form.primary_crop)}
             onChange={updateField}
             maxLength={100}
-            placeholder="e.g. rice"
+            placeholder={`e.g. ${localizeAgriculturalCropName("Rice")}`}
           />
 
           <label htmlFor="farm-season">Season (optional)</label>
@@ -250,7 +251,11 @@ function FarmProfiles({
                     {farm.district}, {farm.state} · {farm.area_acres} acres
                   </p>
                   <p>
-                    {[farm.primary_crop, farm.season, farm.soil_type]
+                    {[
+                      localizeAgriculturalCropName(farm.primary_crop),
+                      farm.season,
+                      farm.soil_type,
+                    ]
                       .filter(Boolean)
                       .join(" · ") || "Add crop, season, or soil details"}
                   </p>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { localizeAgriculturalCropName } from "../utils/localization";
 
 function CropHistory({ history, farms, onSave, onDelete }) {
   const [form, setForm] = useState({
@@ -68,7 +69,7 @@ function CropHistory({ history, farms, onSave, onDelete }) {
             onChange={(event) =>
               setForm((current) => ({ ...current, crop_name: event.target.value }))
             }
-            placeholder="e.g. Rice"
+            placeholder={`e.g. ${localizeAgriculturalCropName("Rice")}`}
           />
         </label>
         <label>
@@ -155,7 +156,7 @@ function CropHistory({ history, farms, onSave, onDelete }) {
           {history.map((item) => (
             <article key={item.history_id} className="crop-history-item">
               <div>
-                <strong>{item.crop_name}</strong>
+                <strong>{localizeAgriculturalCropName(item.crop_name)}</strong>
                 {item.is_offline_pending && (
                   <span className="crop-history-offline-status">
                     Saved on this device · waiting to sync
@@ -172,7 +173,7 @@ function CropHistory({ history, farms, onSave, onDelete }) {
               <button
                 type="button"
                 onClick={() => handleDelete(item.history_id)}
-                aria-label={`Delete ${item.crop_name} history`}
+                aria-label={`Delete ${localizeAgriculturalCropName(item.crop_name)} history`}
               >
                 Delete
               </button>

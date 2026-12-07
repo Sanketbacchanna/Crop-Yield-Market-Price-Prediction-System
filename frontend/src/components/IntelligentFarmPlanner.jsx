@@ -6,7 +6,10 @@ import {
   getAdvancedCropRecommendations,
   getLiveWeather,
 } from "../services/api";
-import { localizeSeason } from "../utils/localization";
+import {
+  localizeAgriculturalCropName,
+  localizeSeason,
+} from "../utils/localization";
 
 import "./IntelligentFarmPlanner.css";
 
@@ -299,7 +302,7 @@ function IntelligentFarmPlanner({
       `Soil type: ${soil || "Not provided"}`,
       `Irrigation: ${irrigation || "Not provided"}`,
       "",
-      `Selected crop: ${selectedCrop.crop_name}`,
+      `Selected crop: ${localizeAgriculturalCropName(selectedCrop.crop_name)}`,
       `Historical data support: ${selectedCrop.recommendation_score}/100`,
       `Estimated yield: ${selectedCrop.yield_kg_per_acre} kg/acre`,
       `Estimated production: ${number(selectedCrop.total_production_kg)} kg`,
@@ -616,7 +619,7 @@ function IntelligentFarmPlanner({
                   setShowPlan(false);
                 }}
               >
-                <strong>{crop.crop_name}</strong>
+                <strong>{localizeAgriculturalCropName(crop.crop_name)}</strong>
 
                 <span>
                   {crop.recommendation_score}/100
@@ -649,7 +652,7 @@ function IntelligentFarmPlanner({
 
             <div className="ifp-grid">
               {[
-                ["Selected Crop", selectedCrop.crop_name],
+                ["Selected Crop", localizeAgriculturalCropName(selectedCrop.crop_name)],
                 ["Farm Area", `${area} acres`],
                 [
                   "Yield per Acre",
@@ -822,7 +825,7 @@ function IntelligentFarmPlanner({
               ["District", district],
               ["Season", localizeSeason(season)],
               ["Year", year],
-              ["Selected Crop", selectedCrop.crop_name],
+              ["Selected Crop", localizeAgriculturalCropName(selectedCrop.crop_name)],
               ["Farm Area", `${area} acres`],
               ["Soil", soil || "Not provided"],
               ["Irrigation", irrigation || "Not provided"],
