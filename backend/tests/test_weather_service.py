@@ -128,6 +128,46 @@ def test_weather_outlook_returns_district_alerts(monkeypatch):
     assert outlook["nowcast"]["message"] == "Rain likely"
 
 
+def test_weather_outlook_supplements_imd_data_with_open_meteo_details(monkeypatch):
+    monkeypatch.setattr(
+        weather_service,
+        "_imd_forecast",
+        lambda latitude, longitude: {
+            "daily": {
+                "time": ["2026-07-01"],
+                "temperature_2m_max": [31],
+                "temperature_2m_min": [21],
+            },
+            "source": "IMD",
+        },
+    )
+    monkeypatch.setattr(
+        weather_service,
+        "_open_meteo_forecast",
+        lambda latitude, longitude: {
+            "daily": {
+                "weather_code": [2],
+                "sunrise": ["2026-07-01T06:10"],
+                "sunset": ["2026-07-01T18:45"],
+            },
+            "hourly": {
+                "time": ["2026-07-01T12:00"],
+                "wind_speed_10m": [8],
+            },
+            "source": "Open-Meteo",
+        },
+    )
+
+    outlook = weather_service.get_weather_outlook(12.97, 77.59)
+    forecast = outlook["forecast"]
+
+    assert forecast["daily"]["temperature_2m_max"] == [31]
+    assert forecast["daily"]["weather_code"] == [2]
+    assert forecast["daily"]["sunrise"] == ["2026-07-01T06:10"]
+    assert forecast["hourly"]["wind_speed_10m"] == [8]
+    assert forecast["hourly_source"] == "Open-Meteo"
+
+
 def test_build_weather_alerts_uses_imd_warning_codes():
     alerts = weather_service.build_weather_alerts(
         {"daily": {"time": ["2026-07-01"], "precipitation_sum": [0]}},

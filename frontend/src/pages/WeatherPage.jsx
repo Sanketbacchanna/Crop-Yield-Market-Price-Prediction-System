@@ -67,6 +67,35 @@ function formatForecastDate(date, options) {
   );
 }
 
+function formatWeatherMetric(value, unit, fractionDigits = 0) {
+  if (value === null || value === undefined || value === "") {
+    return "";
+  }
+  const numericValue = Number(value);
+  return Number.isFinite(numericValue)
+    ? `${numericValue.toFixed(fractionDigits)}${unit}`
+    : "";
+}
+
+function formatClockTime(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? String(value)
+    : new Intl.DateTimeFormat([], {
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "Asia/Kolkata",
+      }).format(date);
+}
+
+function formatWindDirection(value) {
+  const direction = Number(value);
+  if (!Number.isFinite(direction)) return "";
+  const compassPoints = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  return compassPoints[Math.round((((direction % 360) + 360) % 360) / 45) % 8];
+}
+
 function getDailyForecast(forecast) {
   const daily = forecast?.daily;
   if (!daily?.time) {
@@ -80,6 +109,9 @@ function getDailyForecast(forecast) {
     minTemperature: daily.temperature_2m_min?.[index],
     maxTemperature: daily.temperature_2m_max?.[index],
     description: daily.weather_description?.[index],
+    code: daily.weather_code?.[index],
+    sunrise: daily.sunrise?.[index],
+    sunset: daily.sunset?.[index],
   }));
 }
 
@@ -99,28 +131,60 @@ function getHourlyForecast(forecast, hours = 24) {
     return {
       time,
       temperature: hourly.temperature_2m?.[index],
+      apparentTemperature: hourly.apparent_temperature?.[index],
       humidity: hourly.relative_humidity_2m?.[index],
       rainfall: hourly.precipitation?.[index],
       probability: hourly.precipitation_probability?.[index],
       code: hourly.weather_code?.[index],
+      windSpeed: hourly.wind_speed_10m?.[index],
+      windDirection: hourly.wind_direction_10m?.[index],
+      surfacePressure: hourly.surface_pressure?.[index],
+      cloudCover: hourly.cloud_cover?.[index],
+      visibility: hourly.visibility?.[index],
+      uvIndex: hourly.uv_index?.[index],
     };
   });
 }
 
 function weatherIcon(item) {
-  if (item?.rainfall > 0 || item?.probability >= 60) return "🌧️";
-  if (item?.code === 0 || item?.code === 1) return "☀️";
-  return "☁️";
+  if (
+    !item ||
+    (item.code == null && item.rainfall == null && item.probability == null)
+  ) {
+    return "—";
+  }
+  const code = item.code == null ? Number.NaN : Number(item.code);
+  if (Number.isFinite(code)) {
+    if (code === 0) return "☀️";
+    if ([1, 2].includes(code)) return "🌤️";
+    if (code === 3) return "☁️";
+    if ([45, 48].includes(code)) return "🌫️";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️";
+    if ([95, 96, 99].includes(code)) return "⛈️";
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+      return "🌧️";
+    }
+  }
+  if (item.rainfall > 0 || item.probability >= 60) return "🌧️";
+  return "—";
 }
 
 function weatherDescription(item) {
+  if (item?.description) return item.description;
+  const code = item?.code == null ? Number.NaN : Number(item.code);
+  if (Number.isFinite(code)) {
+    if (code === 0) return "Clear sky";
+    if (code === 1) return "Mainly clear";
+    if (code === 2) return "Partly cloudy";
+    if (code === 3) return "Overcast";
+    if ([45, 48].includes(code)) return "Fog";
+    if ([95, 96, 99].includes(code)) return "Thunderstorm";
+    if ([51, 53, 55, 56, 57].includes(code)) return "Drizzle";
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "Rain";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "Snow";
+  }
   if (item?.rainfall > 0 || item?.probability >= 60) return "Rain likely";
-  if (item?.code === 0) return "Sunny";
-  if (item?.code === 1) return "Mostly sunny";
-  if ([2, 3].includes(item?.code)) return "Partly cloudy";
-  if ([45, 48].includes(item?.code)) return "Foggy";
-  if ([95, 96, 99].includes(item?.code)) return "Thunderstorms";
-  return "Cloudy";
+  return "Conditions unavailable";
 }
 
 const WEATHER_ALERT_ICONS = {
@@ -235,9 +299,12 @@ function WeatherPage({
   const [selectedVillage, setSelectedVillage] = useState("");
   const [selectedCoordinates, setSelectedCoordinates] = useState(null);
   const [manualLocationSelected, setManualLocationSelected] = useState(false);
-  const [selectedWeather, setSelectedWeather] = useState(null);
+  const [selectedWeather, setSelectedWeather] = useState({
+    key: null,
+    data: null,
+  });
   const [chartViewportWidth, setChartViewportWidth] = useState(900);
-  const [forecastView, setForecastView] = useState("current");
+  const [forecastView, setForecastView] = useState("24h");
   const chartSvgRef = useRef(null);
   const [outlookState, setOutlookState] = useState({
     key: null,
@@ -331,7 +398,10 @@ function WeatherPage({
             setOutlookState({ key: locationKey, data: null, error: outlookResult.reason?.message || "Unable to load weather outlooks." });
           }
           if (currentResult.status === "fulfilled") {
-            setSelectedWeather({ ...currentResult.value, location: displayedFarm.name });
+            setSelectedWeather({
+              key: locationKey,
+              data: { ...currentResult.value, location: displayedFarm.name },
+            });
           }
         }
       })
@@ -342,7 +412,12 @@ function WeatherPage({
     };
   }, [latitude, longitude, district, locationKey, displayedFarm.name]);
 
-  const currentWeather = selectedWeather || liveWeather;
+  const currentWeather =
+    selectedWeather.key === locationKey
+      ? selectedWeather.data
+      : usingLiveLocation
+        ? liveWeather
+        : null;
   const locationName =
     displayedVillage || liveLocation?.name || currentWeather?.location || "Current location";
   const hasCurrentOutlook = outlookState.key === locationKey;
@@ -355,6 +430,115 @@ function WeatherPage({
   const todayForecast = dailyForecast[0];
   const currentTemperature = currentWeather?.temperature ?? currentHour?.temperature;
   const currentHumidity = currentWeather?.humidity ?? currentHour?.humidity;
+  const currentObservationTime = currentWeather?.observedAt || currentHour?.time;
+  const currentObservationLabel = currentWeather?.observedAt
+    ? "Observed"
+    : currentHour?.time
+      ? "Forecast"
+      : "";
+  const hourlySource =
+    outlook?.forecast?.hourly_source ||
+    outlook?.forecast?.source ||
+    outlook?.source;
+  const weatherDetails = [
+    {
+      label: "Feels like",
+      value: formatWeatherMetric(
+        currentHour?.apparentTemperature,
+        "°C",
+        1
+      ),
+      icon: "🌡️",
+    },
+    {
+      label: "Wind",
+      value: [
+        formatWeatherMetric(currentHour?.windSpeed, " km/h", 1),
+        formatWindDirection(currentHour?.windDirection),
+      ]
+        .filter(Boolean)
+        .join(" "),
+      icon: "💨",
+    },
+    {
+      label: "Humidity",
+      value: formatWeatherMetric(
+        currentWeather?.humidity ?? currentHour?.humidity,
+        "%"
+      ),
+      icon: "💧",
+    },
+    {
+      label:
+        currentWeather?.source === "IMD" ? "Rainfall (24 h)" : "Rainfall",
+      value: formatWeatherMetric(
+        currentWeather?.rainfall ?? currentHour?.rainfall,
+        " mm",
+        1
+      ),
+      icon: "🌧️",
+    },
+    {
+      label: "Rain chance",
+      value: formatWeatherMetric(currentHour?.probability, "%"),
+      icon: "☔",
+    },
+    {
+      label: "Cloud cover",
+      value: formatWeatherMetric(currentHour?.cloudCover, "%"),
+      icon: "☁️",
+    },
+    {
+      label: "UV index",
+      value: formatWeatherMetric(currentHour?.uvIndex, "", 1),
+      icon: "☀️",
+    },
+    {
+      label: "Visibility",
+      value:
+        currentHour?.visibility == null
+          ? ""
+          : formatWeatherMetric(
+              Number(currentHour.visibility) / 1000,
+              " km",
+              1
+            ),
+      icon: "👁️",
+    },
+    {
+      label: "Pressure",
+      value: formatWeatherMetric(currentHour?.surfacePressure, " hPa"),
+      icon: "🧭",
+    },
+    {
+      label: "Sunrise",
+      value: formatClockTime(todayForecast?.sunrise),
+      icon: "🌅",
+    },
+    {
+      label: "Sunset",
+      value: formatClockTime(todayForecast?.sunset),
+      icon: "🌇",
+    },
+  ].filter((detail) => detail.value);
+  const currentSummary = [
+    {
+      label: "Today’s high",
+      value: formatWeatherMetric(todayForecast?.maxTemperature, "°"),
+    },
+    {
+      label: "Today’s low",
+      value: formatWeatherMetric(todayForecast?.minTemperature, "°"),
+    },
+    {
+      label: "Humidity",
+      value: formatWeatherMetric(currentHumidity, "%"),
+    },
+    {
+      label: "Rain chance",
+      value: formatWeatherMetric(currentHour?.probability, "%"),
+    },
+  ].filter((item) => item.value);
   const chartForecast = forecastView === "5d"
     ? dailyForecast.slice(0, 7).map((day) => ({
         ...day,
@@ -362,7 +546,10 @@ function WeatherPage({
         temperature: day.maxTemperature,
       }))
     : hourlyForecast.slice(0, 9);
-  const chartTemperatures = chartForecast.map((item) => Number(item.temperature)).filter(Number.isFinite);
+  const chartTemperatures = chartForecast
+    .map((item) => item.temperature)
+    .filter((temperature) => temperature != null && Number.isFinite(Number(temperature)))
+    .map(Number);
   const chartMinimum = chartTemperatures.length ? Math.min(...chartTemperatures) : 0;
   const chartMaximum = chartTemperatures.length ? Math.max(...chartTemperatures) : 1;
   const chartRange = Math.max(1, chartMaximum - chartMinimum);
@@ -388,7 +575,11 @@ function WeatherPage({
   const chartPadding = 20;
   const chartWidth = Math.max(chartViewportWidth, chartPadding * 2 + 1);
   const chartPlotWidth = chartWidth - chartPadding * 2;
+  const chartYTicks = [0, 0.5, 1].map((fraction) => ({
+    y: 168 - fraction * 110,
+  }));
   const chartPoints = chartForecast.map((item, index) => {
+    if (item.temperature == null || item.temperature === "") return null;
     const temperature = Number(item.temperature);
     if (!Number.isFinite(temperature)) return null;
     const x =
@@ -400,7 +591,7 @@ function WeatherPage({
   }).filter(Boolean);
   const chartLine = chartPoints.map(({ x, y }) => `${x},${y}`).join(" ");
   const chartArea = chartLine
-    ? `${chartPadding},184 ${chartLine} ${chartWidth - chartPadding},184`
+    ? `${chartPoints[0].x},184 ${chartLine} ${chartPoints[chartPoints.length - 1].x},184`
     : "";
   const farmingAlerts = outlook?.alerts || [];
   const seasonal = outlook?.seasonal;
@@ -453,13 +644,6 @@ function WeatherPage({
       Number.isFinite(month.rainfall) ? month.rainfall : 0
     )
   );
-  const dailyMaxRainfall = Math.max(
-    1,
-    ...dailyForecast.map((day) =>
-      Number.isFinite(day.rainfall) ? day.rainfall : 0
-    )
-  );
-
   const handleDistrictChange = (event) => {
     setManualLocationSelected(true);
     const nextDistrict = KARNATAKA_WEATHER_LOCATIONS.find((item) => item.district === event.target.value) || defaultDistrict;
@@ -494,58 +678,6 @@ function WeatherPage({
         )}
       </div>
 
-      <section className="weather-hero" aria-label="Current weather and hourly forecast">
-        <article className="weather-current-card">
-          <div className="weather-current-card-header">
-            <strong>{locationName}</strong><span aria-hidden="true">•••</span>
-          </div>
-          <div className="weather-current-main">
-            <span className="weather-sun-icon" aria-hidden="true">{weatherIcon(currentHour)}</span>
-            <strong>{currentTemperature ?? "—"}<sup>°C</sup></strong>
-            <div className="weather-current-rain">
-              <strong>💧 {currentHour?.probability ?? "—"}%</strong>
-              <span>H: {todayForecast?.maxTemperature ?? "—"}°</span>
-              <span>L: {todayForecast?.minTemperature ?? "—"}°</span>
-            </div>
-          </div>
-          <h3>{weatherDescription(currentHour)}</h3>
-          <p>Current conditions for your detected farm area.</p>
-          <div className="weather-current-stats">
-            <div><span>Feels like</span><strong>—</strong></div>
-            <div><span>Wind</span><strong>—</strong></div>
-            <div><span>Humidity</span><strong>{currentHumidity ?? "—"}%</strong></div>
-          </div>
-        </article>
-
-        <article className="weather-chart-card">
-          <div className="weather-chart-tabs" role="tablist" aria-label="Forecast type">
-            <button className={forecastView === "5d" ? "" : "active"} onClick={() => setForecastView("24h")} role="tab">Hourly</button>
-            <button className={forecastView === "5d" ? "active" : ""} onClick={() => setForecastView("5d")} role="tab">Daily</button>
-          </div>
-          {chartPoints.length > 0 ? (
-            <div className="weather-temperature-chart">
-              <svg
-                ref={chartSvgRef}
-                viewBox={`0 0 ${chartWidth} 220`}
-                role="img"
-                aria-label={forecastView === "5d" ? "Daily maximum temperature forecast" : "Hourly temperature forecast"}
-              >
-                <defs><linearGradient id="temperatureFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#ff7777" stopOpacity="0.78" /><stop offset="100%" stopColor="#fff3e7" stopOpacity="0.2" /></linearGradient></defs>
-                <polygon points={chartArea} fill="url(#temperatureFill)" />
-                <polyline points={chartLine} fill="none" stroke="#ff7777" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                {chartPoints.map(({ item, x, y }) => <text key={item.time} x={x} y={y - 12} textAnchor="middle" className="weather-chart-temperature">{Math.round(item.temperature)}°</text>)}
-              </svg>
-              <div
-                className="weather-chart-details"
-                style={{ "--weather-chart-columns": chartForecast.length }}
-              >
-                {chartForecast.map((item) => <div key={item.time}><span>{forecastView === "5d" ? formatForecastDate(item.date, { weekday: "short" }) : new Intl.DateTimeFormat([], { hour: "numeric" }).format(new Date(item.time))}</span><b>{weatherIcon(item)}</b><small>💧 {item.probability ?? 0}%</small></div>)}
-              </div>
-            </div>
-          ) : <p className="weather-empty-state">Hourly forecast is unavailable for this location.</p>}
-        </article>
-      </section>
-
       <section className="weather-panel weather-location-panel" aria-labelledby="weather-location-title">
         <div className="weather-panel-heading">
           <div>
@@ -562,14 +694,226 @@ function WeatherPage({
         </div>
       </section>
 
-      <section className="weather-panel weather-horizon-panel">
-        <div className="weather-tabs" role="tablist" aria-label="Weather forecast horizon">
-          {[['current', 'Current'], ['6h', 'Next 6 hours'], ['24h', 'Next 24 hours'], ['5d', 'Next 5 days']].map(([value, label]) => <button key={value} className={forecastView === value ? "weather-tab active" : "weather-tab"} onClick={() => setForecastView(value)} role="tab" aria-selected={forecastView === value}>{label}</button>)}
+      <section className="weather-hero" aria-label="Current weather">
+        <article className="weather-current-card">
+          <div className="weather-current-card-header">
+            <div>
+              <span className="weather-current-eyebrow">CURRENT WEATHER</span>
+              <strong>{locationName}, {districtData.district}, Karnataka</strong>
+              {currentObservationTime && (
+                <small>
+                  {currentObservationLabel} {formatClockTime(currentObservationTime)}
+                </small>
+              )}
+            </div>
+            {(currentWeather?.source || outlook?.source) && (
+              <span className="weather-source-badge">
+                {currentWeather?.source || outlook?.source}
+              </span>
+            )}
+          </div>
+          <div className="weather-current-content">
+            <div className="weather-current-main">
+              <span className="weather-sun-icon" aria-hidden="true">
+                {weatherIcon(currentHour)}
+              </span>
+              <div>
+                <strong>
+                  {formatWeatherMetric(currentTemperature, "°", 1) || "—"}
+                  <sup>C</sup>
+                </strong>
+                <span>{weatherDescription(currentHour)}</span>
+              </div>
+            </div>
+            <div className="weather-current-summary">
+              {currentSummary.map((item) => (
+                <div key={item.label}>
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section className="weather-panel weather-forecast-strip" aria-label="Seven-day forecast">
+        <div className="weather-panel-heading">
+          <div>
+            <h3>7-day forecast</h3>
+            <p>Daily conditions and temperature ranges for {locationName}</p>
+          </div>
         </div>
-        {forecastView === "current" && <div className="weather-current-detail"><span className="weather-current-icon">🌦️</span><div><strong>{currentWeather?.temperature ?? "—"}°C</strong><span>Humidity {currentWeather?.humidity ?? "—"}%</span><span>Rainfall {currentWeather?.rainfall ?? "—"} mm</span></div></div>}
-        {forecastView !== "current" && hourlyForecast.length > 0 && <div className="weather-hour-grid">{hourlyForecast.slice(0, forecastView === "6h" ? 6 : 24).map((item) => <article key={item.time}><strong>{new Intl.DateTimeFormat([], { hour: "numeric" }).format(new Date(item.time))}</strong><span className="weather-hour-icon">{weatherIcon(item)}</span><b>{item.temperature ?? "—"}°</b><small>{item.probability ?? 0}% rain</small></article>)}</div>}
-        {forecastView === "5d" && dailyForecast.length > 0 && <div className="weather-horizon-summary">{dailyForecast.slice(0, 5).map((day) => <span key={day.date}>{formatForecastDate(day.date, { weekday: "short" })}: {day.probability ?? 0}% rain</span>)}</div>}
-        {forecastView !== "current" && hourlyForecast.length === 0 && <p className="weather-empty-state">Short-range hourly data is unavailable for this farm point.</p>}
+        {dailyForecast.length > 0 ? (
+          <div className="weather-day-grid">
+            {dailyForecast.map((day, index) => (
+              <article className="weather-day-card" key={day.date}>
+                <strong>
+                  {index === 0
+                    ? "Today"
+                    : formatForecastDate(day.date, { weekday: "short" })}
+                </strong>
+                <span className="weather-day-icon" aria-hidden="true">
+                  {weatherIcon(day)}
+                </span>
+                <span className="weather-day-temperatures">
+                  {formatWeatherMetric(day.maxTemperature, "°") || "—"}
+                  <span>
+                    {formatWeatherMetric(day.minTemperature, "°") || "—"}
+                  </span>
+                </span>
+                {day.description && (
+                  <span className="weather-day-description">
+                    {day.description}
+                  </span>
+                )}
+                {Number.isFinite(day.probability) && (
+                  <span className="weather-day-rain">
+                    💧 {day.probability}%
+                  </span>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="weather-empty-state">
+            {outlookLoading
+              ? "Loading the seven-day forecast…"
+              : "Seven-day forecast is unavailable."}
+          </p>
+        )}
+      </section>
+
+      <article className="weather-chart-card weather-chart-card-wide">
+        <div className="weather-chart-heading">
+          <div>
+            <h3>Overview</h3>
+            <p>
+              Forecast temperatures and precipitation chance
+              {hourlySource ? ` · ${hourlySource} data` : ""}
+            </p>
+          </div>
+          <div className="weather-chart-tabs" role="tablist" aria-label="Forecast type">
+            <button
+              className={forecastView === "5d" ? "" : "active"}
+              onClick={() => setForecastView("24h")}
+              role="tab"
+              aria-selected={forecastView !== "5d"}
+            >
+              Hourly
+            </button>
+            <button
+              className={forecastView === "5d" ? "active" : ""}
+              onClick={() => setForecastView("5d")}
+              role="tab"
+              aria-selected={forecastView === "5d"}
+            >
+              Daily
+            </button>
+          </div>
+        </div>
+        {chartPoints.length > 0 ? (
+          <div className="weather-temperature-chart">
+            <svg
+              ref={chartSvgRef}
+              viewBox={`0 0 ${chartWidth} 220`}
+              role="img"
+              aria-label={forecastView === "5d" ? "Daily maximum temperature forecast" : "Hourly temperature forecast"}
+            >
+              <defs>
+                <linearGradient id="temperatureFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#ff7777" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#fff3e7" stopOpacity="0.04" />
+                </linearGradient>
+              </defs>
+              {chartYTicks.map(({ y }) => (
+                <line
+                  key={y}
+                  x1={chartPadding}
+                  x2={chartWidth - chartPadding}
+                  y1={y}
+                  y2={y}
+                  stroke="#dce7f3"
+                  strokeDasharray="4 6"
+                />
+              ))}
+              <polygon points={chartArea} fill="url(#temperatureFill)" />
+              <polyline
+                points={chartLine}
+                fill="none"
+                stroke="#e84e58"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {chartPoints.map(({ item, x, y }) => (
+                <g key={item.time}>
+                  <circle cx={x} cy={y} r="4" fill="#e84e58" />
+                  <text
+                    x={x}
+                    y={y - 12}
+                    textAnchor="middle"
+                    className="weather-chart-temperature"
+                  >
+                    {Math.round(item.temperature)}°
+                  </text>
+                </g>
+              ))}
+            </svg>
+            <div
+              className="weather-chart-details"
+              style={{ "--weather-chart-columns": chartForecast.length }}
+            >
+              {chartForecast.map((item) => (
+                <div key={item.time}>
+                  <span>
+                    {forecastView === "5d"
+                      ? formatForecastDate(item.date, { weekday: "short" })
+                      : new Intl.DateTimeFormat([], { hour: "numeric" }).format(
+                          new Date(item.time)
+                        )}
+                  </span>
+                  <b>{weatherIcon(item)}</b>
+                  <small>
+                    {item.probability == null ? "—" : `💧 ${item.probability}%`}
+                  </small>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="weather-empty-state">
+            {outlookLoading
+              ? "Loading the temperature forecast…"
+              : "Temperature forecast is unavailable for this location."}
+          </p>
+        )}
+      </article>
+
+      <section className="weather-panel weather-details-panel" aria-label="Current weather details">
+        <div className="weather-panel-heading">
+          <div>
+            <h3>Weather details</h3>
+            <p>Measurements available for this location and forecast time</p>
+          </div>
+        </div>
+        {weatherDetails.length > 0 ? (
+          <div className="weather-details-grid">
+            {weatherDetails.map((detail) => (
+              <article className="weather-detail-card" key={detail.label}>
+                <span className="weather-detail-icon" aria-hidden="true">
+                  {detail.icon}
+                </span>
+                <span className="weather-detail-label">{detail.label}</span>
+                <strong>{detail.value}</strong>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="weather-empty-state">
+            Detailed measurements are unavailable for this forecast.
+          </p>
+        )}
       </section>
 
       <div className="weather-summary-grid">
@@ -753,86 +1097,6 @@ function WeatherPage({
               )}
             </section>
           )}
-
-          <section className="weather-panel">
-            <div className="weather-panel-heading">
-              <div>
-                <h3>Next 7 days</h3>
-                <p>
-                  {outlook?.source === "IMD"
-                    ? "IMD daily outlook and temperature range"
-                    : "Open-Meteo fallback forecast and temperature range"}
-                </p>
-              </div>
-              {outlook?.forecastError && !imdKeyMissing && (
-                <span className="weather-panel-error">
-                  {outlook.forecastError}
-                </span>
-              )}
-            </div>
-            {dailyForecast.length > 0 ? (
-              <div className="weather-day-grid">
-                {dailyForecast.map((day) => {
-                  const rainfall = Number.isFinite(day.rainfall)
-                    ? Math.max(0, day.rainfall)
-                    : 0;
-                  const barHeight = Math.max(
-                    rainfall > 0 ? 4 : 2,
-                    (rainfall / dailyMaxRainfall) * 58
-                  );
-
-                  return (
-                    <article className="weather-day-card" key={day.date}>
-                      <strong>
-                        {formatForecastDate(day.date, {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </strong>
-                      {Number.isFinite(day.rainfall) ? (
-                        <>
-                          <div className="weather-rain-bar" aria-hidden="true">
-                            <span style={{ height: `${barHeight}px` }} />
-                          </div>
-                          <span className="weather-day-rain">
-                            {formatMillimeters(day.rainfall)}
-                          </span>
-                        </>
-                      ) : (
-                        <span className="weather-day-description">
-                          Rainfall amount unavailable
-                        </span>
-                      )}
-                      {day.description && (
-                        <span className="weather-day-description">
-                          {day.description}
-                        </span>
-                      )}
-                      {Number.isFinite(day.probability) && (
-                        <span>Rain chance {day.probability}%</span>
-                      )}
-                      <span>
-                        {Number.isFinite(day.minTemperature)
-                          ? `${day.minTemperature.toFixed(0)}°`
-                          : "—"}
-                        {" / "}
-                        {Number.isFinite(day.maxTemperature)
-                          ? `${day.maxTemperature.toFixed(0)}°`
-                          : "—"}
-                      </span>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="weather-empty-state">
-                {outlookLoading
-                  ? "Loading the seven-day forecast…"
-                  : "Seven-day forecast is unavailable."}
-              </p>
-            )}
-          </section>
 
           <section className="weather-panel">
             <div className="weather-panel-heading">

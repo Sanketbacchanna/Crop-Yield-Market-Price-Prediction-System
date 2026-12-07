@@ -272,12 +272,14 @@ def _open_meteo_forecast(latitude: float, longitude: float) -> dict:
             "latitude": latitude,
             "longitude": longitude,
             "hourly": (
-                "temperature_2m,relative_humidity_2m,precipitation,"
-                "precipitation_probability,weather_code"
+                "temperature_2m,apparent_temperature,relative_humidity_2m,"
+                "precipitation,precipitation_probability,weather_code,"
+                "wind_speed_10m,wind_direction_10m,surface_pressure,"
+                "cloud_cover,visibility,uv_index"
             ),
             "daily": (
                 "precipitation_sum,precipitation_probability_max,"
-                "temperature_2m_max,temperature_2m_min"
+                "temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset"
             ),
             "forecast_days": 7,
             "timezone": "Asia/Kolkata",
@@ -463,7 +465,17 @@ def get_weather_outlook(
         try:
             hourly_forecast = _open_meteo_forecast(latitude, longitude)
             if hourly_forecast.get("hourly"):
-                forecast = {**forecast, "hourly": hourly_forecast["hourly"]}
+                daily_forecast = dict(forecast.get("daily") or {})
+                supplemental_daily = hourly_forecast.get("daily") or {}
+                for field in ("weather_code", "sunrise", "sunset"):
+                    if not daily_forecast.get(field) and supplemental_daily.get(field):
+                        daily_forecast[field] = supplemental_daily[field]
+                forecast = {
+                    **forecast,
+                    "daily": daily_forecast,
+                    "hourly": hourly_forecast["hourly"],
+                    "hourly_source": hourly_forecast.get("source", "Open-Meteo"),
+                }
         except WeatherProviderError as error:
             logger.info("Hourly forecast supplement unavailable: %s", error)
 
