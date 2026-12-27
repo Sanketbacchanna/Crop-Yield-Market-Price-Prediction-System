@@ -51,7 +51,7 @@ function DashboardHeader({
             aria-controls="primary-navigation"
             aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            {isMenuOpen ? <X size={14.25} /> : <Menu size={14.25} />}
           </button>
         )}
 
@@ -82,7 +82,7 @@ function DashboardHeader({
             aria-controls="language-menu"
             title={translateText("Change language", language)}
           >
-            <Languages size={18} aria-hidden="true" />
+            <Languages size={13.5} aria-hidden="true" />
             <span>{language.toUpperCase()}</span>
           </button>
           {languageOpen && (
@@ -99,7 +99,7 @@ function DashboardHeader({
                   }}
                 >
                   <span>{option.label}</span>
-                  {language === option.code && <Check size={16} aria-hidden="true" />}
+                  {language === option.code && <Check size={12} aria-hidden="true" />}
                 </button>
               ))}
             </div>
@@ -119,7 +119,7 @@ function DashboardHeader({
               aria-controls="profile-menu"
               title="Profile"
             >
-              <UserRound size={19} aria-hidden="true" />
+              <UserRound size={14.25} aria-hidden="true" />
             </button>
             {profileOpen && (
               <div className="profile-menu" id="profile-menu">
@@ -170,7 +170,7 @@ function DashboardHeader({
                       onInstall?.();
                     }}
                   >
-                    <Download size={15} aria-hidden="true" />
+                    <Download size={11.25} aria-hidden="true" />
                     Install AgriPredict
                   </button>
                 )}
@@ -182,7 +182,7 @@ function DashboardHeader({
                     onLogout?.();
                   }}
                 >
-                  <LogOut size={15} aria-hidden="true" />
+                  <LogOut size={11.25} aria-hidden="true" />
                   Logout
                 </button>
               </div>
@@ -214,7 +214,7 @@ function DashboardHeader({
           aria-pressed={theme === "dark"}
         >
           <span aria-hidden="true">
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun size={12} /> : <Moon size={12} />}
           </span>
           <span>{theme === "dark" ? "Light" : "Dark"}</span>
         </button>

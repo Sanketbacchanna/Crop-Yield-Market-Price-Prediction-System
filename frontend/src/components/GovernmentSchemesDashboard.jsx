@@ -72,7 +72,7 @@ function SchemeCard({ scheme, language, recommendation, onViewDetails }) {
     <article className="scheme-dashboard-card">
       <div className="scheme-card-topline">
         <span className="scheme-category-icon" aria-hidden="true">
-          <Icon size={20} strokeWidth={2} />
+          <Icon size={15} strokeWidth={2} />
         </span>
         <span className="scheme-category-label">{getLocalized(category?.label, language)}</span>
         <span className="scheme-government-label">{governmentLabel}</span>
@@ -344,7 +344,7 @@ function GovernmentSchemesDashboard({ farms = [], currentUser, language = "en" }
         </div>
         <div className="scheme-filters">
           <label className="scheme-search">
-            <Search size={19} aria-hidden="true" />
+            <Search size={14.25} aria-hidden="true" />
             <span className="sr-only">{translateText("Search schemes", language)}</span>
             <input
               type="search"

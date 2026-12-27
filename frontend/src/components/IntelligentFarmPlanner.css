@@ -9,23 +9,23 @@
 }
 
 .ifp-header {
-  padding: 30px;
-  border-radius: 16px;
+  padding: 22.5px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #14532d, #15803d);
   color: white;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .ifp-header small {
   color: #bbf7d0;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 
 .ifp-header h2 {
   color: white;
-  font-size: 38px;
-  margin: 12px 0;
+  font-size: 28.5px;
+  margin: 9px 0;
 }
 
 .ifp-header p {
@@ -35,21 +35,21 @@
 
 .ifp-panel {
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  border: 0.75px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16.5px;
+  box-shadow: 0 2.25px 9px rgba(0, 0, 0, 0.03);
 }
 
 .ifp-panel h3 {
   color: #14532d;
-  font-size: 30px;
-  margin: 0 0 20px;
+  font-size: 22.5px;
+  margin: 0 0 15px;
 }
 
 .ifp-panel h4 {
-  margin: 22px 0 14px;
+  margin: 16.5px 0 10.5px;
   color: #334155;
 }
 
@@ -63,15 +63,15 @@
 .ifp-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 18px 0;
+  gap: 12px;
+  margin: 13.5px 0;
 }
 
 .ifp-container label {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 22px;
+  gap: 6px;
+  font-size: 16.5px;
   font-weight: 600;
   color: #334155;
 }
@@ -79,31 +79,31 @@
 .ifp-container input,
 .ifp-container select {
   width: 100%;
-  min-height: 45px;
-  padding: 12px;
+  min-height: 33.75px;
+  padding: 9px;
   background: #f8fafc;
   color: #1e293b;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
+  border: 0.75px solid #cbd5e1;
+  border-radius: 6.75px;
   font: inherit;
 }
 
 .ifp-container input:focus,
 .ifp-container select:focus {
-  outline: 2px solid #86efac;
+  outline: 1.5px solid #86efac;
   border-color: #16a34a;
 }
 
 .ifp-container button {
   border: none;
-  border-radius: 9px;
-  padding: 13px 20px;
+  border-radius: 6.75px;
+  padding: 9.75px 15px;
   background: #15803d;
   color: white;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 12px;
+  margin-top: 9px;
 }
 
 .ifp-container button:hover {
@@ -118,57 +118,57 @@
 .ifp-container .ifp-secondary {
   background: #f0fdf4;
   color: #166534;
-  border: 1px solid #bbf7d0;
+  border: 0.75px solid #bbf7d0;
 }
 
 .ifp-metric {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 18px;
+  border: 0.75px solid #e2e8f0;
+  border-radius: 7.5px;
+  padding: 13.5px;
 }
 
 .ifp-metric span {
   display: block;
   color: #64748b;
-  font-size: 21px;
-  margin-bottom: 8px;
+  font-size: 15.75px;
+  margin-bottom: 6px;
 }
 
 .ifp-metric strong {
   display: block;
   color: #14532d;
-  font-size: 29px;
+  font-size: 21.75px;
   overflow-wrap: anywhere;
 }
 
 .ifp-crops {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10.5px;
 }
 
 .ifp-container .ifp-crop {
   background: white;
   color: #334155;
-  border: 2px solid #e2e8f0;
+  border: 1.5px solid #e2e8f0;
   text-align: left;
-  padding: 18px;
+  padding: 13.5px;
   margin: 0;
 }
 
 .ifp-crop strong {
   display: block;
   color: #14532d;
-  font-size: 28px;
-  margin-bottom: 10px;
+  font-size: 21px;
+  margin-bottom: 7.5px;
 }
 
 .ifp-crop span {
   display: block;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 400;
-  margin-top: 7px;
+  margin-top: 5.25px;
 }
 
 .ifp-container .ifp-crop:hover,
@@ -179,22 +179,22 @@
 
 .ifp-note {
   background: #fffbeb;
-  border: 1px solid #fde68a;
+  border: 0.75px solid #fde68a;
   color: #92400e;
-  border-radius: 9px;
-  padding: 14px;
-  font-size: 21px;
+  border-radius: 6.75px;
+  padding: 10.5px;
+  font-size: 15.75px;
   line-height: 1.7;
-  margin: 16px 0;
+  margin: 12px 0;
 }
 
 .ifp-error {
   background: #fef2f2;
   color: #b91c1c;
-  border: 1px solid #fecaca;
-  border-radius: 9px;
-  padding: 14px;
-  margin-top: 15px;
+  border: 0.75px solid #fecaca;
+  border-radius: 6.75px;
+  padding: 10.5px;
+  margin-top: 11.25px;
 }
 
 .ifp-metric .ifp-positive {
@@ -206,23 +206,23 @@
 }
 
 .ifp-report {
-  border: 2px solid #16a34a;
+  border: 1.5px solid #16a34a;
 }
 
 .ifp-report ul {
-  padding-left: 20px;
+  padding-left: 15px;
   line-height: 1.8;
-  font-size: 21px;
+  font-size: 15.75px;
   color: #64748b;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 675px) {
   .ifp-crops {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 450px) {
   .ifp-grid,
   .ifp-crops {
     grid-template-columns: 1fr;
@@ -230,11 +230,11 @@
 
   .ifp-panel,
   .ifp-header {
-    padding: 18px;
+    padding: 13.5px;
   }
 
   .ifp-header h2 {
-    font-size: 32px;
+    font-size: 24px;
   }
 
   .ifp-container button {

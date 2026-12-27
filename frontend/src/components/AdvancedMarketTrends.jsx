@@ -489,7 +489,7 @@ function MarketTrendChart({
                     <YAxis
                       tickFormatter={formatNumber}
                       tick={{ fontSize: 19 }}
-                      width={75}
+                      width={56.25}
                     />
 
                     <Tooltip
@@ -544,7 +544,7 @@ function MarketTrendChart({
                     {chartData.length > 12 && (
                       <Brush
                         dataKey="period"
-                        height={28}
+                        height={21}
                         stroke="#166534"
                         tickFormatter={formatDate}
                       />

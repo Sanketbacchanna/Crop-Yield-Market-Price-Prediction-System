@@ -29,7 +29,7 @@ function NearbyMandisPage({ liveLocation, crops = [], initialCommodity = "" }) {
         </select>
       </div>
       <div className="nearby-mandis-note" role="note">
-        <MapPinned size={17} aria-hidden="true" />
+        <MapPinned size={12.75} aria-hidden="true" />
         Nearby market results require location access. Distances are straight-line
         estimates; confirm travel and prices with the market before selling.
       </div>

@@ -4,11 +4,11 @@
   --amp-border: #dce5df;
   --amp-muted: #64748b;
 
-  margin-top: 24px;
-  padding: 24px;
+  margin-top: 18px;
+  padding: 18px;
   background: #ffffff;
-  border: 1px solid var(--amp-border);
-  border-radius: 16px;
+  border: 0.75px solid var(--amp-border);
+  border-radius: 12px;
   color: #172b21;
 }
 
@@ -20,21 +20,21 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 15px;
 }
 
 .amp-eyebrow {
-  font-size: 18px;
+  font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.35px;
   color: #15803d;
-  margin-bottom: 7px;
+  margin-bottom: 5.25px;
 }
 
 .amp-section-header h3 {
-  margin: 0 0 8px;
-  font-size: 31px;
+  margin: 0 0 6px;
+  font-size: 23.25px;
   font-weight: 750;
   color: #173c29;
 }
@@ -42,16 +42,16 @@
 .amp-section-header p {
   margin: 0;
   color: var(--amp-muted);
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.6;
 }
 
 .amp-header-badge {
-  padding: 7px 12px;
-  border-radius: 20px;
+  padding: 5.25px 9px;
+  border-radius: 15px;
   background: #fef3c7;
   color: #92400e;
-  font-size: 19px;
+  font-size: 14.25px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -59,14 +59,14 @@
 .amp-selection {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  padding: 13px 16px;
-  border: 1px solid #bbf7d0;
+  gap: 7.5px 16.5px;
+  padding: 9.75px 12px;
+  border: 0.75px solid #bbf7d0;
   background: #f0fdf4;
-  border-radius: 8px;
-  font-size: 20px;
+  border-radius: 6px;
+  font-size: 15px;
   color: #166534;
-  margin-bottom: 18px;
+  margin-bottom: 13.5px;
 }
 
 .amp-support-panel {
@@ -74,38 +74,38 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--amp-border);
-  border-radius: 10px;
+  gap: 10.5px;
+  padding: 12px;
+  border: 0.75px solid var(--amp-border);
+  border-radius: 7.5px;
   background: #f8faf9;
-  margin-bottom: 18px;
+  margin-bottom: 13.5px;
 }
 
 .amp-small-label {
   display: block;
-  font-size: 19px;
+  font-size: 14.25px;
   color: var(--amp-muted);
-  margin-bottom: 6px;
+  margin-bottom: 4.5px;
 }
 
 .amp-support-panel strong {
-  font-size: 22px;
+  font-size: 16.5px;
 }
 
 .amp-horizon-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 5.25px;
 }
 
 .amp-horizon {
-  padding: 7px 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  padding: 5.25px 9px;
+  border: 0.75px solid #e2e8f0;
+  border-radius: 4.5px;
   color: #94a3b8;
   background: #f1f5f9;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -117,7 +117,7 @@
 
 .amp-support-message {
   width: 100%;
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.6;
   color: #64748b;
   margin: 0;
@@ -127,30 +127,30 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--amp-border);
-  border-radius: 10px;
+  gap: 9px;
+  padding: 12px;
+  border: 0.75px solid var(--amp-border);
+  border-radius: 7.5px;
   background: #f8faf9;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .amp-date-field {
   flex: 1;
-  min-width: 200px;
+  min-width: 150px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 20px;
+  gap: 5.25px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .amp-date-field input {
   width: 100%;
-  min-height: 42px;
-  padding: 10px 12px;
-  border: 1px solid #cbd5d1;
-  border-radius: 7px;
+  min-height: 31.5px;
+  padding: 7.5px 9px;
+  border: 0.75px solid #cbd5d1;
+  border-radius: 5.25px;
   background: white;
   color: #1f2937;
   font: inherit;
@@ -158,17 +158,17 @@
 
 .amp-date-field small {
   font-weight: 400;
-  font-size: 19px;
+  font-size: 14.25px;
   color: var(--amp-muted);
 }
 
 .amp-primary-button,
 .amp-secondary-button {
-  min-height: 42px;
-  margin-top: 21px;
-  padding: 10px 18px;
-  border-radius: 7px;
-  font-size: 20px;
+  min-height: 31.5px;
+  margin-top: 15.75px;
+  padding: 7.5px 13.5px;
+  border-radius: 5.25px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s;
@@ -176,7 +176,7 @@
 
 .amp-primary-button {
   background: #166534;
-  border: 1px solid #166534;
+  border: 0.75px solid #166534;
   color: #ffffff;
 }
 
@@ -191,7 +191,7 @@
 
 .amp-secondary-button {
   background: #ffffff;
-  border: 1px solid #cbd5d1;
+  border: 0.75px solid #cbd5d1;
   color: #334155;
 }
 
@@ -202,23 +202,23 @@
 .amp-reference-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  border: 1px solid #bbf7d0;
+  gap: 13.5px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  border: 0.75px solid #bbf7d0;
   background: #f0fdf4;
 }
 
 .amp-reference-panel span {
   display: block;
-  font-size: 19px;
+  font-size: 14.25px;
   color: #64748b;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .amp-reference-panel strong {
-  font-size: 27px;
+  font-size: 20.25px;
   color: #166534;
   overflow-wrap: anywhere;
 }
@@ -226,17 +226,17 @@
 .amp-forecast-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .amp-forecast-card {
-  padding: 20px;
-  border: 1px solid var(--amp-border);
-  border-top: 4px solid #15803d;
-  border-radius: 12px;
+  padding: 15px;
+  border: 0.75px solid var(--amp-border);
+  border-top: 3px solid #15803d;
+  border-radius: 9px;
   background: #ffffff;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+  box-shadow: 0 2.25px 9px rgba(0, 0, 0, 0.035);
   min-width: 0;
 }
 
@@ -245,20 +245,20 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 6px;
+  margin-bottom: 13.5px;
 }
 
 .amp-card-heading h4 {
-  font-size: 24px;
+  font-size: 18px;
   margin: 0;
 }
 
 .amp-status {
-  font-size: 18px;
+  font-size: 13.5px;
   font-weight: 700;
-  border-radius: 20px;
-  padding: 5px 9px;
+  border-radius: 15px;
+  padding: 3.75px 6.75px;
   background: #e2e8f0;
   color: #64748b;
 }
@@ -269,17 +269,17 @@
 }
 
 .amp-predicted-price {
-  font-size: clamp(32px, calc(2.8vw + 7px), 42px);
+  font-size: clamp(24px, calc(2.8vw + 5.25px), 31.5px);
   font-weight: 800;
   color: #14532d;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   overflow-wrap: anywhere;
 }
 
 .amp-direction {
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .amp-increasing {
@@ -296,23 +296,23 @@
 
 .amp-target-date {
   color: var(--amp-muted);
-  font-size: 19px;
-  margin-bottom: 18px;
+  font-size: 14.25px;
+  margin-bottom: 13.5px;
 }
 
 .amp-card-details {
-  border-top: 1px solid #e5e7eb;
-  padding-top: 8px;
+  border-top: 0.75px solid #e5e7eb;
+  padding-top: 6px;
 }
 
 .amp-card-details > div {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid #f1f5f9;
-  font-size: 19px;
+  gap: 7.5px;
+  padding: 6.75px 0;
+  border-bottom: 0.75px solid #f1f5f9;
+  font-size: 14.25px;
 }
 
 .amp-card-details span {
@@ -330,70 +330,70 @@
 }
 
 .amp-unavailable-value {
-  font-size: 42px;
+  font-size: 31.5px;
   color: #94a3b8;
 }
 
 .amp-unavailable p {
   color: #64748b;
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
 .amp-chart-panel,
 .amp-evaluation-panel {
-  padding: 20px;
-  border: 1px solid var(--amp-border);
-  border-radius: 12px;
-  margin-bottom: 20px;
+  padding: 15px;
+  border: 0.75px solid var(--amp-border);
+  border-radius: 9px;
+  margin-bottom: 15px;
   min-width: 0;
 }
 
 .amp-chart-panel h4,
 .amp-evaluation-panel h4 {
-  font-size: 24px;
+  font-size: 18px;
   color: #173c29;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .amp-chart-panel p,
 .amp-chart-panel small {
-  font-size: 19px;
+  font-size: 14.25px;
   color: var(--amp-muted);
   line-height: 1.6;
 }
 
 .amp-chart {
   width: 100%;
-  height: 320px;
+  height: 240px;
   min-width: 0;
-  margin: 20px 0;
+  margin: 15px 0;
 }
 
 .amp-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .amp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 20px;
-  min-width: 800px;
+  font-size: 15px;
+  min-width: 600px;
 }
 
 .amp-table th {
   background: #ecfdf5;
   color: #166534;
-  padding: 13px 10px;
+  padding: 9.75px 7.5px;
   text-align: left;
   white-space: nowrap;
 }
 
 .amp-table td {
-  padding: 14px 10px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 10.5px 7.5px;
+  border-bottom: 0.75px solid #e5e7eb;
   color: #334155;
 }
 
@@ -402,38 +402,38 @@
 }
 
 .amp-evaluation-note {
-  font-size: 19px;
+  font-size: 14.25px;
   color: var(--amp-muted);
   line-height: 1.7;
   margin-bottom: 0;
 }
 
 .amp-warning-panel {
-  padding: 18px;
-  border: 1px solid #facc15;
+  padding: 13.5px;
+  border: 0.75px solid #facc15;
   background: #fffbeb;
-  border-radius: 10px;
+  border-radius: 7.5px;
   color: #854d0e;
 }
 
 .amp-warning-panel h4 {
-  margin: 0 0 10px;
-  font-size: 21px;
+  margin: 0 0 7.5px;
+  font-size: 15.75px;
 }
 
 .amp-warning-panel ul {
-  padding-left: 18px;
+  padding-left: 13.5px;
   margin: 0;
 }
 
 .amp-warning-panel li {
-  font-size: 19px;
+  font-size: 14.25px;
   line-height: 1.8;
 }
 
 .amp-warning-panel details {
-  margin-top: 12px;
-  font-size: 20px;
+  margin-top: 9px;
+  font-size: 15px;
 }
 
 .amp-warning-panel summary {
@@ -442,59 +442,59 @@
 }
 
 .amp-warning-panel details ul {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .amp-footer {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid #e5e7eb;
+  margin-top: 13.5px;
+  padding-top: 10.5px;
+  border-top: 0.75px solid #e5e7eb;
   color: var(--amp-muted);
-  font-size: 19px;
+  font-size: 14.25px;
 }
 
 .amp-empty {
-  padding: 38px 20px;
-  border: 1px dashed #cbd5d1;
+  padding: 28.5px 15px;
+  border: 0.75px dashed #cbd5d1;
   background: #f8faf9;
-  border-radius: 10px;
+  border-radius: 7.5px;
   text-align: center;
   color: #64748b;
 }
 
 .amp-empty strong {
   color: #334155;
-  font-size: 22px;
+  font-size: 16.5px;
 }
 
 .amp-empty p {
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.6;
   margin-bottom: 0;
 }
 
 .amp-notice,
 .amp-error {
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 18px;
-  font-size: 21px;
+  padding: 11.25px;
+  border-radius: 6px;
+  margin-bottom: 13.5px;
+  font-size: 15.75px;
   line-height: 1.6;
 }
 
 .amp-notice {
   background: #f0f9ff;
-  border: 1px solid #bae6fd;
+  border: 0.75px solid #bae6fd;
   color: #0369a1;
 }
 
 .amp-error {
   background: #fef2f2;
-  border: 1px solid #fecaca;
+  border: 0.75px solid #fecaca;
   color: #b91c1c;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 825px) {
   .amp-forecast-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -504,9 +504,9 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
   .amp-section {
-    padding: 16px;
+    padding: 12px;
   }
 
   .amp-section-header {
@@ -514,7 +514,7 @@
   }
 
   .amp-section-header h3 {
-    font-size: 28px;
+    font-size: 21px;
   }
 
   .amp-forecast-grid {
@@ -522,12 +522,12 @@
   }
 
   .amp-reference-panel {
-    padding: 14px;
-    gap: 14px;
+    padding: 10.5px;
+    gap: 10.5px;
   }
 
   .amp-reference-panel strong {
-    font-size: 24px;
+    font-size: 18px;
   }
 
   .amp-controls {
@@ -547,10 +547,10 @@
 
   .amp-chart-panel,
   .amp-evaluation-panel {
-    padding: 12px;
+    padding: 9px;
   }
 
   .amp-chart {
-    height: 260px;
+    height: 195px;
   }
 }

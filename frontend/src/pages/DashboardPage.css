@@ -1,6 +1,6 @@
 .smart-dashboard {
   display: grid;
-  gap: 25px;
+  gap: 18.75px;
 }
 
 .smart-dashboard > .page-header {
@@ -10,23 +10,23 @@
 .sd-date {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 13px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
+  gap: 6px;
+  padding: 7.5px 9.75px;
+  border: 0.75px solid var(--border);
+  border-radius: 8.25px;
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .sd-hero {
   position: relative;
   display: flex;
-  min-height: 285px;
+  min-height: 213.75px;
   align-items: center;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 16.5px;
   background: #193f32;
   color: #fff;
   box-shadow: var(--agri-shadow);
@@ -35,17 +35,17 @@
 .sd-hero-content {
   position: relative;
   z-index: 1;
-  width: min(58%, 680px);
-  padding: 36px clamp(26px, 4vw, 56px);
+  width: min(58%, 510px);
+  padding: 27px clamp(19.5px, 4vw, 42px);
 }
 
 .sd-hero-tag {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin: 0 0 16px;
+  gap: 5.25px;
+  margin: 0 0 12px;
   color: #d3e6cf;
-  font-size: 18px;
+  font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -54,22 +54,22 @@
   margin: 0;
   color: #fff;
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: clamp(42px, calc(4.4vw + 7px), 60px);
+  font-size: clamp(31.5px, calc(4.4vw + 5.25px), 45px);
   font-weight: 750;
   letter-spacing: -0.05em;
   line-height: 1.08;
 }
 
 .sd-hero-content > p:not(.sd-hero-tag) {
-  max-width: 470px;
-  margin: 13px 0 21px;
+  max-width: 352.5px;
+  margin: 9.75px 0 15.75px;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.65;
 }
 
 .sd-hero-button {
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 0.75px solid rgba(255, 255, 255, 0.38);
   background: #fff;
   color: #183d2f;
   box-shadow: none;
@@ -90,15 +90,15 @@
 .sd-overview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 11.25px;
 }
 
 .sd-stat {
   display: flex;
-  min-height: 100px;
+  min-height: 75px;
   align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
+  gap: 10.5px;
+  padding: 13.5px 15px;
 }
 
 .sd-stat-icon,
@@ -108,153 +108,153 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 13px;
+  border-radius: 9.75px;
   background: var(--agri-sage);
   color: var(--agri-forest);
 }
 
 .sd-stat-icon {
-  width: 43px;
-  height: 43px;
+  width: 32.25px;
+  height: 32.25px;
 }
 
 .sd-stat div {
   display: grid;
-  gap: 5px;
+  gap: 3.75px;
   min-width: 0;
 }
 
 .sd-stat div > span {
   color: var(--text-secondary);
-  font-size: 19px;
+  font-size: 14.25px;
   font-weight: 600;
 }
 
 .sd-stat strong {
   color: var(--text);
-  font-size: clamp(26px, calc(2.2vw + 7px), 30px);
+  font-size: clamp(19.5px, calc(2.2vw + 5.25px), 22.5px);
   font-weight: 750;
   letter-spacing: -0.025em;
 }
 
 .sd-metric-error {
   color: var(--agri-danger);
-  font-size: 18px;
+  font-size: 13.5px;
   line-height: 1.4;
 }
 
 .sd-section-heading {
-  margin-bottom: 14px;
+  margin-bottom: 10.5px;
 }
 
 .sd-section-heading h2 {
   margin: 0;
   color: var(--text);
   font-family: Manrope, "DM Sans", sans-serif;
-  font-size: 30px;
+  font-size: 22.5px;
   font-weight: 750;
   letter-spacing: -0.035em;
 }
 
 .sd-section-heading p:not(.page-eyebrow) {
-  margin: 6px 0 0;
+  margin: 4.5px 0 0;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 15px;
 }
 
 .sd-service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 11.25px;
 }
 
 .sd-service-card {
   display: flex;
-  min-height: 170px;
+  min-height: 127.5px;
   align-items: flex-start;
-  gap: 15px;
-  padding: 20px;
-  border: 1px solid var(--border);
+  gap: 11.25px;
+  padding: 15px;
+  border: 0.75px solid var(--border);
   border-radius: var(--agri-radius);
   background: var(--surface);
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 5px 18px rgba(26, 54, 38, 0.035);
+  box-shadow: 0 3.75px 13.5px rgba(26, 54, 38, 0.035);
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .sd-service-card:hover {
   border-color: var(--agri-sage-strong);
   box-shadow: var(--agri-shadow);
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
 }
 
 .sd-service-icon {
-  width: 44px;
-  height: 44px;
+  width: 33px;
+  height: 33px;
 }
 
 .sd-service-content {
   display: grid;
   align-content: start;
-  gap: 9px;
+  gap: 6.75px;
 }
 
 .sd-service-content > strong {
   color: var(--text);
-  font-size: 22px;
+  font-size: 16.5px;
   font-weight: 750;
 }
 
 .sd-service-content > span:not(.sd-explore) {
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .sd-explore {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 4px;
+  gap: 3.75px;
+  margin-top: 3px;
   color: var(--agri-forest);
-  font-size: 19px;
+  font-size: 14.25px;
   font-weight: 750;
 }
 
 .sd-weather {
   display: grid;
-  grid-template-columns: minmax(220px, 1.15fr) minmax(250px, 1fr) auto;
+  grid-template-columns: minmax(165px, 1.15fr) minmax(187.5px, 1fr) auto;
   align-items: center;
-  gap: 22px;
-  padding: 19px 22px;
+  gap: 16.5px;
+  padding: 14.25px 16.5px;
 }
 
 .sd-weather-main {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 13px;
+  gap: 9.75px;
 }
 
 .sd-weather-icon {
-  width: 46px;
-  height: 46px;
+  width: 34.5px;
+  height: 34.5px;
 }
 
 .sd-weather-main h2 {
   margin: 0;
   color: var(--text);
-  font-size: 22px;
+  font-size: 16.5px;
   font-weight: 750;
 }
 
 .sd-weather-main p {
   overflow: hidden;
-  margin: 5px 0 0;
+  margin: 3.75px 0 0;
   color: var(--text-secondary);
-  font-size: 19px;
+  font-size: 14.25px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -262,7 +262,7 @@
 .sd-temperature {
   margin-left: auto;
   color: var(--text);
-  font-size: 35px;
+  font-size: 26.25px;
   font-weight: 750;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -271,16 +271,16 @@
 .sd-weather-details {
   display: flex;
   justify-content: center;
-  gap: 26px;
+  gap: 19.5px;
 }
 
 .sd-weather-details > div {
   display: grid;
-  grid-template-columns: 17px auto;
+  grid-template-columns: 12.75px auto;
   align-items: center;
-  gap: 3px 7px;
+  gap: 2.25px 5.25px;
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: 13.5px;
 }
 
 .sd-weather-details svg {
@@ -290,67 +290,67 @@
 
 .sd-weather-details strong {
   color: var(--text);
-  font-size: 20px;
+  font-size: 15px;
 }
 
 .sd-weather-action {
   display: grid;
   justify-items: end;
-  gap: 7px;
+  gap: 5.25px;
 }
 
 .sd-weather-error {
-  max-width: 200px;
+  max-width: 150px;
   color: var(--agri-danger);
-  font-size: 18px;
+  font-size: 13.5px;
   text-align: right;
 }
 
 #root .smart-dashboard > .page-header h1 {
-  font-size: clamp(36px, calc(3.3vw + 7px), 44px);
+  font-size: clamp(27px, calc(3.3vw + 5.25px), 33px);
 }
 
 #root .smart-dashboard .sd-hero h2 {
-  font-size: clamp(42px, calc(4.4vw + 7px), 60px);
+  font-size: clamp(31.5px, calc(4.4vw + 5.25px), 45px);
 }
 
 #root .smart-dashboard .sd-section-heading h2 {
-  font-size: 30px;
+  font-size: 22.5px;
 }
 
 #root .smart-dashboard .sd-weather-main h2 {
-  font-size: 22px;
+  font-size: 16.5px;
 }
 
 #root .smart-dashboard .sd-hero-content > p:not(.sd-hero-tag) {
-  font-size: 21px;
+  font-size: 15.75px;
 }
 
 #root .smart-dashboard .sd-section-heading p:not(.page-eyebrow) {
-  font-size: 20px;
+  font-size: 15px;
 }
 
 #root .smart-dashboard .sd-service-content > strong {
-  font-size: 22px;
+  font-size: 16.5px;
 }
 
 #root .smart-dashboard .sd-service-content > span:not(.sd-explore) {
-  font-size: 20px;
+  font-size: 15px;
 }
 
 #root .smart-dashboard .sd-weather-main p {
-  font-size: 19px;
+  font-size: 14.25px;
 }
 
 #root .smart-dashboard .sd-stat div > span {
-  font-size: 19px;
+  font-size: 14.25px;
 }
 
 #root .smart-dashboard .ui-button {
-  font-size: 21px;
+  font-size: 15.75px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 787.5px) {
   .sd-weather {
     grid-template-columns: 1fr auto;
   }
@@ -366,7 +366,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 570px) {
   .sd-hero-content {
     width: 72%;
   }
@@ -382,7 +382,7 @@
   }
 
   .sd-stat {
-    min-height: 80px;
+    min-height: 60px;
   }
 
   .sd-service-card {
@@ -390,15 +390,15 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 390px) {
   .sd-hero {
-    min-height: 280px;
+    min-height: 210px;
     align-items: flex-end;
   }
 
   .sd-hero-content {
     width: 100%;
-    padding: 25px 20px;
+    padding: 18.75px 15px;
   }
 
   .sd-hero-image {
@@ -411,8 +411,8 @@
 
   .sd-weather {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 17px;
+    gap: 12px;
+    padding: 12.75px;
   }
 
   .sd-weather-details,

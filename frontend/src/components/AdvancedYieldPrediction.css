@@ -13,7 +13,7 @@
 
   width: 100%;
   min-width: 0;
-  font-size: 22px;
+  font-size: 16.5px;
   color: var(--ay-text);
 }
 
@@ -31,7 +31,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
-  gap: 24px;
+  gap: 18px;
   width: 100%;
   background: transparent;
   padding: 0;
@@ -45,12 +45,12 @@
 
 .advanced-yield-container .yield-form-panel {
   background: #ffffff;
-  border: 1px solid var(--ay-border);
-  border-radius: 16px;
-  padding: 24px;
+  border: 0.75px solid var(--ay-border);
+  border-radius: 12px;
+  padding: 18px;
   min-width: 0;
   height: auto;
-  box-shadow: 0 4px 16px rgba(22, 101, 52, 0.04);
+  box-shadow: 0 3px 12px rgba(22, 101, 52, 0.04);
 }
 
 .advanced-yield-container .yield-form-content {
@@ -59,23 +59,23 @@
 }
 
 .advanced-yield-container .yield-form-content h3 {
-  font-size: 30px;
+  font-size: 22.5px;
   font-weight: 700;
   color: var(--ay-green);
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .advanced-yield-container .yield-form-content > p {
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.7;
   color: var(--ay-muted);
-  margin: 0 0 24px;
+  margin: 0 0 18px;
 }
 
 .advanced-yield-container .yield-details-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 13.5px;
 }
 
 /* =========================================
@@ -85,8 +85,8 @@
 .advanced-yield-container .yield-input-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 21px;
+  gap: 6px;
+  font-size: 15.75px;
   font-weight: 600;
   color: #334155;
   padding: 0;
@@ -98,13 +98,13 @@
 .advanced-yield-container .yield-input-field input,
 .advanced-yield-container .yield-input-field select {
   width: 100%;
-  min-height: 46px;
-  padding: 11px 14px;
-  border: 1px solid #d5dfd8;
-  border-radius: 9px;
+  min-height: 34.5px;
+  padding: 8.25px 10.5px;
+  border: 0.75px solid #d5dfd8;
+  border-radius: 6.75px;
   background: #ffffff;
   color: #1e293b;
-  font-size: 22px;
+  font-size: 16.5px;
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -113,7 +113,7 @@
 .advanced-yield-container .yield-input-field input:focus,
 .advanced-yield-container .yield-input-field select:focus {
   border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+  box-shadow: 0 0 0 2.25px rgba(22, 163, 74, 0.12);
 }
 
 .advanced-yield-container .yield-input-field input[readonly] {
@@ -129,7 +129,7 @@
 }
 
 .advanced-yield-container small {
-  font-size: 19px;
+  font-size: 14.25px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--ay-muted);
@@ -146,13 +146,13 @@
   visibility: visible;
   opacity: 1;
   width: 100%;
-  min-height: 42px;
-  padding: 10px 16px;
-  border: 1px solid #86c99a;
-  border-radius: 9px;
+  min-height: 31.5px;
+  padding: 7.5px 12px;
+  border: 0.75px solid #86c99a;
+  border-radius: 6.75px;
   background: #f0fdf4;
   color: #166534;
-  font-size: 21px;
+  font-size: 15.75px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
@@ -170,20 +170,20 @@
 .advanced-yield-container .yield-location-note {
   background: #f0fdf4;
   color: #166534;
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 20px;
+  border-radius: 6px;
+  padding: 7.5px 9px;
+  font-size: 15px;
   margin: 0;
 }
 
 .advanced-yield-container .yield-location-error,
 .advanced-yield-container .form-error {
   background: #fef2f2;
-  border: 1px solid #fecaca;
+  border: 0.75px solid #fecaca;
   color: #b91c1c;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 21px;
+  border-radius: 6px;
+  padding: 9px;
+  font-size: 15.75px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -194,22 +194,22 @@
 
 .advanced-yield-container .yield-prediction-button {
   width: 100%;
-  min-height: 48px;
-  padding: 14px 20px;
+  min-height: 36px;
+  padding: 10.5px 15px;
   border: none;
-  border-radius: 10px;
+  border-radius: 7.5px;
   background: linear-gradient(135deg, #15803d, #166534);
   color: #ffffff;
-  font-size: 22px;
+  font-size: 16.5px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.18);
+  box-shadow: 0 3px 9px rgba(21, 128, 61, 0.18);
 }
 
 .advanced-yield-container .yield-prediction-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.25);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4.5px 13.5px rgba(21, 128, 61, 0.25);
 }
 
 .advanced-yield-container .yield-prediction-button:disabled {
@@ -226,35 +226,35 @@
   width: 100%;
   min-width: 0;
   height: auto;
-  padding: 24px;
-  border: 1px solid #cce5d3;
-  border-radius: 16px;
+  padding: 18px;
+  border: 0.75px solid #cce5d3;
+  border-radius: 12px;
   background: linear-gradient(145deg, #f0fdf4, #ffffff);
-  box-shadow: 0 4px 16px rgba(22, 101, 52, 0.05);
+  box-shadow: 0 3px 12px rgba(22, 101, 52, 0.05);
 }
 
 .advanced-yield-container .yield-result-header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 10.5px;
+  margin-bottom: 18px;
 }
 
 .advanced-yield-container .yield-result-plant {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 39px;
+  height: 39px;
   flex-shrink: 0;
   background: #dcfce7;
-  border-radius: 14px;
-  font-size: 37px;
+  border-radius: 10.5px;
+  font-size: 27.75px;
 }
 
 .advanced-yield-container .yield-result-header h3 {
-  margin: 0 0 5px;
-  font-size: 26px;
+  margin: 0 0 3.75px;
+  font-size: 19.5px;
   font-weight: 700;
   color: #166534;
 }
@@ -262,7 +262,7 @@
 .advanced-yield-container .yield-result-header p {
   margin: 0;
   color: var(--ay-muted);
-  font-size: 20px;
+  font-size: 15px;
 }
 
 /* =========================================
@@ -270,28 +270,28 @@
 ========================================= */
 
 .advanced-yield-container .yield-result-value {
-  font-size: clamp(40px, calc(4.4vw + 7px), 55px);
+  font-size: clamp(30px, calc(4.4vw + 5.25px), 41.25px);
   font-weight: 800;
   line-height: 1.2;
   text-align: center;
   color: #166534;
-  letter-spacing: -1px;
-  margin: 24px 0 10px;
+  letter-spacing: -0.75px;
+  margin: 18px 0 7.5px;
   overflow-wrap: anywhere;
 }
 
 .advanced-yield-container .yield-unit {
-  font-size: 29px;
+  font-size: 21.75px;
   font-weight: 600;
   color: #15803d;
 }
 
 .advanced-yield-container .yield-result-explanation {
   text-align: center;
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.7;
   color: #64748b;
-  margin: 0 0 24px;
+  margin: 0 0 18px;
 }
 
 /* =========================================
@@ -301,36 +301,36 @@
 .advanced-yield-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 9px;
+  margin-bottom: 18px;
 }
 
 .advanced-yield-metric {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
-  min-height: 100px;
-  padding: 16px;
+  gap: 7.5px;
+  min-height: 75px;
+  padding: 12px;
   background: #ffffff;
-  border: 1px solid #dce8df;
-  border-radius: 12px;
+  border: 0.75px solid #dce8df;
+  border-radius: 9px;
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .advanced-yield-metric:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(22, 101, 52, 0.08);
+  transform: translateY(-1.5px);
+  box-shadow: 0 3.75px 10.5px rgba(22, 101, 52, 0.08);
 }
 
 .advanced-yield-metric span {
-  font-size: 20px;
+  font-size: 15px;
   color: #64748b;
   font-weight: 500;
 }
 
 .advanced-yield-metric strong {
-  font-size: 30px;
+  font-size: 22.5px;
   font-weight: 700;
   color: #166534;
   overflow-wrap: anywhere;
@@ -343,18 +343,18 @@
 .advanced-yield-details,
 .advanced-yield-reliability {
   background: #ffffff;
-  border: 1px solid #dce8df;
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 18px;
+  border: 0.75px solid #dce8df;
+  border-radius: 9px;
+  padding: 13.5px;
+  margin-bottom: 13.5px;
 }
 
 .advanced-yield-details h4,
 .advanced-yield-reliability h4 {
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   color: #166534;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .advanced-yield-details dl,
@@ -368,34 +368,34 @@
 
 .advanced-yield-details dt,
 .advanced-yield-reliability dt {
-  font-size: 20px;
+  font-size: 15px;
   color: #64748b;
-  padding: 11px 0;
-  border-bottom: 1px solid #edf2ee;
+  padding: 8.25px 0;
+  border-bottom: 0.75px solid #edf2ee;
 }
 
 .advanced-yield-details dd,
 .advanced-yield-reliability dd {
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
   text-align: right;
   color: #1e293b;
   margin: 0;
-  padding: 11px 0 11px 8px;
-  border-bottom: 1px solid #edf2ee;
+  padding: 8.25px 0 8.25px 6px;
+  border-bottom: 0.75px solid #edf2ee;
   overflow-wrap: anywhere;
 }
 
 .advanced-yield-support {
   display: inline-block;
-  padding: 7px 12px;
+  padding: 5.25px 9px;
   background: #f0fdf4;
-  border: 1px solid #bbdfc5;
-  border-radius: 7px;
+  border: 0.75px solid #bbdfc5;
+  border-radius: 5.25px;
   color: #166534;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
-  margin: 0 0 12px;
+  margin: 0 0 9px;
 }
 
 /* =========================================
@@ -404,29 +404,29 @@
 
 .advanced-yield-warnings {
   background: #fffbeb;
-  border: 1px solid #fde68a;
-  border-left: 4px solid #d97706;
-  border-radius: 10px;
-  padding: 16px;
+  border: 0.75px solid #fde68a;
+  border-left: 3px solid #d97706;
+  border-radius: 7.5px;
+  padding: 12px;
 }
 
 .advanced-yield-warnings h4 {
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   color: #92400e;
-  font-size: 22px;
+  font-size: 16.5px;
   font-weight: 700;
 }
 
 .advanced-yield-warnings ul {
-  padding-left: 18px;
+  padding-left: 13.5px;
   margin: 0;
 }
 
 .advanced-yield-warnings li {
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.7;
   color: #854d0e;
-  margin-bottom: 6px;
+  margin-bottom: 4.5px;
 }
 
 /* =========================================
@@ -439,24 +439,24 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: 320px;
-  padding: 30px 20px;
+  min-height: 240px;
+  padding: 22.5px 15px;
 }
 
 .advanced-yield-container .yield-result-empty > span {
-  font-size: 66px;
-  margin-bottom: 18px;
+  font-size: 49.5px;
+  margin-bottom: 13.5px;
 }
 
 .advanced-yield-container .yield-result-empty h3 {
-  font-size: 27px;
+  font-size: 20.25px;
   color: #166534;
-  margin: 0 0 12px;
+  margin: 0 0 9px;
 }
 
 .advanced-yield-container .yield-result-empty p {
-  max-width: 300px;
-  font-size: 21px;
+  max-width: 225px;
+  font-size: 15.75px;
   line-height: 1.7;
   color: #64748b;
 }
@@ -468,28 +468,28 @@
 .advanced-market-preview {
   width: 100%;
   min-width: 0;
-  margin-top: 24px;
-  padding: 24px;
+  margin-top: 18px;
+  padding: 18px;
   background: #ffffff;
-  border: 1px solid #dce8df;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(22, 101, 52, 0.04);
+  border: 0.75px solid #dce8df;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(22, 101, 52, 0.04);
 }
 
 .advanced-market-heading {
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .advanced-market-heading h3 {
-  font-size: 28px;
+  font-size: 21px;
   font-weight: 700;
   color: #166534;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .advanced-market-heading p {
   color: #64748b;
-  font-size: 21px;
+  font-size: 15.75px;
   line-height: 1.7;
   margin: 0;
 }
@@ -497,16 +497,16 @@
 .advanced-market-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #dce8df;
-  border-radius: 10px;
+  border: 0.75px solid #dce8df;
+  border-radius: 7.5px;
 }
 
 .advanced-market-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 420px;
   border-collapse: collapse;
   text-align: left;
-  font-size: 21px;
+  font-size: 15.75px;
 }
 
 .advanced-market-table thead {
@@ -515,15 +515,15 @@
 }
 
 .advanced-market-table th {
-  padding: 15px 16px;
+  padding: 11.25px 12px;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 15px;
   white-space: nowrap;
 }
 
 .advanced-market-table td {
-  padding: 16px;
-  border-bottom: 1px solid #e7eee9;
+  padding: 12px;
+  border-bottom: 0.75px solid #e7eee9;
   color: #334155;
 }
 
@@ -554,59 +554,59 @@
    RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 825px) {
   .advanced-yield-container .yield-prediction-card {
-    gap: 16px;
+    gap: 12px;
   }
 
   .advanced-yield-container .yield-form-panel,
   .advanced-yield-container .yield-result-card {
-    padding: 18px;
+    padding: 13.5px;
   }
 
   .advanced-yield-metric strong {
-    font-size: 27px;
+    font-size: 20.25px;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 675px) {
   .advanced-yield-container .yield-prediction-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 360px) {
   .advanced-yield-container .yield-form-panel,
   .advanced-yield-container .yield-result-card,
   .advanced-market-preview {
-    padding: 15px;
-    border-radius: 12px;
+    padding: 11.25px;
+    border-radius: 9px;
   }
 
   .advanced-yield-metrics {
-    gap: 8px;
+    gap: 6px;
   }
 
   .advanced-yield-metric {
-    padding: 12px;
-    min-height: 85px;
+    padding: 9px;
+    min-height: 63.75px;
   }
 
   .advanced-yield-metric strong {
-    font-size: 25px;
+    font-size: 18.75px;
   }
 
   .advanced-yield-details,
   .advanced-yield-reliability {
-    padding: 12px;
+    padding: 9px;
   }
 
   .advanced-yield-container .yield-result-value {
-    font-size: 42px;
+    font-size: 31.5px;
   }
 
   .advanced-yield-container .yield-result-header h3 {
-    font-size: 24px;
+    font-size: 18px;
   }
 }
 

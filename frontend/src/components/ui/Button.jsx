@@ -13,7 +13,7 @@ function Button({
       {...props}
     >
       {children}
-      {Icon && <Icon aria-hidden="true" size={17} strokeWidth={1.8} />}
+      {Icon && <Icon aria-hidden="true" size={12.75} strokeWidth={1.8} />}
     </button>
   );
 }

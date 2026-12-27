@@ -1,10 +1,10 @@
 .farm-profiles-section {
-  margin-bottom: 24px;
-  padding: 24px;
-  border: 1px solid #e3ebe3;
-  border-radius: 18px;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 0.75px solid #e3ebe3;
+  border-radius: 13.5px;
   background: #fff;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
 }
 
 .farm-profiles-heading h3,
@@ -22,47 +22,47 @@
 }
 
 .farm-profiles-heading > div > p:last-child {
-  margin: 6px 0 18px;
+  margin: 4.5px 0 13.5px;
 }
 
 .farm-profiles-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 1.1fr);
-  gap: 20px;
+  grid-template-columns: minmax(195px, 0.9fr) minmax(210px, 1.1fr);
+  gap: 15px;
 }
 
 .farm-profile-form,
 .farm-profile-list {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: 7.5px;
 }
 
 .farm-profile-form {
-  padding: 18px;
-  border-radius: 14px;
+  padding: 13.5px;
+  border-radius: 10.5px;
   background: #f6faf5;
 }
 
 .farm-profile-hint {
-  margin: 0 0 6px;
-  font-size: calc(0.99rem + 7px);
+  margin: 0 0 4.5px;
+  font-size: calc(0.99rem + 5.25px);
   line-height: 1.45;
 }
 
 .farm-profile-form label {
   color: #34483a;
-  font-size: calc(0.99rem + 7px);
+  font-size: calc(0.99rem + 5.25px);
   font-weight: 650;
 }
 
 .farm-profile-form input,
 .farm-profile-form select {
   width: 100%;
-  min-height: 42px;
-  padding: 9px 11px;
-  border: 1px solid #d6e0d6;
-  border-radius: 9px;
+  min-height: 31.5px;
+  padding: 6.75px 8.25px;
+  border: 0.75px solid #d6e0d6;
+  border-radius: 6.75px;
   background: #fff;
   color: #17251b;
   font: inherit;
@@ -71,23 +71,23 @@
 .farm-profile-form input:focus,
 .farm-profile-form select:focus {
   border-color: #3a9653;
-  outline: 3px solid rgba(58, 150, 83, 0.14);
+  outline: 2.25px solid rgba(58, 150, 83, 0.14);
 }
 
 .farm-profile-form-actions,
 .farm-profile-card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 6px;
+  margin-top: 4.5px;
 }
 
 .farm-profile-form-actions button,
 .farm-profile-card-actions button {
-  min-height: 38px;
-  padding: 8px 13px;
+  min-height: 28.5px;
+  padding: 6px 9.75px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 6.75px;
   background: #217a3d;
   color: #fff;
   cursor: pointer;
@@ -114,21 +114,21 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid #e3ebe3;
-  border-radius: 12px;
+  gap: 9px;
+  padding: 12px;
+  border: 0.75px solid #e3ebe3;
+  border-radius: 9px;
 }
 
 .farm-profile-card h5 {
-  margin: 0 0 6px;
+  margin: 0 0 4.5px;
   color: #17251b;
-  font-size: calc(1.1rem + 7px);
+  font-size: calc(1.1rem + 5.25px);
 }
 
 .farm-profile-card p {
-  margin: 3px 0;
-  font-size: calc(0.99rem + 7px);
+  margin: 2.25px 0;
+  font-size: calc(0.99rem + 5.25px);
 }
 
 .farm-profile-card-actions {
@@ -136,8 +136,8 @@
 }
 
 .farm-profile-card-actions button {
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 25.5px;
+  padding: 4.5px 7.5px;
   background: #edf5ed;
   color: #245c34;
 }
@@ -150,7 +150,7 @@
   color: #217a3d;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 570px) {
   .farm-profiles-layout {
     grid-template-columns: 1fr;
   }

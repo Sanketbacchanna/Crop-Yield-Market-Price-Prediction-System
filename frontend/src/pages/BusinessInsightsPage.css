@@ -1,6 +1,6 @@
 .business-insights {
   display: grid;
-  gap: 20px;
+  gap: 15px;
 }
 
 .business-insights .section-heading {
@@ -9,13 +9,13 @@
 
 .business-panel {
   display: grid;
-  gap: 16px;
-  margin-bottom: 20px;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 18px;
+  border: 0.75px solid var(--border);
+  border-radius: 13.5px;
   background: var(--surface);
-  box-shadow: 0 4px 14px rgba(31, 41, 35, 0.05);
+  box-shadow: 0 3px 10.5px rgba(31, 41, 35, 0.05);
 }
 
 .business-panel-heading,
@@ -24,7 +24,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10.5px;
 }
 
 .business-filter-row {
@@ -32,58 +32,58 @@
 }
 
 .business-panel-heading h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4.5px;
   font-family: "Manrope", sans-serif;
-  font-size: 30px;
+  font-size: 22.5px;
 }
 
 .business-panel-heading p:not(.section-eyebrow) {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 22px;
+  font-size: 16.5px;
 }
 
 .business-select {
   display: grid;
-  gap: 7px;
-  min-width: 135px;
-  flex: 1 1 140px;
+  gap: 5.25px;
+  min-width: 101.25px;
+  flex: 1 1 105px;
   color: var(--text-secondary);
-  font-size: 21px;
+  font-size: 15.75px;
   font-weight: 700;
 }
 
 .business-select select {
-  min-height: 42px;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  min-height: 31.5px;
+  padding: 6px 9px;
+  border: 0.75px solid var(--border);
+  border-radius: 7.5px;
   background: #fff;
   color: var(--text);
 }
 
 .business-chart {
   width: 100%;
-  min-width: 540px;
+  min-width: 405px;
   overflow: visible;
 }
 
 .insights-chart-scroll {
   overflow-x: auto;
-  border-radius: 12px;
+  border-radius: 9px;
   background: #fbfdfb;
 }
 
 .insights-chart {
   display: block;
   width: 100%;
-  min-width: 560px;
+  min-width: 420px;
   height: auto;
 }
 
 .insights-chart text {
   fill: var(--text-secondary);
-  font-size: 19px;
+  font-size: 14.25px;
 }
 
 .insights-grid-line {
@@ -109,15 +109,15 @@
 .data-note,
 .data-caveat {
   color: var(--text-secondary);
-  font-size: 21px;
+  font-size: 15.75px;
 }
 
 .chart-skeleton {
   position: relative;
-  min-height: 260px;
+  min-height: 195px;
   overflow: hidden;
-  padding: 26px 26px 44px 72px;
-  border-radius: 12px;
+  padding: 19.5px 19.5px 33px 54px;
+  border-radius: 9px;
   background: var(--surface-soft);
 }
 
@@ -137,28 +137,28 @@
 
 .chart-skeleton-lines {
   position: absolute;
-  inset: 28px 26px 54px 72px;
+  inset: 21px 19.5px 40.5px 54px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .chart-skeleton-lines span {
-  border-top: 1px solid var(--border);
+  border-top: 0.75px solid var(--border);
 }
 
 .chart-skeleton-bars {
-  height: 190px;
+  height: 142.5px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .chart-skeleton-bars span {
   flex: 1;
-  min-width: 5px;
-  border-radius: 5px 5px 0 0;
+  min-width: 3.75px;
+  border-radius: 3.75px 3.75px 0 0;
   background: var(--primary-light);
 }
 
@@ -179,10 +179,10 @@
 }
 
 .business-button {
-  min-height: 40px;
-  padding: 9px 14px;
-  border: 1px solid var(--primary);
-  border-radius: 10px;
+  min-height: 30px;
+  padding: 6.75px 10.5px;
+  border: 0.75px solid var(--primary);
+  border-radius: 7.5px;
   background: var(--primary);
   color: #fff;
   font-weight: 700;
@@ -204,18 +204,18 @@
 }
 
 .saved-report-count {
-  padding: 7px 11px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  padding: 5.25px 8.25px;
+  border: 0.75px solid var(--border);
+  border-radius: 749.25px;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .saved-report-list {
   display: grid;
-  gap: 10px;
+  gap: 7.5px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -225,16 +225,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  gap: 12px;
+  padding: 10.5px;
+  border: 0.75px solid var(--border);
+  border-radius: 9px;
   background: var(--surface-soft);
 }
 
 .saved-report-list li > div:first-child {
   display: grid;
-  gap: 5px;
+  gap: 3.75px;
   min-width: 0;
 }
 
@@ -244,18 +244,18 @@
 
 .saved-report-list span {
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: 15px;
 }
 
 .saved-report-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 570px) {
   .business-panel {
-    padding: 18px;
+    padding: 13.5px;
   }
 
   .business-panel-heading,
@@ -270,7 +270,7 @@
   }
 
   .business-filter-row {
-    gap: 10px;
+    gap: 7.5px;
   }
 
   .report-actions {

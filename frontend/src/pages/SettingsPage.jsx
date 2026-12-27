@@ -248,44 +248,44 @@ function SettingsPage({
         <div className="settings-card">
           <h3 style={{ marginTop: 0 }}>Profile details</h3>
 
-          <form onSubmit={handleSubmit} style={{ display: "grid", gap: 16 }}>
+          <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12 }}>
             <div>
-              <label htmlFor="settings-name" style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>Name</label>
+              <label htmlFor="settings-name" style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Name</label>
               <input
                 id="settings-name"
                 type="text"
                 value={form.name}
                 required
                 onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-                style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+                style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
             </div>
 
             <div>
-              <label htmlFor="settings-email" style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>Email</label>
+              <label htmlFor="settings-email" style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Email</label>
               <input
                 id="settings-email"
                 type="email"
                 value={form.email}
                 required
                 onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
-                style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+                style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
             </div>
 
             <div>
-              <label htmlFor="settings-phone" style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>Phone</label>
+              <label htmlFor="settings-phone" style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Phone</label>
               <input
                 id="settings-phone"
                 type="tel"
                 value={form.phone}
                 onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
-                style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+                style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
             </div>
 
             <div>
-              <label htmlFor="settings-region" style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>Region</label>
+              <label htmlFor="settings-region" style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>Region</label>
               <input
                 id="settings-region"
                 type="text"
@@ -293,7 +293,7 @@ function SettingsPage({
                 disabled={currentUser.role !== "farmer"}
                 onChange={(event) => setForm((current) => ({ ...current, region: event.target.value }))}
                 placeholder="District or region"
-                style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+                style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
               {currentUser.role !== "farmer" && (
                 <small>Staff regions are assigned by an administrator.</small>
@@ -301,24 +301,24 @@ function SettingsPage({
             </div>
 
             <div>
-              <label htmlFor="settings-password" style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>New password</label>
+              <label htmlFor="settings-password" style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>New password</label>
               <input
                 id="settings-password"
                 type="password"
                 value={form.password}
                 onChange={(event) => setForm((current) => ({ ...current, password: event.target.value }))}
                 placeholder="Leave empty to keep current password"
-                style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+                style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
             </div>
 
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 9 }}>
               <div>
-                <div style={{ fontSize: 21, color: "#475569" }}>Role</div>
+                <div style={{ fontSize: 15.75, color: "#475569" }}>Role</div>
                 <strong>{currentUser.role || "farmer"}</strong>
               </div>
               <div>
-                <div style={{ fontSize: 21, color: "#475569" }}>Email status</div>
+                <div style={{ fontSize: 15.75, color: "#475569" }}>Email status</div>
                 <strong>{currentUser.is_email_verified ? "Verified" : "Pending verification"}</strong>
               </div>
             </div>
@@ -330,8 +330,8 @@ function SettingsPage({
                 background: "#2563eb",
                 color: "#fff",
                 border: "none",
-                borderRadius: 10,
-                padding: "11px 16px",
+                borderRadius: 7.5,
+                padding: "8.25px 12px",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -344,7 +344,7 @@ function SettingsPage({
         <div className="settings-card">
           <h3 style={{ marginTop: 0 }}>Security</h3>
 
-          <div style={{ display: "grid", gap: 14 }}>
+          <div style={{ display: "grid", gap: 10.5 }}>
             <button
               type="button"
               onClick={handlePasswordReset}
@@ -352,14 +352,14 @@ function SettingsPage({
                 background: "#111827",
                 color: "#fff",
                 border: "none",
-                borderRadius: 10,
-                padding: "11px 16px",
+                borderRadius: 7.5,
+                padding: "8.25px 12px",
                 cursor: "pointer",
               }}
             >
               Email password reset link
             </button>
-            <p style={{ margin: 0, color: "#475569", fontSize: 21 }}>
+            <p style={{ margin: 0, color: "#475569", fontSize: 15.75 }}>
               A secure link will be sent to {form.email || "your account email"}.
             </p>
 
@@ -370,8 +370,8 @@ function SettingsPage({
                 background: "#16a34a",
                 color: "#fff",
                 border: "none",
-                borderRadius: 10,
-                padding: "11px 16px",
+                borderRadius: 7.5,
+                padding: "8.25px 12px",
                 cursor: "pointer",
                 fontWeight: 700,
               }}
@@ -380,8 +380,8 @@ function SettingsPage({
             </button>
 
             {verificationToken && (
-              <div style={{ background: "#f0fdf4", borderRadius: 10, padding: 10, wordBreak: "break-all" }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>Verification token</div>
+              <div style={{ background: "#f0fdf4", borderRadius: 7.5, padding: 7.5, wordBreak: "break-all" }}>
+                <div style={{ fontWeight: 700, marginBottom: 4.5 }}>Verification token</div>
                 <div>{verificationToken}</div>
               </div>
             )}
@@ -393,8 +393,8 @@ function SettingsPage({
                 background: "#06b6d4",
                 color: "#fff",
                 border: "none",
-                borderRadius: 10,
-                padding: "11px 16px",
+                borderRadius: 7.5,
+                padding: "8.25px 12px",
                 cursor: "pointer",
                 fontWeight: 700,
               }}
@@ -409,8 +409,8 @@ function SettingsPage({
                 background: "#ef4444",
                 color: "#fff",
                 border: "none",
-                borderRadius: 10,
-                padding: "11px 16px",
+                borderRadius: 7.5,
+                padding: "8.25px 12px",
                 cursor: "pointer",
                 fontWeight: 700,
               }}
@@ -423,9 +423,9 @@ function SettingsPage({
 
       {!profileOnly && (currentUser.role === "admin" || currentUser.role === "regional_admin") && (
         <div className="settings-card settings-admin">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
             <h3 style={{ margin: 0 }}>{currentUser.role === "admin" ? "User access management" : `Farmers in ${currentUser.region || "your region"}`}</h3>
-            <button type="button" onClick={loadUsers} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid #d1d5db", background: "#fff", cursor: "pointer" }}>
+            <button type="button" onClick={loadUsers} style={{ padding: "6px 9px", borderRadius: 6, border: "0.75px solid #d1d5db", background: "#fff", cursor: "pointer" }}>
               {loadingUsers ? "Loading..." : "Load users"}
             </button>
           </div>
@@ -433,14 +433,14 @@ function SettingsPage({
           {adminUsers.length === 0 ? (
             <p style={{ color: "#475569" }}>No users loaded yet.</p>
           ) : (
-            <div style={{ display: "grid", gap: 12 }}>
+            <div style={{ display: "grid", gap: 9 }}>
               {adminUsers.map((user) => (
-                <div key={user.user_id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 12 }}>
+                <div key={user.user_id} style={{ border: "0.75px solid #e2e8f0", borderRadius: 7.5, padding: 9 }}>
                   <div style={{ fontWeight: 700 }}>{user.name || user.email}</div>
                   <div style={{ color: "#475569" }}>{user.email}</div>
                   <div style={{ color: "#475569" }}>Role: {user.role || "farmer"}</div>
                   {currentUser.role === "admin" && (
-                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 10 }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 7.5 }}>
                       <select
                         aria-label={`Role for ${user.email}`}
                         value={user.role || "farmer"}

@@ -127,7 +127,7 @@ function DashboardPage({
         }
         action={
           <span className="sd-date">
-            <CalendarDays size={16} aria-hidden="true" />
+            <CalendarDays size={12} aria-hidden="true" />
             {date}
           </span>
         }
@@ -136,7 +136,7 @@ function DashboardPage({
       <section className="sd-hero" aria-labelledby="dashboard-hero-title">
         <div className="sd-hero-content">
           <p className="sd-hero-tag">
-            <Sprout size={15} aria-hidden="true" />
+            <Sprout size={11.25} aria-hidden="true" />
             SMART AGRICULTURE
           </p>
           <h2 id="dashboard-hero-title">
@@ -162,7 +162,7 @@ function DashboardPage({
       <section className="sd-overview" aria-label="Farm overview">
         <Card className="sd-stat">
           <span className="sd-stat-icon">
-            <Tractor size={19} aria-hidden="true" />
+            <Tractor size={14.25} aria-hidden="true" />
           </span>
           <div>
             <span>Registered farms</span>
@@ -180,7 +180,7 @@ function DashboardPage({
         </Card>
         <Card className="sd-stat">
           <span className="sd-stat-icon">
-            <Wheat size={19} aria-hidden="true" />
+            <Wheat size={14.25} aria-hidden="true" />
           </span>
           <div>
             <span>Registered farmland</span>
@@ -200,7 +200,7 @@ function DashboardPage({
         </Card>
         <Card className="sd-stat">
           <span className="sd-stat-icon">
-            <ArrowUpRight size={19} aria-hidden="true" />
+            <ArrowUpRight size={14.25} aria-hidden="true" />
           </span>
           <div>
             <span>Saved predictions</span>
@@ -233,13 +233,13 @@ function DashboardPage({
                 onClick={() => onNavigate(service.page)}
               >
                 <span className="sd-service-icon">
-                  <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
+                  <Icon size={15.75} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <span className="sd-service-content">
                   <strong>{service.title}</strong>
                   <span>{service.description}</span>
                   <span className="sd-explore">
-                    Open tool <ArrowUpRight size={15} aria-hidden="true" />
+                    Open tool <ArrowUpRight size={11.25} aria-hidden="true" />
                   </span>
                 </span>
               </button>
@@ -251,7 +251,7 @@ function DashboardPage({
       <Card className="sd-weather" as="section" aria-labelledby="weather-card-title">
         <div className="sd-weather-main">
           <span className="sd-weather-icon">
-            <CloudSun size={25} aria-hidden="true" />
+            <CloudSun size={18.75} aria-hidden="true" />
           </span>
           <div>
             <h2 id="weather-card-title">Local weather</h2>
@@ -267,7 +267,7 @@ function DashboardPage({
         </div>
         <div className="sd-weather-details">
           <div>
-            <Droplets size={16} aria-hidden="true" />
+            <Droplets size={12} aria-hidden="true" />
             <span>Humidity</span>
             <strong>
               {liveWeather?.humidity != null
@@ -276,7 +276,7 @@ function DashboardPage({
             </strong>
           </div>
           <div>
-            <Droplets size={16} aria-hidden="true" />
+            <Droplets size={12} aria-hidden="true" />
             <span>Rainfall</span>
             <strong>
               {liveWeather?.rainfall != null

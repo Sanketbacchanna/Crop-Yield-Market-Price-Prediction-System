@@ -569,7 +569,7 @@ function AgriAIAssistant({
           <header className="agri-ai-header">
             <div className="agri-ai-brand">
               <span className="agri-ai-brand-icon" aria-hidden="true">
-                <Bot size={20} />
+                <Bot size={15} />
               </span>
               <span>
                 <strong>{text.title}</strong>
@@ -584,7 +584,7 @@ function AgriAIAssistant({
                 aria-label={text.newChat}
                 title={text.newChat}
               >
-                <Plus size={19} />
+                <Plus size={14.25} />
               </button>
               <button
                 type="button"
@@ -593,7 +593,7 @@ function AgriAIAssistant({
                 aria-label={text.close}
                 title={text.close}
               >
-                <X size={19} />
+                <X size={14.25} />
               </button>
             </div>
           </header>
@@ -628,7 +628,7 @@ function AgriAIAssistant({
                       void removeConversation(event, conversation.conversation_id)
                     }
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={10.5} />
                   </button>
                 </div>
               ))}
@@ -638,7 +638,7 @@ function AgriAIAssistant({
               <div className="agri-ai-messages" ref={messagesRef}>
                 {messages.length === 0 && !loading && (
                   <div className="agri-ai-empty">
-                    <MessageCircle size={25} aria-hidden="true" />
+                    <MessageCircle size={18.75} aria-hidden="true" />
                     <strong>{text.greeting}</strong>
                     <p>{text.greetingPrompt}</p>
                   </div>
@@ -717,7 +717,7 @@ function AgriAIAssistant({
                           onClick={() => openNavigation(link)}
                         >
                           {text.goTo} {link.label}
-                          <ExternalLink size={14} />
+                          <ExternalLink size={10.5} />
                         </button>
                       ))}
                     {message.role === "assistant" &&
@@ -736,7 +736,7 @@ function AgriAIAssistant({
                 ))}
                 {sending && (
                   <div className="agri-ai-pending" role="status">
-                    <LoaderCircle size={17} className="agri-ai-spin" />
+                    <LoaderCircle size={12.75} className="agri-ai-spin" />
                     <span>{text.title}…</span>
                   </div>
                 )}
@@ -801,7 +801,7 @@ function AgriAIAssistant({
                         : text.voiceUnavailable
                     }
                   >
-                    {voiceState === "idle" ? <Mic size={18} /> : <Square size={16} />}
+                    {voiceState === "idle" ? <Mic size={13.5} /> : <Square size={12} />}
                   </button>
                   <button
                     type="submit"
@@ -811,9 +811,9 @@ function AgriAIAssistant({
                     title={text.send}
                   >
                     {sending ? (
-                      <LoaderCircle size={18} className="agri-ai-spin" />
+                      <LoaderCircle size={13.5} className="agri-ai-spin" />
                     ) : (
-                      <Send size={18} />
+                      <Send size={13.5} />
                     )}
                   </button>
                 </div>
@@ -851,7 +851,7 @@ function AgriAIAssistant({
         aria-label={isOpen ? text.close : text.open}
         aria-expanded={isOpen}
       >
-        {isOpen ? <ChevronDown size={21} /> : <Bot size={23} />}
+        {isOpen ? <ChevronDown size={15.75} /> : <Bot size={17.25} />}
       </button>
     </div>
   );

@@ -59,7 +59,7 @@ function Sidebar({ isOpen, activePage, onNavigate, onClose, language = "en" }) {
         onClick={(event) => navigateTo(event, item.id)}
       >
         <span aria-hidden="true">
-          <Icon size={18} strokeWidth={1.8} />
+          <Icon size={13.5} strokeWidth={1.8} />
         </span>
         {translateText(item.label, language)}
       </a>

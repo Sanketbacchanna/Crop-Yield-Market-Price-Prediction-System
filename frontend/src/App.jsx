@@ -1197,8 +1197,8 @@ function App() {
                       aria-pressed={showPassword}
                     >
                       {showPassword
-                        ? <EyeOff size={16} aria-hidden="true" />
-                        : <Eye size={16} aria-hidden="true" />}
+                        ? <EyeOff size={12} aria-hidden="true" />
+                        : <Eye size={12} aria-hidden="true" />}
                       {showPassword ? "Hide" : "Show"}
                     </button>
                   </div>
