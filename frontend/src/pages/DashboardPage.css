@@ -306,6 +306,50 @@
   text-align: right;
 }
 
+#root .smart-dashboard > .page-header h1 {
+  font-size: clamp(36px, calc(3.3vw + 7px), 44px);
+}
+
+#root .smart-dashboard .sd-hero h2 {
+  font-size: clamp(42px, calc(4.4vw + 7px), 60px);
+}
+
+#root .smart-dashboard .sd-section-heading h2 {
+  font-size: 30px;
+}
+
+#root .smart-dashboard .sd-weather-main h2 {
+  font-size: 22px;
+}
+
+#root .smart-dashboard .sd-hero-content > p:not(.sd-hero-tag) {
+  font-size: 21px;
+}
+
+#root .smart-dashboard .sd-section-heading p:not(.page-eyebrow) {
+  font-size: 20px;
+}
+
+#root .smart-dashboard .sd-service-content > strong {
+  font-size: 22px;
+}
+
+#root .smart-dashboard .sd-service-content > span:not(.sd-explore) {
+  font-size: 20px;
+}
+
+#root .smart-dashboard .sd-weather-main p {
+  font-size: 19px;
+}
+
+#root .smart-dashboard .sd-stat div > span {
+  font-size: 19px;
+}
+
+#root .smart-dashboard .ui-button {
+  font-size: 21px;
+}
+
 @media (max-width: 1050px) {
   .sd-weather {
     grid-template-columns: 1fr auto;
