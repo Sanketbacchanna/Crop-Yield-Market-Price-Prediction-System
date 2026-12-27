@@ -570,3 +570,65 @@
     transition: none;
   }
 }
+/* AgriAI Markdown formatting */
+.agri-ai-markdown {
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.agri-ai-markdown p {
+  margin: 6px 0;
+}
+
+.agri-ai-markdown ul,
+.agri-ai-markdown ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.agri-ai-markdown li {
+  margin-bottom: 5px;
+}
+
+.agri-ai-markdown strong {
+  font-weight: 700;
+}
+
+.agri-ai-markdown h1,
+.agri-ai-markdown h2,
+.agri-ai-markdown h3 {
+  font-size: 1.1em;
+  margin: 12px 0 6px;
+}
+
+.agri-ai-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.agri-ai-markdown th,
+.agri-ai-markdown td {
+  border: 1px solid #d1d5db;
+  padding: 8px;
+  text-align: left;
+}
+
+/* Suggested questions */
+.agri-ai-followups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.agri-ai-followups button {
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}

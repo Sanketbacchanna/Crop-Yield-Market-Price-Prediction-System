@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   Bot,
   ChevronDown,
@@ -401,9 +403,9 @@ function AgriAIAssistant({
             farm_context: getFarmContext(),
             ...(location
               ? {
-                  latitude: location.latitude,
-                  longitude: location.longitude,
-                }
+                latitude: location.latitude,
+                longitude: location.longitude,
+              }
               : {}),
           })
         );
@@ -518,9 +520,9 @@ function AgriAIAssistant({
         farm_context: getFarmContext(),
         ...(location
           ? {
-              latitude: location.latitude,
-              longitude: location.longitude,
-            }
+            latitude: location.latitude,
+            longitude: location.longitude,
+          }
           : {}),
       });
       setMessages((items) => [
@@ -606,11 +608,10 @@ function AgriAIAssistant({
               )}
               {conversations.map((conversation) => (
                 <div
-                  className={`agri-ai-history-item${
-                    conversation.conversation_id === conversationId
-                      ? " is-active"
-                      : ""
-                  }`}
+                  className={`agri-ai-history-item${conversation.conversation_id === conversationId
+                    ? " is-active"
+                    : ""
+                    }`}
                   key={conversation.conversation_id}
                 >
                   <button
@@ -651,7 +652,15 @@ function AgriAIAssistant({
                     <span className="agri-ai-message-author">
                       {message.role === "user" ? text.you : text.assistant}
                     </span>
-                    <p>{message.content}</p>
+                    {message.role === "assistant" ? (
+                      <div className="agri-ai-markdown">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                          {message.content}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      <p>{message.content}</p>
+                    )}
                     {message.role === "assistant" &&
                       message.data_sources?.length > 0 && (
                         <div className="agri-ai-metadata">
@@ -721,17 +730,21 @@ function AgriAIAssistant({
                         </button>
                       ))}
                     {message.role === "assistant" &&
-                      message.suggested_questions?.map((question) => (
-                        <button
-                          className="agri-ai-navigation"
-                          key={question}
-                          type="button"
-                          disabled={sending}
-                          onClick={() => void sendMessage(question)}
-                        >
-                          {question}
-                        </button>
-                      ))}
+                      message.suggested_questions?.length > 0 && (
+                        <div className="agri-ai-followups">
+                          {message.suggested_questions.map((question) => (
+                            <button
+                              className="agri-ai-navigation"
+                              key={question}
+                              type="button"
+                              disabled={sending}
+                              onClick={() => void sendMessage(question)}
+                            >
+                              {question}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                   </article>
                 ))}
                 {sending && (
