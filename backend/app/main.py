@@ -46,7 +46,8 @@ cors_origins = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173"
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "https://crop-yield-market-price-prediction.vercel.app"
     ).split(",")
     if origin.strip()
 ]

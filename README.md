@@ -146,8 +146,9 @@ Create the project database in MySQL:
 Copy `backend/.env.example` to `backend/.env` and set your database credentials.
 The backend requires `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`;
 `DB_PORT` defaults to `3306`. Set `CORS_ORIGINS` to a comma-separated list
-of trusted frontend origins (the defaults are `http://localhost:5173` and
-`http://127.0.0.1:5173`).
+of trusted frontend origins. The defaults are `http://localhost:5173`,
+`http://127.0.0.1:5173`, and
+`https://crop-yield-market-price-prediction.vercel.app`.
 Never commit `backend/.env` or put real credentials in `.env.example`.
 
 Weather requests go through FastAPI. Set `IMD_API_KEY` in `backend/.env` to
