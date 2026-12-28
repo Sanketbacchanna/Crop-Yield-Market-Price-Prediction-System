@@ -1292,9 +1292,6 @@ function App() {
         language={language}
         onLanguageChange={setLanguage}
         onProfileClick={() => {
-          navigateToPage("user-profile");
-        }}
-        onFarmProfilesClick={() => {
           navigateToPage("settings");
         }}
         onThemeToggle={() =>

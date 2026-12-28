@@ -21,7 +21,6 @@ function DashboardHeader({
   theme = "light",
   onThemeToggle,
   onProfileClick,
-  onFarmProfilesClick,
   onLogout,
   currentUser,
   onLogin,
@@ -150,16 +149,6 @@ function DashboardHeader({
                   }}
                 >
                   {translateText("Profile settings", language)}
-                </button>
-                <button
-                  type="button"
-                  className="profile-menu-link"
-                  onClick={() => {
-                    setProfileOpen(false);
-                    onFarmProfilesClick?.();
-                  }}
-                >
-                  {translateText("Farm profiles", language)}
                 </button>
                 {canInstall && (
                   <button
