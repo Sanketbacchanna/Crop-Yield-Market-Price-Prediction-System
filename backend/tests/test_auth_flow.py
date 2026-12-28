@@ -98,6 +98,33 @@ def test_register_and_login_user():
     assert still_authenticated.json()["email"] == "new-farmer@example.com"
 
 
+def test_login_with_invalid_bcrypt_hash_returns_unauthorized():
+    db = database.SessionLocal()
+    try:
+        db.add(
+            User(
+                name="Invalid Hash User",
+                email="invalid-hash@example.com",
+                password="not-a-bcrypt-hash",
+                role="farmer",
+            )
+        )
+        db.commit()
+    finally:
+        db.close()
+
+    response = client.post(
+        "/auth/login",
+        json={
+            "email": "invalid-hash@example.com",
+            "password": "test-password",
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Incorrect email or password."
+
+
 def test_admin_access_and_role_enforcement():
     admin_response = client.post(
         "/auth/register",

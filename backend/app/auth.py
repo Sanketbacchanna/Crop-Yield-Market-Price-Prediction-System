@@ -1,4 +1,5 @@
 
+import logging
 import os
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -19,6 +20,7 @@ ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(
     os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "120")
 )
+logger = logging.getLogger(__name__)
 
 
 # =====================================================
@@ -47,16 +49,20 @@ def hash_password(password: str) -> str:
 
 def verify_password(
     plain_password: str,
-    hashed_password: str
+    hashed_password: object
 ) -> bool:
 
-    if not hashed_password:
+    if not isinstance(hashed_password, str) or not hashed_password:
         return False
 
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"),
-        hashed_password.encode("utf-8")
-    )
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8"),
+            hashed_password.encode("utf-8")
+        )
+    except ValueError:
+        logger.warning("Password verification rejected malformed bcrypt input.")
+        return False
 
 
 # =====================================================
