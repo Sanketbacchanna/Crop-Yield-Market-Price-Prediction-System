@@ -344,28 +344,6 @@ function AdvancedCropRecommendation({
                   <h3>{localizeAgriculturalCropName(crop.crop_name, language)}</h3>
                 </div>
 
-                <div className="acr-score">
-                  <span>{translateText("Historical Data Support", language)}</span>
-
-                  <strong>
-                    {crop.recommendation_score}/100
-                  </strong>
-                </div>
-
-                <div className="acr-progress">
-                  <div
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.max(
-                          0,
-                          crop.recommendation_score
-                        )
-                      )}%`,
-                    }}
-                  />
-                </div>
-
                 <div className="acr-metrics">
                   <div>
                     <span>{translateText("Yield per Acre", language)}</span>
@@ -435,19 +413,6 @@ function AdvancedCropRecommendation({
                   {translateText("Method:", language)} {translateApiText(crop.prediction_method, language)}
                 </div>
 
-                <details className="acr-details">
-                  <summary>
-                    {translateText("Prediction limitations", language)}
-                  </summary>
-
-                  <ul>
-                    {crop.warnings.map(
-                      (warning, index) => (
-                        <li key={index}>{translateApiText(warning, language)}</li>
-                      )
-                    )}
-                  </ul>
-                </details>
               </article>
             ))}
           </div>
