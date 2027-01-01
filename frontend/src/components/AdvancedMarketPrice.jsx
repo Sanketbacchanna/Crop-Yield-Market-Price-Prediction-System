@@ -4,7 +4,6 @@ import AdvancedMarketHistory from "./AdvancedMarketHistory";
 import AdvancedMarketTrends from "./AdvancedMarketTrends";
 import { useEffect, useRef, useState } from "react";
 import AdvancedMarketPrediction from "./AdvancedMarketPrediction";
-import AdvancedMarketReliability from "./AdvancedMarketReliability";
 import {
   getAdvancedMarketDistricts,
   getAdvancedMarketCommodities,
@@ -576,10 +575,10 @@ function AdvancedMarketPrice({
         aria-label="Market analysis sections"
       >
         {[
-          { id: "latest", label: "Latest Prices" },
+          { id: "latest", label: "Latest Recorded Prices" },
           { id: "history", label: "Historical Prices" },
           { id: "trends", label: "Market Trends" },
-          { id: "forecast", label: "Price Forecast" },
+          { id: "forecast", label: "Historical Forecasts" },
           { id: "nearby", label: "Nearby Mandis" },
         ].map((tab) => (
           <button
@@ -630,15 +629,6 @@ function AdvancedMarketPrice({
           <div className="amp-forecast-content">
 
             <AdvancedMarketPrediction
-              district={district}
-              commodityId={commodityId}
-              marketId={marketId}
-              variety={variety}
-              grade={grade}
-              selectedSeries={selectedSeries}
-            />
-
-            <AdvancedMarketReliability
               district={district}
               commodityId={commodityId}
               marketId={marketId}

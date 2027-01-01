@@ -1,7 +1,7 @@
 import { useState } from "react";
 import GovernmentSchemesDashboard from "../components/GovernmentSchemesDashboard";
 import { downloadExcelCsv } from "../utils/export";
-import { localizeAgriculturalCropName } from "../utils/localization";
+import { localizeAgriculturalCropName, localizeDistrict, localizeSeason, translateText } from "../utils/localization";
 import "./FarmerToolsPage.css";
 
 const MONTHS = [
@@ -73,6 +73,7 @@ function FarmerToolsPage({
     () => new Date().getFullYear()
   );
   const firstFarm = farms[0];
+  const t = (value) => translateText(value, language);
   const region = firstFarm?.district || currentUser?.region || "Karnataka";
 
   const persistPlannerItems = (items) => {
@@ -201,10 +202,10 @@ function FarmerToolsPage({
                   onClick={() =>
                     downloadExcelCsv(
                       `crop-calendar-${calendarYear}`,
-                      ["Month", "Planning prompt"],
+                        ["Month", "Planning prompt"].map(t),
                       MONTHLY_GUIDE.map((prompt, index) => [
-                        `${MONTHS[index]} ${calendarYear}`,
-                        prompt,
+                        `${t(MONTHS[index])} ${calendarYear}`,
+                        t(prompt),
                       ])
                     )
                   }
@@ -335,7 +336,9 @@ function FarmerToolsPage({
                         type="button"
                         className="text-button"
                         onClick={() => handleDeleteTask(task.id)}
-                        aria-label={`Remove ${localizeAgriculturalCropName(task.crop_name)} ${task.activity} task`}
+                        aria-label={language === "kn"
+                          ? `${localizeAgriculturalCropName(task.crop_name, language)} · ${t(task.activity)} ಕೆಲಸವನ್ನು ತೆಗೆದುಹಾಕಿ`
+                          : `Remove ${localizeAgriculturalCropName(task.crop_name)} ${task.activity} task`}
                       >
                         Remove
                       </button>
@@ -351,10 +354,10 @@ function FarmerToolsPage({
                     onClick={() =>
                       downloadExcelCsv(
                         "my-crop-calendar",
-                        ["Crop", "Activity", "Due date", "Notes"],
+                        ["Crop", "Activity", "Due date", "Notes"].map(t),
                         plannerItems.map((task) => [
                           localizeAgriculturalCropName(task.crop_name),
-                          task.activity,
+                          t(task.activity),
                           task.due_date,
                           task.notes,
                         ])
@@ -383,7 +386,11 @@ function FarmerToolsPage({
             <p className="section-eyebrow">PERSONALIZED FOR YOUR FARM</p>
             <h3 id="personal-recommendations-title">Crop recommendations</h3>
             <p>
-              {recommendations
+              {language === "kn" ? (
+                recommendations
+                  ? `${localizeDistrict(recommendations.district, language)} · ${localizeSeason(recommendations.season, language)} · ${t(recommendationBasis)} ಇವುಗಳ ಆಧಾರದ ಮೇಲೆ ಬೆಳೆಗಳಿಗೆ ಶ್ರೇಣಿ ನೀಡಲಾಗಿದೆ.`
+                  : `${firstFarm?.district ? `${localizeDistrict(firstFarm.district, language)} ಜಿಲ್ಲೆಯ ` : ""}ನಿಮ್ಮ ಕೃಷಿ ದಾಖಲೆಯ ಆಧಾರದ ಮೇಲೆ ಬೆಳೆ ಶಿಫಾರಸುಗಳನ್ನು ಪಡೆಯಿರಿ.`
+              ) : recommendations
                 ? `For ${recommendations.district}, ${recommendations.season} season · ranked using ${recommendationBasis.toLowerCase()}.`
                 : `Use your saved agricultural record${firstFarm ? ` for ${firstFarm.district}` : ""} to build a recommendation.`}
             </p>
@@ -411,7 +418,7 @@ function FarmerToolsPage({
                 <div className="recommendation-price">
                   {item.forecast_price == null
                     ? "No personal price forecast"
-                    : `Forecast ₹${Number(item.forecast_price).toLocaleString("en-IN")}`}
+                    : `${language === "kn" ? "ಅಂದಾಜು ಬೆಲೆ" : "Forecast"} ₹${Number(item.forecast_price).toLocaleString("en-IN")}`}
                 </div>
               </li>
             ))}

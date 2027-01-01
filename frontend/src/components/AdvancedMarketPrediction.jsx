@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import AdvancedMarketReliability from "./AdvancedMarketReliability";
 
 import {
   ResponsiveContainer,
@@ -566,6 +567,12 @@ function PredictionContent({
             </div>
           )}
 
+        </>
+      )}
+
+      <details className="amp-technical-analysis">
+        <summary>Technical Analysis</summary>
+        {prediction && availableForecasts.length > 0 && (
           <div className="amp-evaluation-panel">
             <h4>Model Performance Evaluation</h4>
 
@@ -648,8 +655,16 @@ function PredictionContent({
               are not guarantees of future accuracy.
             </p>
           </div>
-        </>
-      )}
+        )}
+        <AdvancedMarketReliability
+          district={district}
+          commodityId={commodityId}
+          marketId={marketId}
+          variety={variety}
+          grade={grade}
+          selectedSeries={selectedSeries}
+        />
+      </details>
 
       <div className="amp-warning-panel">
         <h4>Forecast Verification Notice</h4>
@@ -746,7 +761,7 @@ export default function AdvancedMarketPrediction({
         </div>
 
         <span className="amp-header-badge">
-          Historical Demo
+          Historical Forecasts
         </span>
       </div>
 

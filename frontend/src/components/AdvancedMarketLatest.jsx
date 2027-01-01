@@ -113,7 +113,7 @@ function LatestMarketTable({
             MARKET OBSERVATIONS
           </p>
 
-          <h3>Latest Market Prices</h3>
+          <h3>Latest Recorded Prices</h3>
 
           <p className="aml-description">
             Most recent stored mandi observations
@@ -376,7 +376,7 @@ function AdvancedMarketLatest({
   if (!district) {
     return (
       <section className="aml-panel">
-        <h3>Latest Market Prices</h3>
+        <h3>Latest Recorded Prices</h3>
 
         <div className="aml-empty">
           Select a district to explore the latest

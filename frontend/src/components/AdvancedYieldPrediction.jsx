@@ -772,8 +772,6 @@ function AdvancedYieldPrediction({
                   <dt>Area in Hectares</dt>
                   <dd>{input.area_hectares} ha</dd>
 
-                  <dt>Prediction Method</dt>
-                  <dd>{model?.method}</dd>
                 </dl>
 
               </div>
@@ -789,18 +787,27 @@ function AdvancedYieldPrediction({
                 </p>
 
                 <dl>
-                  <dt>Historical Years</dt>
-                  <dd>{reliability?.historical_years}</dd>
-
-                  <dt>Recent Historical Years</dt>
-                  <dd>{reliability?.recent_years}</dd>
-
                   <dt>Historical Period</dt>
                   <dd>
                     {reliability?.first_historical_year}
                     {" – "}
                     {reliability?.latest_historical_year}
                   </dd>
+
+                </dl>
+              </div>
+
+              <details className="advanced-yield-details">
+                <summary>Model Information &amp; Limitations</summary>
+                <dl>
+                  <dt>Prediction Method</dt>
+                  <dd>{model?.method}</dd>
+
+                  <dt>Historical Years</dt>
+                  <dd>{reliability?.historical_years}</dd>
+
+                  <dt>Recent Historical Years</dt>
+                  <dd>{reliability?.recent_years}</dd>
 
                   <dt>Latest Available Record</dt>
                   <dd>
@@ -830,7 +837,7 @@ function AdvancedYieldPrediction({
                   </dd>
                 </dl>
 
-              </div>
+              </details>
 
             </>
           ) : (

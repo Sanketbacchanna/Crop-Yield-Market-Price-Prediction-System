@@ -349,6 +349,12 @@
   margin-bottom: 13.5px;
 }
 
+.advanced-yield-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #166534;
+}
+
 .advanced-yield-details h4,
 .advanced-yield-reliability h4 {
   font-size: 18px;
