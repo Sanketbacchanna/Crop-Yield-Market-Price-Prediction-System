@@ -25,6 +25,7 @@ function SettingsPage({
   onCropHistoryDelete,
   profileOnly = false,
 }) {
+  const isFarmer = (currentUser?.role || "farmer").trim().toLowerCase() === "farmer";
   const [form, setForm] = useState(() => ({
     name: currentUser?.name || "",
     email: currentUser?.email || "",
@@ -211,7 +212,7 @@ function SettingsPage({
         </div>
       </div>}
 
-      {currentUser.role === "farmer" && !profileOnly && (
+      {isFarmer && !profileOnly && (
         <>
           <div className="settings-section-heading">
             <span className="settings-section-number">01</span>
@@ -278,8 +279,14 @@ function SettingsPage({
               <input
                 id="settings-phone"
                 type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[0-9]{1,10}"
                 value={form.phone}
-                onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
+                onChange={(event) => {
+                  const phone = event.target.value.replace(/\D/g, "").slice(0, 10);
+                  setForm((current) => ({ ...current, phone }));
+                }}
                 style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
             </div>
@@ -290,12 +297,12 @@ function SettingsPage({
                 id="settings-region"
                 type="text"
                 value={form.region}
-                disabled={currentUser.role !== "farmer"}
+                disabled={!isFarmer}
                 onChange={(event) => setForm((current) => ({ ...current, region: event.target.value }))}
                 placeholder="District or region"
                 style={{ width: "100%", padding: 7.5, borderRadius: 6, border: "0.75px solid #d1d5db" }}
               />
-              {currentUser.role !== "farmer" && (
+              {!isFarmer && (
                 <small>Staff regions are assigned by an administrator.</small>
               )}
             </div>

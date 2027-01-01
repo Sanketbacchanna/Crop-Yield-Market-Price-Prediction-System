@@ -1212,8 +1212,14 @@ function App() {
                     <input
                       type="tel"
                       autoComplete="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[0-9]{1,10}"
                       value={authForm.phone}
-                      onChange={(event) => setAuthForm((current) => ({ ...current, phone: event.target.value }))}
+                      onChange={(event) => {
+                        const phone = event.target.value.replace(/\D/g, "").slice(0, 10);
+                        setAuthForm((current) => ({ ...current, phone }));
+                      }}
                       placeholder="Your phone number"
                     />
                   </label>

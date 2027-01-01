@@ -28,7 +28,7 @@ class UserRegisterRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     email: str = Field(..., min_length=3, max_length=150)
     password: str = Field(..., min_length=6, max_length=255)
-    phone: Optional[str] = Field(default=None, max_length=15)
+    phone: Optional[str] = Field(default=None, pattern=r"^[0-9]{0,10}$")
     region: Optional[str] = Field(default=None, max_length=100)
 
 
@@ -39,7 +39,7 @@ class UserLoginRequest(BaseModel):
 
 class UserUpdateRequest(BaseModel):
     name: Optional[str] = Field(default=None, min_length=2, max_length=100)
-    phone: Optional[str] = Field(default=None, max_length=15)
+    phone: Optional[str] = Field(default=None, pattern=r"^[0-9]{0,10}$")
     email: Optional[str] = Field(default=None, min_length=3, max_length=150)
     password: Optional[str] = Field(default=None, min_length=6, max_length=255)
     region: Optional[str] = Field(default=None, max_length=100)
